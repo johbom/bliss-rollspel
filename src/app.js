@@ -25,7 +25,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch
 
 // ---------------------------------------------------------------- symboler
 const SIZE = { 1: 4.5, 2: 6, 3: 8 };
-const TPX = { 1: 15, 2: 18, 3: 23 };   // textstorlek i px, oberoende av symbolstorleken
+const TPX = { 1: 14, 2: 18, 3: 24 };   // textstorlek i px, oberoende av symbolstorleken
 let FIT = 1;                           // krymper symbolerna så att spelskärmen ryms utan skrollning
 function applyText() { document.documentElement.style.setProperty('--tpx', TPX[P.set.tsize] + 'px'); }
 /** En replik: en lista med ord/symbol-id (say), vanlig svenska (tal, ritas ord för ord) eller ett objekt med någon av dem. */
@@ -36,7 +36,7 @@ function items(src) {
 }
 const clean = (t) => String(t || '').replace(/\{[^}]*\}/g, '');
 function sentence(src, { scale = 1, labels = P.set.text } = {}) {
-  return meningSVG(items(src), { unit: SIZE[P.set.size] * scale * FIT, labels, font: TPX[P.set.tsize] * 0.85 * Math.max(0.5, Math.sqrt(FIT)) });
+  return meningSVG(items(src), { unit: SIZE[P.set.size] * scale * FIT, labels, font: TPX[P.set.tsize] * (FIT > 0.45 ? 1 : 0.8) });
 }
 const sym1 = (t, scale = 1) => sentence([t], { scale, labels: false });
 /** En instruktion i bliss: symbolerna, och det skrivna under (eller för skärmläsare när ordet under symbolen är avstängt). */
