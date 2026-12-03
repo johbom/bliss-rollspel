@@ -139,3 +139,15 @@ body.playing .go{padding:6px 18px;min-height:0}
 .cast-t{align-items:center}
 .cast-b{display:flex;justify-content:center}
 .cast-b{display:none}
+
+/* intro: börja-knappen till höger, personer i små rutor */
+.intro{flex-direction:row;align-items:flex-start;gap:14px}
+.intro-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+.intro-go{position:sticky;top:76px;flex:none}
+.cast-list{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.cast{padding:8px 6px;border-width:2px;gap:6px}
+.cast .avatar.sm{width:48px;min-height:48px;padding:4px}
+.cast-t b{font-size:calc(var(--tpx,18px)*.9)}
+.cast-roll{font-size:calc(var(--tpx,18px)*.7);line-height:1.2}
+dialog{margin:auto}
+.cast-list{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}

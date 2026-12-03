@@ -114,9 +114,9 @@ function intro() {
   const paras = story.bakgrund.map((t) => `<div class="para">${sentence(t, { scale: 0.8 })}<p class="sr-only">${esc(clean(t))}</p></div>`).join('');
   const cast = Object.entries(story.chars).map(([k, c]) => `<li class="cast" style="--c:${colorOf(k)}"><span class="avatar sm">${sym1(c.sym, 1.3)}</span>
     <span class="cast-t"><b>${esc(c.name)}</b><span class="cast-roll">${esc(c.roll || '')}</span>${c.roll ? `<span class="cast-b">${sentence(c.roll, { scale: 0.6, labels: false })}</span>` : ''}</span></li>`).join('');
-  app.innerHTML = `<div class="intro"><div class="intro-title">${sentence(story.titel, { scale: 1.1 })}</div>${paras}
-    <h2 class="cast-h">${instr('människa', 'Personerna', { scale: 0.7 })}</h2><ul class="cast-list">${cast}</ul>
-    <div class="actions"><button type="button" class="primary" data-act="start" aria-label="Börja">${instr('börja', 'Börja', { scale: 0.85 })}</button></div></div>`;
+  app.innerHTML = `<div class="intro"><div class="intro-main"><div class="intro-title">${sentence(story.titel, { scale: 1.1 })}</div>${paras}
+    <h2 class="cast-h">${instr('människa', 'Personerna', { scale: 0.7 })}</h2><ul class="cast-list">${cast}</ul></div>
+    <div class="intro-go"><button type="button" class="primary" data-act="start" aria-label="Börja">${instr('börja', 'Börja', { scale: 0.85 })}</button></div></div>`;
   app.focus();
 }
 function play() {
@@ -139,9 +139,8 @@ function paint() {
   const text = plain(v);
   let choices = '';
   if (v.end) {
-    const kinds = { bra: ['stjärna', 'bra slut', 'Ett bra slut'], vanlig: ['hem', 'slut', 'Ett slut'], knasig: ['skratta', 'knasig slut', 'Ett knasigt slut'] };
-    const [ks, kt, kv] = kinds[v.end] || kinds.vanlig;
-    choices = `<div class="end"><div class="end-sym">${sym1(ks, 1.6)}</div><h2>${instr(kt.replace('knasig', 'konstig'), kv, { scale: 1.2 })}</h2>
+    const [ks, kt, kv] = ['slut', 'slut', 'Slut'];
+    choices = `<div class="end"><div class="end-sym">${sym1(ks, 1.6)}</div><h2>${instr(kt, kv, { scale: 1.2 })}</h2>
       <p class="small">${endsFound()}</p>
       <div class="actions"><button type="button" class="primary" data-act="again" aria-label="Spela igen">${instr('spela igen', 'Spela igen', { scale: 0.85 })}</button><button type="button" class="ghost" data-act="menu" aria-label="Till äventyren">${instr('tillbaka äventyr', 'Till äventyren', { scale: 0.85 })}</button></div></div>`;
   } else if (v.choices.length) {
@@ -208,6 +207,7 @@ document.addEventListener('keydown', (e) => {
 
 // ---------------------------------------------------------------- inställningar
 const dlg = $('settings');
+dlg.addEventListener('click', (e) => { const r = dlg.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close(); });
 $('open-settings').onclick = () => {
   $('set-text').checked = P.set.text; $('set-speak').checked = P.set.speak; $('set-size').value = P.set.size; $('set-tsize').value = P.set.tsize; $('set-open').checked = P.set.open;
   $('set-speak').closest('.row').hidden = !CAN_SPEAK;
