@@ -234,6 +234,10 @@
        "w": 2
       }
      ]
+    },
+    {
+     "tal": "Gå ner och sov.",
+     "go": "slut_sov"
     }
    ]
   },
@@ -334,8 +338,8 @@
   },
   "lagafel": {
    "who": "uggla",
-   "tal": "Det gick inte. Kristallen är för trasig i natt. Vi tänder en lykta på klippan i stället och försöker igen när det blir ljust.",
-   "end": "vanlig"
+   "tal": "Det gick inte. Kristallen är för trasig, och ljuset tänds inte. Skeppet kommer för nära klippan. Alla klarar sig, men skeppet blir skadat.",
+   "end": "miss"
   },
   "lagakatt": {
    "who": "misse",
@@ -383,6 +387,10 @@
    "mood": {
     "misse": 1
    }
+  },
+  "slut_sov": {
+   "tal": "Du går ner och lägger dig. Ljuset tänds aldrig. På morgonen ser du ett skepp som har gått på klippan. Ugglan tittar på dig och är tyst.",
+   "end": "miss"
   }
  }
 }

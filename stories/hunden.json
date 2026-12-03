@@ -272,6 +272,13 @@
      ]
     },
     {
+     "tal": "Gå längre in.",
+     "go": "vilse",
+     "if": [
+      "!har:lykta"
+     ]
+    },
+    {
      "tal": "Gå tillbaka.",
      "go": "sok"
     }
@@ -425,7 +432,11 @@
   },
   "vanlig": {
    "tal": "Du går hem med det tomma repet. Huset är tyst. Du kommer inte att sova bra i natt. I morgon letar du igen.",
-   "end": "vanlig"
+   "end": "miss"
+  },
+  "vilse": {
+   "tal": "Du går längre in i skogen. Det blir mörkare, och du kan inte se stigen. Efter en lång stund hittar vakten dig. Ludde har gått hem själv.",
+   "end": "miss"
   }
  }
 }

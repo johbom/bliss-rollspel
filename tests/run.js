@@ -77,6 +77,7 @@ for (const { id } of index) {
   const reach = Story.reachable(st);
   check(T('alla noder går att nå'), reach.size === ids.length, ids.filter((x) => !reach.has(x)));
   const ends = ids.filter((x) => nodes[x].end);
+  check(T('både misslyckande (end: miss) och ett slut som lyckas'), ends.some((x) => nodes[x].end === 'miss') && ends.some((x) => nodes[x].end !== 'miss'));
   check(T('minst två olika slut'), new Set(ends.map((x) => nodes[x].end + x)).size >= 2 && ends.length >= 2);
   // slumpspelning: alltid ett slut, aldrig ett fel
   const seen = new Set(); let err = null, stuck = 0;

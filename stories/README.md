@@ -42,3 +42,7 @@ Låt trygga karaktärer alltid svara på samma sätt (ett namn). Låt de oberäk
 
 Bara ord som finns i BCI:s ordförråd med svensk glosa får användas. Testerna listar de som saknas. Skriv telegrafiskt
 (grundform) i `say` och naturligt i `tal`.
+
+## Slut
+
+`end` är `bra`, `vanlig`, `knasig` eller `miss`. `miss` är ett misslyckande: det öppnar inte nästa äventyr. Låt slutet bero på spelarens val genom flaggor och villkor (`"go": [{"to":"slut","if":["flagga"]}, …]`), och ha minst ett `miss` som man kan nå genom att välja fel.

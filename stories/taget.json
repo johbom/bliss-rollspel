@@ -231,7 +231,16 @@
     },
     {
      "tal": "Gå tillbaka till tåget.",
-     "go": "natt"
+     "go": [
+      {
+       "to": "natt",
+       "w": 2
+      },
+      {
+       "to": "slut_missat",
+       "w": 1
+      }
+     ]
     }
    ]
   },
@@ -251,7 +260,7 @@
   "vilse_slut": {
    "who": "kond",
    "tal": "Där är du! Vi har letat överallt! Hoppa på tåget, så åker vi hem.",
-   "end": "vanlig"
+   "end": "miss"
   },
   "genvag": {
    "who": "fram",
@@ -365,6 +374,10 @@
   "vanlig": {
    "tal": "Du är trött och tar tåget hem. Havet får vänta till nästa tid. Det väntar gärna.",
    "end": "vanlig"
+  },
+  "slut_missat": {
+   "tal": "Du går tillbaka, men tåget har åkt. Spåret är tomt och det är mycket kallt. Du får vänta på stationen till morgonen.",
+   "end": "miss"
   }
  }
 }

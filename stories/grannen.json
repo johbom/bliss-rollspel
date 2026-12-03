@@ -308,8 +308,8 @@
    "next": "paket"
   },
   "soppa_fonster": {
-   "tal": "Ångan går ut genom fönstret. Det hjälper inte soppan, men köket blir kallt. Berit tittar på dig en lång stund.",
-   "next": "paket"
+   "tal": "Du öppnar fönstret. Ångan går ut, men soppan kokar över ännu mer. Larmet låter, och alla i huset kommer ut i trappan.",
+   "next": "slut_larm"
   },
   "paket": {
    "who": "berit",
@@ -391,7 +391,20 @@
    "choices": [
     {
      "tal": "Vi går.",
-     "go": "slut_gar"
+     "go": [
+      {
+       "to": "slut_paket",
+       "if": [
+        "!bamsesnall"
+       ]
+      },
+      {
+       "to": "slut_gar",
+       "if": [
+        "bamsesnall"
+       ]
+      }
+     ]
     },
     {
      "tal": "Vi provar igen.",
@@ -417,6 +430,14 @@
    "who": "bamse",
    "tal": "Jag tar paketet och springer! Jag springer ner till gatan! Titta på mig!",
    "end": "knasig"
+  },
+  "slut_larm": {
+   "tal": "Berit är mycket arg. Hon pratar inte med dig, och hennes paket ligger på golvet. Du vet inte vad som fanns i det.",
+   "end": "miss"
+  },
+  "slut_paket": {
+   "tal": "Ni ställer paketet utanför dörren och går. Bamse kommer tillbaka och tuggar sönder det. Berit hittar bara trasigt papper. Hon tror att någon har tagit hennes hatt.",
+   "end": "miss"
   }
  }
 }

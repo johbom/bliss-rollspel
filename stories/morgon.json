@@ -181,7 +181,7 @@
   "luddevanta": {
    "who": "ludde",
    "tal": "Jag kan inte vänta! Jag spricker snart! Det är bråttom!",
-   "next": "promenad"
+   "next": "pol"
   },
   "promenad": {
    "place": "gata",
@@ -290,7 +290,7 @@
    "give": "nycklar"
   },
   "utan": {
-   "tal": "Du bestämmer dig för att gå utan nycklar. Sam kan släppa in dig i kväll, tänker du.",
+   "tal": "Du bestämmer dig för att gå utan nycklar. Sam är hemma tills du har åkt, men sedan är lägenheten tom.",
    "next": "jobb",
    "set": [
     "utanny"
@@ -299,7 +299,20 @@
   "jobb": {
    "place": "dörr",
    "tal": "Du tar din jacka och går mot dörren. Det är dags att åka till mötet.",
-   "next": "katt2"
+   "next": [
+    {
+     "to": "katt2",
+     "if": [
+      "!utanny"
+     ]
+    },
+    {
+     "to": "katt2",
+     "if": [
+      "utanny"
+     ]
+    }
+   ]
   },
   "katt2": {
    "who": "katt",
@@ -307,10 +320,28 @@
    "choices": [
     {
      "tal": "Jag kommer snart hem.",
-     "go": "bra",
-     "mood": {
-      "katt": 1
-     }
+     "go": [
+      {
+       "to": "slut_last",
+       "if": [
+        "utanny"
+       ]
+      },
+      {
+       "to": "bra",
+       "if": [
+        "!utanny",
+        "matad"
+       ]
+      },
+      {
+       "to": "vanlig",
+       "if": [
+        "!utanny",
+        "!matad"
+       ]
+      }
+     ]
     },
     {
      "tal": "Förlåt för förut.",
@@ -321,7 +352,20 @@
     },
     {
      "tal": "Hej då, Misse.",
-     "go": "vanlig"
+     "go": [
+      {
+       "to": "slut_last",
+       "if": [
+        "utanny"
+       ]
+      },
+      {
+       "to": "vanlig",
+       "if": [
+        "!utanny"
+       ]
+      }
+     ]
     },
     {
      "tal": "Vill du följa med?",
@@ -343,6 +387,31 @@
    "who": "katt",
    "tal": "Ja! Jag följer med! Jag åker i väskan, och ingen får veta något. Men mötet får veta det.",
    "end": "knasig"
+  },
+  "pol": {
+   "tal": "Det är för sent. Ludde kissar på mattan. Du ser det precis när du ska gå.",
+   "choices": [
+    {
+     "tal": "Torka upp och gå ut.",
+     "go": "promenad",
+     "set": [
+      "sen"
+     ]
+    },
+    {
+     "tal": "Lämna det och gå.",
+     "go": "slut_pol"
+    }
+   ],
+   "place": "hall"
+  },
+  "slut_pol": {
+   "tal": "Du lämnar det och går till jobbet. Hela dagen tänker du på det. När du kommer hem är mattan förstörd, och Sam är mycket arg.",
+   "end": "miss"
+  },
+  "slut_last": {
+   "tal": "Du kommer hem sent på kvällen. Dörren är låst, och du har inga nycklar. Sam svarar inte i telefonen. Du får sitta på trappan.",
+   "end": "miss"
   }
  }
 }

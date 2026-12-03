@@ -67,6 +67,10 @@
        "w": 2
       }
      ]
+    },
+    {
+     "tal": "Gå på utan biljett.",
+     "go": "smyg"
     }
    ]
   },
@@ -248,7 +252,16 @@
    "choices": [
     {
      "tal": "Kör den ändå.",
-     "go": "skog"
+     "go": [
+      {
+       "to": "skog",
+       "w": 1
+      },
+      {
+       "to": "fastnar",
+       "w": 1
+      }
+     ]
     },
     {
      "tal": "Nej, vi väntar.",
@@ -329,6 +342,14 @@
   "slut_sen": {
    "tal": "Du kommer fram sent, men du kommer fram. Du är torr och trött. Det var{vara} inte som du tänkte, men det gick bra.",
    "end": "vanlig"
+  },
+  "smyg": {
+   "tal": "Du går snabbt på bussen utan biljett. Föraren ser dig, och en man som tittar på biljetter stiger på vid nästa hållplats. Du får betala mycket pengar, och du kommer inte till din träff.",
+   "end": "miss"
+  },
+  "fastnar": {
+   "tal": "Bussen kör in i skogen, men vägen är full av lera. Bussen stannar och kommer inte vidare. Ni väntar till morgonen, och du kommer inte till träffen.",
+   "end": "miss"
   }
  }
 }

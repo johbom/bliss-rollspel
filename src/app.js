@@ -81,7 +81,7 @@ async function load() {
   }
   return true;
 }
-const unlocked = (i) => P.set.open || i === 0 || !!P.done[INDEX[i - 1].id];
+const unlocked = (i) => P.set.open || i === 0 || (!!P.done[INDEX[i - 1].id] && P.done[INDEX[i - 1].id].won !== false);
 const endsOf = (st) => Object.entries(st.nodes).filter(([, n]) => n.end).map(([id, n]) => ({ id, kind: n.end }));
 
 // ---------------------------------------------------------------- menyn
@@ -178,7 +178,9 @@ function choose(i) {
   for (const k of Object.keys(state.keep)) P.keep[k] = true;
   if (view.end) {
     const d = P.done[story.id] || (P.done[story.id] = { ends: {} });
-    d.ends[view.id] = true; save();
+    d.ends[view.id] = true;
+    if (view.end !== 'miss') d.won = true; else if (d.won === undefined) d.won = false;
+    save();
   }
   render();
 }
