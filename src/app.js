@@ -111,7 +111,7 @@ function intro() {
   state = view = null; FIT = 1; document.body.classList.remove('playing');
   $('title').textContent = story.title;
   $('back').hidden = false;
-  const paras = story.bakgrund.map((t) => `<div class="para">${sentence(t, { scale: 0.8 })}<p class="sv-text">${esc(clean(t))}</p></div>`).join('');
+  const paras = story.bakgrund.map((t) => `<div class="para">${sentence(t, { scale: 0.8 })}<p class="sr-only">${esc(clean(t))}</p></div>`).join('');
   const cast = Object.entries(story.chars).map(([k, c]) => `<li class="cast" style="--c:${colorOf(k)}"><span class="avatar sm">${sym1(c.sym, 1.3)}</span>
     <span class="cast-t"><b>${esc(c.name)}</b><span class="cast-roll">${esc(c.roll || '')}</span>${c.roll ? `<span class="cast-b">${sentence(c.roll, { scale: 0.6, labels: false })}</span>` : ''}</span></li>`).join('');
   app.innerHTML = `<div class="intro"><div class="intro-title">${sentence(story.titel, { scale: 1.1 })}</div>${paras}
