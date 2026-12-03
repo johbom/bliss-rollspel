@@ -1,0 +1,4 @@
+# Blissmotorn och dess kontrollsummor ska granskas av ägaren.
+/vendor/blissmotor/ @johbom
+/tests/run.js @johbom
+/tools/seal-motor.js @johbom

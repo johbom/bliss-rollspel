@@ -1,0 +1,30 @@
+# Kör testerna (bland annat att Blissmotorn är orörd) på varje push och pull request.
+name: Tester
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/run.js
+      # Blissmotorn får bara ändras avsiktligt: en commit som rör vendor/blissmotor måste ha "Motorbyte:" i meddelandet.
+      - name: Motorn ändras bara i en commit märkt "Motorbyte:"
+        run: |
+          base="${{ github.event.pull_request.base.sha || github.event.before }}"
+          case "$base" in ""|0000000000000000000000000000000000000000) exit 0;; esac
+          bad=""
+          for c in $(git rev-list "$base..${{ github.sha }}"); do
+            if git diff-tree --no-commit-id --name-only -r "$c" | grep -qE '^vendor/blissmotor/(.*\.js|SHA256SUMS)$'; then
+              git log -1 --format=%B "$c" | grep -q '^Motorbyte:' || bad="$bad $c"
+            fi
+          done
+          if [ -n "$bad" ]; then echo "Commits som ändrar vendor/blissmotor utan 'Motorbyte:':$bad"; exit 1; fi
