@@ -7,7 +7,7 @@
   "natt"
  ],
  "level": 4,
- "intro": "En lång resa. Tåget stannar mitt i natten och någon har en genväg.",
+ "intro": "En lång resa. Tåget stannar mitt i natten och någon påstår sig kunna en genväg.",
  "chars": {
   "kond": {
    "name": "Konduktören",
@@ -31,26 +31,46 @@
    "place": "station",
    "say": [
     "station",
+    "tom",
+    ".",
+    "klocka",
+    "gå",
+    "sakta",
+    ".",
+    "luft",
+    "kall",
     ".",
     "tåg",
+    "vänta",
     ".",
     "hav",
-    "!"
+    "lång",
+    "borta",
+    "."
    ],
-   "tal": "Du står på stationen. Tåget går till havet.",
+   "tal": "Stationen är nästan tom. Klockan över perrongen går långsamt, och kall luft drar genom hallen. På spåret väntar nattåget till havet, med ljus i alla fönster.",
    "next": "plats"
   },
   "plats": {
    "place": "tåg",
    "say": [
     "tåg",
-    "komma",
+    "varm",
+    "inne",
+    ".",
+    "lukt",
+    "av",
+    "kaffe",
+    "och",
+    "gammal",
+    "sits",
     ".",
     "jag",
-    "gå",
-    "in"
+    "välja",
+    "plats",
+    "."
    ],
-   "tal": "Tåget kommer. Du går ombord.",
+   "tal": "Det är varmt inne i tåget och det luktar kaffe och gamla sittplatser. Nästan alla platser är lediga. Var sätter du dig?",
    "choices": [
     {
      "say": [
@@ -76,15 +96,26 @@
   "kond1": {
    "who": "kond",
    "say": [
+    "god",
+    "kväll",
+    ".",
     "biljett",
     "?",
     "bra",
-    "!",
-    "god",
-    "resa",
+    ".",
+    "tåg",
+    "gå",
+    "i",
+    "natt",
+    ".",
+    "jag",
+    "komma",
+    "med",
+    "te",
+    "senare",
     "."
    ],
-   "tal": "Biljett? Bra. God resa.",
+   "tal": "God kväll. Biljetten är i ordning, tack. Tåget går hela natten, och jag kommer förbi med te lite senare om du vill.",
    "next": "pelle1"
   },
   "pelle1": {
@@ -92,14 +123,24 @@
    "say": [
     "du",
     "sova",
+    "snart",
     "!",
-    "ha",
-    "ha",
+    "jag",
+    "se",
     "!",
-    "ljud",
+    "du",
+    "bli",
+    "tung",
+    "i",
+    "öga",
+    "!",
+    "du",
+    "låta",
+    "som",
+    "maskin",
     "!"
    ],
-   "tal": "Du somnar! Haha! Du snarkar!",
+   "tal": "Du somnar snart, jag ser det! Dina ögon blir tunga! Och du kommer att låta som ett sågverk! Jag har hört bättre snarkningar på en byggarbetsplats!",
    "choices": [
     {
      "say": [
@@ -140,13 +181,21 @@
     "natt",
     ".",
     "tåg",
-    "stopp",
+    "stanna",
     ".",
     "skog",
+    "på",
+    "alla",
+    "sida",
     ".",
-    "mörk"
+    "inget",
+    "ljus",
+    ".",
+    "ingen",
+    "station",
+    "."
    ],
-   "tal": "Det blir natt. Tåget stannar mitt i skogen.",
+   "tal": "Mitt i natten stannar tåget. Det är kolsvart utanför fönstren, med skog på alla sidor. Ingen station, inga lampor, bara tystnad efter att motorn dött.",
    "choices": [
     {
      "say": [
@@ -186,15 +235,23 @@
    "who": "kond",
    "say": [
     "bro",
-    "stopp",
+    "vara",
+    "stängd",
     ".",
+    "vi",
     "vänta",
-    ".",
     "en",
     "timme",
+    ".",
+    "sedan",
+    "vi",
+    "åka",
+    ".",
+    "ingen",
+    "fara",
     "."
    ],
-   "tal": "Bron är stängd. Vi väntar en timme. Sedan åker vi.",
+   "tal": "Bron längre fram är stängd för kontroll. Vi väntar en timme, sedan åker vi vidare. Det finns ingen anledning att oroa sig.",
    "choices": [
     {
      "say": [
@@ -218,12 +275,25 @@
   "kond3": {
    "who": "kond",
    "say": [
-    "ta",
-    "kompass",
+    "du",
+    "bra",
+    "resenär",
     ".",
-    "hjälp"
+    "ta",
+    "min",
+    "kompass",
+    "ifall",
+    "du",
+    "gå",
+    "själv",
+    ".",
+    "jag",
+    "inte",
+    "tro",
+    "det",
+    "."
    ],
-   "tal": "Ta min kompass, ifall du ändå vill gå själv.",
+   "tal": "Du är en klok resenär som frågar. Ta min kompass, ifall du ändå skulle vilja ge dig av själv. Fast jag tror inte att det är en bra idé.",
    "next": "natt",
    "give": "kompass"
   },
@@ -232,13 +302,22 @@
     "jag",
     "vänta",
     ".",
+    "tåg",
+    "gunga",
+    ".",
     "jag",
     "sova",
     ".",
-    "sol",
-    "komma"
+    "grå",
+    "ljus",
+    "komma",
+    ".",
+    "tåg",
+    "åka",
+    "igen",
+    "."
    ],
-   "tal": "Du väntar och somnar. Tåget går vidare i gryningen.",
+   "tal": "Du väntar. Det blir tyst och skönt, och du somnar mot fönstret. När du vaknar har det blivit grått ljus utanför, och tåget rullar igen.",
    "next": "fram",
    "set": [
     "sovit"
@@ -250,15 +329,23 @@
     "hej",
     "!",
     "jag",
-    "kunna",
+    "känna",
+    "en",
     "kort",
     "väg",
+    "genom",
+    "skog",
+    "!",
+    "hav",
+    "bara",
+    "en",
+    "timme",
     "!",
     "du",
     "komma",
-    "!"
+    "?"
    ],
-   "tal": "Hej! Jag känner en genväg till havet! Följ med!",
+   "tal": "Hej där! Jag känner en genväg genom skogen! Havet ligger bara en timmes promenad bort! Har du lust att följa med? Jag går alltid den vägen!",
    "choices": [
     {
      "say": [
@@ -315,9 +402,20 @@
     "säker",
     "!",
     "bra",
+    "!",
+    "det",
+    "vara",
+    "rolig",
+    "!",
+    "alla",
+    "bli",
+    "mer",
+    "rolig",
+    "utan",
+    "säker",
     "!"
    ],
-   "tal": "Haha! Det ska du inte! Det är det som är roligt!",
+   "tal": "Haha! Du ska inte lita på mig! Det är det som är det roliga! Allt blir roligare när man inte är säker!",
    "choices": [
     {
      "say": [
@@ -355,15 +453,19 @@
    "place": "skog",
    "say": [
     "natt",
-    ".",
     "kall",
     ".",
     "stjärna",
     ".",
+    "ingen",
     "väg",
+    ".",
+    "vänster",
+    "eller",
+    "höger",
     "?"
    ],
-   "tal": "Det är kallt. Stjärnorna lyser. Vilken väg ska du ta?",
+   "tal": "Du kliver ut i natten. Det är kallt, och himlen är full av stjärnor som du aldrig sett i stan. Men ingen stig syns, åt något håll.",
    "choices": [
     {
      "say": [
@@ -402,16 +504,25 @@
    "say": [
     "jag",
     "gå",
-    ".",
-    "jag",
+    "och",
     "gå",
+    ".",
+    "skog",
+    "bli",
+    "tät",
     ".",
     "tåg",
     "borta",
     ".",
-    "ledsen"
+    "jag",
+    "kall",
+    "och",
+    "trött",
+    ".",
+    "ledsen",
+    "."
    ],
-   "tal": "Du går och går. Tåget är borta.",
+   "tal": "Du går och går. Skogen blir tätare, grenarna slår mot ansiktet och tåget har försvunnit bakom dig. Du är kall, trött och ganska ledsen.",
    "choices": [
     {
      "say": [
@@ -433,15 +544,23 @@
   "genvag": {
    "who": "fram",
    "say": [
+    "här",
+    "!",
+    "se",
+    "!",
+    "kort",
+    "väg",
+    "!",
     "bra",
     "väg",
     "!",
-    "se",
-    ".",
     "hav",
+    "ligga",
+    "där",
+    "borta",
     "!"
    ],
-   "tal": "Här! Genvägen! Där borta ser du havet!",
+   "tal": "Här! Se! Genvägen! Jag sa ju det! Där borta, mellan träden, skymtar du ett silverstreck. Det är havet!",
    "next": "hav",
    "set": [
     "framme"
@@ -453,14 +572,20 @@
     "nej",
     "!",
     "fel",
+    "väg",
+    "!",
+    "sjö",
     "!",
     "vatten",
     "!",
     "ha",
     "ha",
+    "ha",
+    "!",
+    "kall",
     "!"
    ],
-   "tal": "Oj! Fel väg! Här är det sjö! Haha!",
+   "tal": "Nej, nej! Fel väg! Här ligger en sjö! Vatten! Jättekallt, kan jag ana! Haha!",
    "choices": [
     {
      "say": [
@@ -485,11 +610,16 @@
     "!",
     "kall",
     "!",
+    "men",
+    "vi",
+    "komma",
+    "över",
+    "!",
     "ha",
     "ha",
     "!"
    ],
-   "tal": "Du blir blöt. Men du kommer över.",
+   "tal": "Du blir genomvåt till knäna och det är iskallt. Men du kommer över, och på andra sidan lyser en glimt av hav.",
    "next": "hav",
    "set": [
     "framme",
@@ -503,12 +633,16 @@
     "!",
     "se",
     "!",
+    "ljus",
+    "blinka",
+    "!",
     "fyr",
     "!",
-    "magi",
+    "något",
+    "magisk",
     "!"
    ],
-   "tal": "Där! Se det blinkande ljuset! Det är en fyr!",
+   "tal": "Där! Se det blinkande ljuset! Det är en fyr! Och den ser inte alls ut som andra fyrar, den ser nästan ut som den väntar på någon.",
    "next": "hav",
    "set": [
     "framme",
@@ -521,26 +655,41 @@
    "say": [
     "tåg",
     "komma",
+    "till",
     "hav",
     ".",
     "god",
-    "morgon"
+    "morgon",
+    ".",
+    "ni",
+    "vara",
+    "framme",
+    "."
    ],
-   "tal": "Nu är vi framme vid havet. God morgon.",
+   "tal": "Nu är vi framme vid havet. God morgon, och tack för resan.",
    "next": "hav"
   },
   "hav": {
    "place": "hav",
    "say": [
     "hav",
+    "stor",
+    "och",
+    "blå",
     ".",
     "sol",
+    "gå",
+    "upp",
     ".",
-    "stor",
+    "vind",
+    "och",
+    "salt",
     ".",
-    "blå"
+    "fågel",
+    "skrika",
+    "."
    ],
-   "tal": "Havet är stort och blått. Solen går upp.",
+   "tal": "Havet ligger stort och blått framför dig. Solen går upp och färgar vågorna guld. Det luktar salt, och måsarna skriker som om de ägde hela stranden.",
    "choices": [
     {
      "say": [
@@ -574,15 +723,25 @@
   "fyren": {
    "say": [
     "fyr",
+    "på",
+    "klippa",
     ".",
     "ljus",
-    ".",
+    "blinka",
+    "som",
     "stjärna",
     ".",
+    "dörr",
+    "stängd",
+    ".",
+    "hål",
+    "för",
     "nyckel",
-    "?"
+    "i",
+    "dörr",
+    "."
    ],
-   "tal": "Fyrens ljus blinkar som en stjärna. Det finns ett nyckelhål i dörren.",
+   "tal": "Fyren står på klippan som en vit pelare. Ljuset blinkar som en stjärna mitt på dagen. Dörren är stängd, med ett gammalt nyckelhål av mässing.",
    "end": "knasig",
    "keep": [
     "fyr"
@@ -590,14 +749,24 @@
   },
   "bra": {
    "say": [
+    "jag",
+    "stå",
+    "vid",
     "hav",
     ".",
-    "sol",
+    "vind",
+    "i",
+    "hår",
     ".",
     "jag",
-    "glad"
+    "glad",
+    ".",
+    "resa",
+    "vara",
+    "bra",
+    "."
    ],
-   "tal": "Du står vid havet. Resan var värd det.",
+   "tal": "Du står vid havet med vinden i håret. Resan var lång och märklig, men du tvekar inte en sekund: den var värd det.",
    "end": "bra"
   },
   "vanlig": {
@@ -606,24 +775,39 @@
     "trött",
     ".",
     "jag",
-    "hem"
+    "åka",
+    "hem",
+    ".",
+    "hav",
+    "vänta",
+    "till",
+    "nästa",
+    "tid",
+    "."
    ],
-   "tal": "Du åker hem. Havet får vänta till nästa gång.",
+   "tal": "Du är trött och tar tåget hem igen. Havet får vänta till nästa gång, och det kommer det att göra tålmodigt.",
    "end": "vanlig"
   },
   "vanlig_slut": {
    "who": "kond",
    "say": [
+    "där",
+    "vara",
     "du",
     "!",
-    "här",
+    "vi",
+    "leta",
     "!",
+    "hoppa",
+    "på",
     "tåg",
     "!",
+    "vi",
+    "åka",
     "hem",
     "!"
    ],
-   "tal": "Där är du! Vi har letat! Hoppa på tåget, vi åker hem.",
+   "tal": "Där är du! Vi har letat överallt! Hoppa på tåget, snabbt nu, så åker vi hem.",
    "end": "vanlig"
   }
  }

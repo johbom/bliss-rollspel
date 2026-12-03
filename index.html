@@ -12,23 +12,23 @@
 </head>
 <body>
 <header id="top">
-  <button type="button" id="back" class="ghost" hidden aria-label="Till äventyren"><span aria-hidden="true">←</span> <span class="lbl">Äventyr</span></button>
+  <button type="button" id="back" class="ghost" hidden aria-label="Till äventyren" data-b="tillbaka" data-sv="Till äventyren" data-bare="1"></button>
   <h1 id="title">Bliss-rollspel</h1>
-  <button type="button" id="open-settings" class="ghost" aria-haspopup="dialog">Inställningar</button>
+  <button type="button" id="open-settings" class="ghost icon" aria-haspopup="dialog" aria-label="Inställningar" title="Inställningar"></button>
 </header>
 <main id="app" tabindex="-1" aria-live="off"></main>
 <div id="sr" class="sr-only" aria-live="polite"></div>
 
 <dialog id="settings" aria-labelledby="set-h">
   <form method="dialog">
-    <h2 id="set-h">Inställningar</h2>
-    <label class="row"><span>Visa ordet under symbolen<small>Stäng av för att träna på att läsa symbolerna.</small></span><input type="checkbox" class="switch" id="set-text"></label>
-    <label class="row"><span>Läs upp med tal<small>Texten läses upp med enhetens svenska röst.</small></span><input type="checkbox" class="switch" id="set-speak"></label>
-    <label class="row"><span>Storlek på symbolerna</span>
-      <select id="set-size"><option value="1">Liten</option><option value="2">Mellan</option><option value="3">Stor</option></select></label>
-    <label class="row"><span>Öppna alla äventyr<small>Annars öppnas nästa äventyr när du klarat det förra.</small></span><input type="checkbox" class="switch" id="set-open"></label>
-    <div class="row"><span>Börja om från början<small>Tar bort allt du klarat.</small></span><button type="button" id="reset" class="ghost">Nollställ</button></div>
-    <div class="actions"><button class="primary" value="close">Klar</button></div>
+    <h2 id="set-h" data-b="ändra" data-sv="Inställningar"></h2>
+    <label class="row"><span><span class="bl" data-b="ord under" data-sv="Visa ordet under symbolen"></span><small>Stäng av för att träna på att läsa symbolerna.</small></span><input type="checkbox" class="switch" id="set-text"></label>
+    <label class="row"><span><span class="bl" data-b="tal" data-sv="Läs upp med tal"></span><small>Texten läses upp med enhetens svenska röst.</small></span><input type="checkbox" class="switch" id="set-speak"></label>
+    <label class="row"><span class="bl" data-b="stor liten" data-sv="Storlek på symbolerna"></span>
+      <select id="set-size" aria-label="Storlek på symbolerna"><option value="1">Liten</option><option value="2">Mellan</option><option value="3">Stor</option></select></label>
+    <label class="row"><span><span class="bl" data-b="öppna alla äventyr" data-sv="Öppna alla äventyr"></span><small>Annars öppnas nästa äventyr när du klarat det förra.</small></span><input type="checkbox" class="switch" id="set-open"></label>
+    <div class="row"><span><span class="bl" data-b="radera alla" data-sv="Börja om från början"></span><small>Tar bort allt du klarat.</small></span><button type="button" id="reset" class="ghost">Nollställ</button></div>
+    <div class="actions"><button class="primary" value="close" data-b="klar" data-sv="Klar"></button></div>
   </form>
 </dialog>
 

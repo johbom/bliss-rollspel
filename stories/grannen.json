@@ -32,11 +32,23 @@
     "hiss",
     "stopp",
     ".",
+    "skylt",
+    "på",
+    "dörr",
+    ".",
     "jag",
     "gå",
-    "trappa"
+    "i",
+    "trappa",
+    ".",
+    "luft",
+    "kall",
+    "och",
+    "lukta",
+    "mat",
+    "."
    ],
-   "tal": "Hissen är sönder. Du går i trappan.",
+   "tal": "Hissen är sönder, med en skylt som någon skrivit för hand. Du får gå i trappan. Luften är kylig och luktar kål och rengöringsmedel från tre olika våningar.",
    "next": "berit1"
   },
   "berit1": {
@@ -45,11 +57,23 @@
     "du",
     "!",
     "hög",
-    "!",
+    "ljud",
+    "hel",
     "natt",
+    "!",
+    "jag",
+    "inte",
+    "sova",
+    ".",
+    "jag",
+    "ha",
+    "öga",
+    "stor",
+    "som",
+    "tallrik",
     "!"
    ],
-   "tal": "Du! Det var högt i natt!",
+   "tal": "Du! Det var oväsen hela natten! Jag har inte sovit en blund, och nu är mina ögon stora som tallrikar!",
    "choices": [
     {
      "say": [
@@ -89,12 +113,21 @@
    "say": [
     "musik",
     "!",
-    "natt",
+    "bas",
     "!",
-    "stopp",
+    "ljud",
+    "i",
+    "vägg",
+    "!",
+    "klocka",
+    "tre",
+    "!",
+    "det",
+    "måste",
+    "sluta",
     "!"
    ],
-   "tal": "Musik! Mitt i natten! Det måste sluta!",
+   "tal": "Musik! Bas! Dunk, dunk, dunk i väggen! Klockan tre på natten! Det måste upphöra, och det genast!",
    "choices": [
     {
      "say": [
@@ -126,9 +159,19 @@
     "bra",
     ".",
     "tack",
+    ".",
+    "ingen",
+    "säga",
+    "det",
+    "vänlig",
+    ".",
+    "du",
+    "inte",
+    "så",
+    "dum",
     "."
    ],
-   "tal": "Bra. Tack.",
+   "tal": "Bra. Tack. Det är första gången någon säger det på ett vettigt sätt. Du är inte så dum som du ser ut.",
    "next": "olle1",
    "set": [
     "beritok"
@@ -141,10 +184,20 @@
     "!",
     "du",
     "!",
-    "stopp",
+    "jag",
+    "veta",
+    "!",
+    "jag",
+    "höra",
+    "du",
+    "!",
+    "du",
+    "ha",
+    "tung",
+    "fot",
     "!"
    ],
-   "tal": "Jo! Det var du! Sluta!",
+   "tal": "Jo! Det var du! Jag vet! Jag hör dina steg varje dag, tunga som en elefants! Och sluta låtsas något annat!",
    "next": "olle1"
   },
   "olle1": {
@@ -156,11 +209,21 @@
     "!",
     "sol",
     "!",
+    "fin",
+    "dag",
+    "!",
     "jag",
     "glad",
+    "!",
+    "komma",
+    "in",
+    "!",
+    "jag",
+    "ha",
+    "kaka",
     "!"
    ],
-   "tal": "Hej hej! Vilken fin dag!",
+   "tal": "Hej hej! Vilken dag! Solen skiner, fåglarna sjunger, och jag har bakat! Kom in, kom in!",
    "choices": [
     {
      "say": [
@@ -189,10 +252,21 @@
     "fest",
     "!",
     "jag",
+    "fylla",
     "år",
+    "!",
+    "många",
+    "vän",
+    "!",
+    "mycket",
+    "musik",
+    "!",
+    "du",
+    "skulle",
+    "komma",
     "!"
    ],
-   "tal": "Ja! Jag fyllde år! Du skulle ha kommit!",
+   "tal": "Ja! Jag fyllde år! Det kom massor av vänner, och vi dansade till långt in på natten! Du skulle ha kommit!",
    "choices": [
     {
      "say": [
@@ -218,12 +292,20 @@
   "ollejo": {
    "who": "olle",
    "say": [
-    "ja",
+    "självklart",
     "!",
     "förlåt",
+    "!",
+    "jag",
+    "fråga",
+    "granne",
+    "också",
+    "!",
+    "jag",
+    "lova",
     "!"
    ],
-   "tal": "Självklart! Förlåt, Berit också!",
+   "tal": "Självklart! Förlåt, förlåt! Jag ber Berit om ursäkt också. Nästa gång blir det tyst som i ett bibliotek!",
    "next": "bamse1",
    "set": [
     "tyst"
@@ -232,13 +314,23 @@
   "tarta": {
    "who": "olle",
    "say": [
+    "tack",
+    "!",
+    "här",
+    "!",
+    "ta",
     "tårta",
     "!",
-    "du",
-    "ta",
+    "stor",
+    "bit",
+    "!",
+    "jag",
+    "ha",
+    "mycket",
+    "mer",
     "!"
    ],
-   "tal": "Här, ta en bit tårta!",
+   "tal": "Tack, tack! Här, ta en bit tårta! En stor bit! Jag har enormt mycket kvar.",
    "next": "bamse1",
    "give": "tårta"
   },
@@ -253,9 +345,18 @@
     "!",
     "jag",
     "älska",
+    "när",
+    "granne",
+    "sur",
+    "!",
+    "jag",
+    "se",
+    "alla",
+    "från",
+    "fönster",
     "!"
    ],
-   "tal": "Haha! Berit är sur! Det är det bästa jag vet!",
+   "tal": "Haha! Hör du Berit! Så sur hon blir! Jag älskar när hon blir sur. Jag ser allt från fönstret, jag missar ingenting.",
    "choices": [
     {
      "say": [
@@ -282,12 +383,23 @@
    "who": "berit",
    "place": "trappa",
    "say": [
-    "du",
-    "!",
     "vad",
-    "?"
+    "vilja",
+    "du",
+    "nu",
+    "?",
+    "jag",
+    "ha",
+    "inte",
+    "tid",
+    ".",
+    "min",
+    "soppa",
+    "koka",
+    "över",
+    "!"
    ],
-   "tal": "Vad vill du nu?",
+   "tal": "Vad vill du nu? Jag har inte tid, min soppa håller på att koka över!",
    "choices": [
     {
      "say": [
@@ -351,15 +463,23 @@
    "say": [
     "tårta",
     "?",
+    "jag",
+    "?",
     "ja",
     ".",
     "tack",
     ".",
     "du",
+    "vara",
     "bra",
-    "."
+    ".",
+    "komma",
+    "in",
+    "på",
+    "kaffe",
+    "!"
    ],
-   "tal": "Tårta? Ja tack. Du är faktiskt riktigt bra.",
+   "tal": "Tårta? Till mig? Ja... tack. Du är faktiskt riktigt vänlig. Kom in på en kopp kaffe någon dag, så kanske jag slutar vara sur.",
    "end": "bra"
   },
   "vanlig": {
@@ -369,9 +489,21 @@
     "ja",
     ".",
     "gå",
-    "!"
+    "nu",
+    ".",
+    "jag",
+    "ha",
+    "soppa",
+    ".",
+    "jag",
+    "ha",
+    "inte",
+    "tid",
+    "med",
+    "samtal",
+    "."
    ],
-   "tal": "Ja ja. Gå nu.",
+   "tal": "Ja ja. Gå nu. Jag har min soppa, och jag har ingen tid med prat.",
    "end": "vanlig"
   },
   "knasig": {
@@ -386,9 +518,16 @@
     "jag",
     "ta",
     "tårta",
+    "!",
+    "jag",
+    "springa",
+    "!",
+    "jag",
+    "aldrig",
+    "sluta",
     "!"
    ],
-   "tal": "Berit! Haha! Jag tar tårtan!",
+   "tal": "Berit! Haha! Titta! Jag har tårtan! Jag springer! Jag springer genom hela huset, och jag stannar aldrig!",
    "end": "knasig"
   }
  }

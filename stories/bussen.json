@@ -6,7 +6,7 @@
   "regn"
  ],
  "level": 2,
- "intro": "Det regnar, bussen kommer och biljetten är borta.",
+ "intro": "Det öser ner, bussen kommer runt hörnet och biljetten är borta.",
  "chars": {
   "forare": {
    "name": "Föraren",
@@ -30,28 +30,42 @@
    "place": "gata",
    "say": [
     "regn",
+    "falla",
+    "tung",
+    ".",
+    "gata",
+    "blank",
     ".",
     "buss",
     "komma",
     ".",
     "jag",
+    "leta",
     "biljett",
-    "?",
-    "borta",
+    ".",
+    "ingen",
     "!"
    ],
-   "tal": "Det regnar. Bussen kommer. Din biljett är borta!",
+   "tal": "Regnet vräker ner och gatan glänser som en svart spegel. Långt borta lyser bussens strålkastare mellan husen. Du rotar i fickorna, men din biljett är borta.",
    "next": "val"
   },
   "val": {
    "place": "gata",
    "say": [
+    "buss",
+    "nära",
+    ".",
+    "jag",
+    "våt",
+    "och",
+    "kall",
+    ".",
     "jag",
     "göra",
     "vad",
     "?"
    ],
-   "tal": "Vad gör du?",
+   "tal": "Bussen närmar sig. Du är genomblöt och kall, och du har ungefär en minut på dig att lösa det här.",
    "choices": [
     {
      "say": [
@@ -99,16 +113,18 @@
   },
   "leta": {
    "say": [
-    "väska",
-    ".",
-    "paraply",
-    ".",
-    "nyckel",
-    ".",
+    "jag",
+    "hitta",
+    "!",
     "biljett",
+    "under",
+    "paraply",
+    "!",
+    "jag",
+    "glad",
     "!"
    ],
-   "tal": "I väskan: ett paraply, en nyckel – och biljetten!",
+   "tal": "Där! Biljetten har gömt sig under paraplyet, vikt till en liten liten fyrkant. Du blåser ut av lättnad.",
    "next": "bussen",
    "give": "biljett"
   },
@@ -120,10 +136,14 @@
     ".",
     "nyckel",
     ".",
+    "gammal",
+    "kaka",
+    ".",
     "ingen",
-    "biljett"
+    "biljett",
+    "."
    ],
-   "tal": "I väskan: ett paraply och en nyckel. Ingen biljett.",
+   "tal": "Du tömmer väskan på bänken: ett paraply, en nyckel och en mycket gammal kaka. Ingen biljett.",
    "next": "val"
   },
   "forare1": {
@@ -132,12 +152,24 @@
     "biljett",
     "?",
     "nej",
-    "!",
+    "?",
+    "då",
+    "du",
     "inte",
+    "få",
     "åka",
+    ".",
+    "regel",
+    "vara",
+    "regel",
+    ".",
+    "jag",
+    "förstå",
+    "du",
+    "våt",
     "."
    ],
-   "tal": "Ingen biljett? Då får du inte åka med. Regler är regler.",
+   "tal": "Ingen biljett? Då får jag tyvärr inte släppa på dig. Regler är regler. Jag ser att du är blöt, men så fungerar det.",
    "next": "val"
   },
   "fram1": {
@@ -148,9 +180,21 @@
     "ha",
     "!",
     "hej",
+    "!",
+    "jag",
+    "se",
+    "regn",
+    "!",
+    "det",
+    "vara",
+    "sol",
+    "!",
+    "du",
+    "se",
+    "fel",
     "!"
    ],
-   "tal": "Haha! Hej!",
+   "tal": "Haha! Hej! Du tror att det regnar? Se dig om! Det är strålande sol! Du ser helt fel, min vän.",
    "choices": [
     {
      "say": [
@@ -188,11 +232,22 @@
     "regn",
     "?",
     "nej",
+    "nej",
     ".",
+    "det",
+    "vara",
     "sol",
-    "!"
+    ".",
+    "jag",
+    "se",
+    "!",
+    "jag",
+    "alltid",
+    "se",
+    "rätt",
+    "."
    ],
-   "tal": "Regn? Jag ser solen. Du ser fel.",
+   "tal": "Regn? Nej, nej, nej. Det är sol. Jag ser det tydligt. Jag ser alltid rätt.",
    "next": "val"
   },
   "ger": {
@@ -202,11 +257,19 @@
     "!",
     "pengar",
     "!",
+    "mycket",
+    "pengar",
+    "!",
     "du",
     "ta",
+    "!",
+    "jag",
+    "ha",
+    "alltid",
+    "pengar",
     "!"
    ],
-   "tal": "Javisst! Här! Ta mina pengar!",
+   "tal": "Javisst! Pengar! Massor av pengar! Ta, ta! Jag har alltid pengar på mig.",
    "next": "val",
    "give": "pengar"
   },
@@ -217,9 +280,15 @@
     "!",
     "mina",
     "pengar",
+    "!",
+    "jag",
+    "spara",
+    "till",
+    "ett",
+    "skepp",
     "!"
    ],
-   "tal": "Nej! Det är mina pengar!",
+   "tal": "Nej! Det är mina pengar! Jag sparar till ett skepp, och det är en mycket seriös sak!",
    "next": "val"
   },
   "dans": {
@@ -229,11 +298,19 @@
     "!",
     "du",
     "dansa",
+    "med",
+    "jag",
     "!",
+    "då",
+    "du",
+    "få",
     "pengar",
+    "!",
+    "alla",
+    "se",
     "!"
    ],
-   "tal": "Dansa med mig så får du pengar!",
+   "tal": "Dansa med mig! Då får du pengar! Alla får titta, det är hela poängen!",
    "choices": [
     {
      "say": [
@@ -261,10 +338,19 @@
    "say": [
     "hej",
     "!",
+    "komma",
+    "in",
+    "från",
+    "regn",
+    ".",
     "biljett",
-    "?"
+    "?",
+    "det",
+    "kosta",
+    "pengar",
+    "."
    ],
-   "tal": "Hej! Vill du köpa en biljett?",
+   "tal": "Kom in ur regnet! Det är varmt här, och det luktar nybakade bullar. Biljetter säljer jag också, om du har pengar.",
    "choices": [
     {
      "say": [
@@ -294,24 +380,38 @@
    "say": [
     "ledsen",
     ".",
-    "nej",
-    ".",
+    "utan",
+    "pengar",
+    "bli",
+    "det",
     "ingen",
     "biljett",
+    ".",
+    "jag",
+    "inte",
+    "få",
+    "bestämma",
     "."
    ],
-   "tal": "Tyvärr. Utan pengar blir det ingen biljett.",
+   "tal": "Jag är ledsen, ska du veta. Utan pengar blir det ingen biljett. Det är inte jag som bestämmer reglerna.",
    "next": "val"
   },
   "kioskbilj": {
    "who": "kiosk",
    "say": [
+    "här",
+    ".",
     "biljett",
     "!",
-    "bra",
+    "springa",
+    "nu",
+    "!",
+    "buss",
+    "gå",
+    "snart",
     "!"
    ],
-   "tal": "Varsågod, här är biljetten!",
+   "tal": "Varsågod, här är din biljett! Spring nu, bussen går om en minut!",
    "next": "bussen",
    "give": "biljett"
   },
@@ -323,11 +423,20 @@
     "?",
     "ja",
     "!",
+    "bra",
+    "!",
     "stiga",
     "på",
-    "!"
+    ".",
+    "där",
+    "vara",
+    "varm",
+    ".",
+    "sitta",
+    "ner",
+    "."
    ],
-   "tal": "Biljett? Ja! Stig på!",
+   "tal": "Biljett? Ja! Stig på. Där inne är det varmt, och ingen blir blöt längre. Sätt dig.",
    "next": "inne"
   },
   "inne": {
@@ -335,10 +444,19 @@
     "buss",
     "varm",
     ".",
+    "fönster",
+    "dimma",
+    ".",
     "regn",
-    "utanför"
+    "trumma",
+    "på",
+    "tak",
+    ".",
+    "alla",
+    "tyst",
+    "."
    ],
-   "tal": "Det är varmt på bussen. Regnet är utanför.",
+   "tal": "Bussen är varm och luktar blöta jackor. Fönstren immar igen, och regnet trummar på taket. Alla är tysta, som om de delade en hemlighet.",
    "choices": [
     {
      "say": [
@@ -371,27 +489,47 @@
   },
   "bra": {
    "say": [
+    "jag",
+    "sitta",
+    "vid",
     "fönster",
     ".",
     "regn",
+    "sluta",
     ".",
     "sol",
-    "!",
-    "bra",
-    "dag"
+    "komma",
+    "fram",
+    ".",
+    "stad",
+    "skina",
+    ".",
+    "stad",
+    "ren",
+    "."
    ],
-   "tal": "Du sitter vid fönstret. Regnet slutar och solen kommer fram.",
+   "tal": "Du sitter vid fönstret. Regnet mojnar, molnen glesnar, och solen kommer fram över en stad som ser nytvättad ut. Det blir faktiskt en bra dag.",
    "end": "bra"
   },
   "vanlig": {
    "say": [
     "jag",
     "stå",
+    "hel",
+    "väg",
+    ".",
+    "buss",
+    "gunga",
     ".",
     "jag",
-    "hem"
+    "hålla",
+    ".",
+    "jag",
+    "komma",
+    "fram",
+    "."
    ],
-   "tal": "Du står hela vägen. Men du kommer fram.",
+   "tal": "Du står hela vägen och håller i en stång medan bussen gungar. Det är inte bekvämt, men du kommer fram, och det är det viktiga.",
    "end": "vanlig"
   },
   "knasig": {
@@ -401,9 +539,19 @@
     "!",
     "alla",
     "dansa",
+    "!",
+    "hel",
+    "buss",
+    "dansa",
+    "!",
+    "man",
+    "dansa",
+    "!",
+    "buss",
+    "dansa",
     "!"
    ],
-   "tal": "Dansa! Alla dansar! Hela bussen dansar!",
+   "tal": "Dansa! Alla dansar! Hela bussen dansar! Föraren dansar! Själva bussen dansar, och den svänger in på fel gata, men ingen bryr sig!",
    "end": "knasig"
   }
  }

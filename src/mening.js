@@ -13,26 +13,26 @@
     cache.set(sym.id, r);
     return r;
   }
-  /** items: [{ sym, word }]. opts: unit (px per åttondels ruta ·100), labels (ord under), gap. */
-  function meningSVG(items, { unit = 6, labels = true, gap = 8 } = {}) {
-    let cursor = 0, minY = 300, maxY = 1700, maxX = 0, pen = 35;
-    const parts = [], labs = [];
-    for (const it of items) {
-      const b = one(it.sym);
-      const dx = cursor * 100 + (parts.length ? gap * 100 : 0) - b.vx;
-      parts.push(`<g transform="translate(${dx.toFixed(1)} 0)">${b.body}</g>`);
-      labs.push({ x: dx + b.vx + b.vw / 2, t: it.word });
-      minY = Math.min(minY, b.vy); maxY = Math.max(maxY, b.vy + b.vh);
-      cursor = (dx + b.vx + b.vw) / 100; maxX = dx + b.vx + b.vw; pen = b.pen;
-    }
-    if (!parts.length) return '';
-    const FS = 300, pad = 60, textY = Math.max(maxY, 1600) + 400;
-    const texts = labels ? labs.map((l) => `<text x="${l.x.toFixed(1)}" y="${textY}" text-anchor="middle" font-size="${FS}" ` +
-      `font-family="Atkinson Hyperlegible Next,Atkinson Hyperlegible,Helvetica,Arial,sans-serif" stroke="none" class="bfill">${esc(l.t)}</text>`).join('') : '';
-    const vy = minY - pad, vh = (labels ? textY + FS * 0.3 : maxY) - vy + pad, vx = -pad, vw = maxX + 2 * pad, k = unit / 100;
-    return `<svg class="mening" xmlns="http://www.w3.org/2000/svg" width="${(vw * k).toFixed(1)}" height="${(vh * k).toFixed(1)}" ` +
-      `viewBox="${vx} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}" stroke="currentColor" stroke-width="${pen}" ` +
-      `stroke-linecap="round" stroke-linejoin="round" fill="none" role="img"><style>.bfill{fill:currentColor}</style>${parts.join('')}${texts}</svg>`;
+  /**
+   * items: [{ sym, word }]. Varje symbol blir en egen liten SVG med gemensam höjdled (så att linjerna går rakt
+   * igenom) och sidan radbryter dem som ord i en text. opts: unit (px per ruta ·100), labels (ord under).
+   */
+  function meningSVG(items, { unit = 6, labels = true } = {}) {
+    if (!items.length) return '';
+    const bs = items.map((it) => one(it.sym));
+    let minY = 300, maxY = 1700;
+    for (const b of bs) { minY = Math.min(minY, b.vy); maxY = Math.max(maxY, b.vy + b.vh); }
+    const FS = 300, pad = 40, textY = Math.max(maxY, 1600) + 400, k = unit / 100;
+    const vy = minY - pad, vh = (labels ? textY + FS * 0.3 : maxY) - vy + pad;
+    const cells = items.map((it, i) => {
+      const b = bs[i], lw = labels ? it.word.length * FS * 0.56 : 0, w = Math.max(b.vw, lw) + 2 * pad;
+      const vx = b.vx - (w - b.vw) / 2;
+      const text = labels ? `<text x="${(b.vx + b.vw / 2).toFixed(1)}" y="${textY}" text-anchor="middle" font-size="${FS}" ` +
+        `font-family="Atkinson Hyperlegible Next,Atkinson Hyperlegible,Helvetica,Arial,sans-serif" stroke="none" class="bfill">${esc(it.word)}</text>` : '';
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="${(w * k).toFixed(1)}" height="${(vh * k).toFixed(1)}" viewBox="${vx.toFixed(1)} ${vy.toFixed(1)} ${w.toFixed(1)} ${vh.toFixed(1)}" ` +
+        `stroke="currentColor" stroke-width="${b.pen}" stroke-linecap="round" stroke-linejoin="round" fill="none" role="img"><style>.bfill{fill:currentColor}</style>${b.body}${text}</svg>`;
+    });
+    return `<span class="mening">${cells.join('')}</span>`;
   }
   root.meningSVG = meningSVG;
 })(window);

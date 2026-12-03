@@ -79,3 +79,21 @@ select{padding:8px 10px;border-radius:10px;border:2px solid var(--rule);backgrou
 .switch{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:52px;height:32px;border-radius:16px;background:var(--rule);cursor:pointer;transition:background .2s}
 .switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}
 .switch:checked{background:var(--accent)} .switch:checked::after{transform:translateX(20px)}
+/* en mening: symbolerna radbryts som ord i en text */
+.mening{display:flex;flex-wrap:wrap;align-items:flex-end;column-gap:.6em;row-gap:.5em}
+.line .mening{row-gap:.9em}
+.line svg,.c-sym svg{max-width:none}
+/* instruktioner i bliss */
+.instr{display:inline-flex;flex-direction:column;gap:2px;align-items:flex-start;color:inherit}
+.instr .sv{font-size:13px;color:var(--dim)}
+.primary .instr .sv,.primary .mening svg{color:inherit}
+.primary .instr .sv{color:inherit;opacity:.85}
+.mening svg{color:inherit}
+.lead{margin-bottom:14px} .q{margin:2px 0 -2px}
+.ghost[data-b] .instr,#top .ghost .instr{align-items:center}
+#open-settings.icon{width:46px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+#open-settings.icon svg{display:block}
+.bl{display:block}
+dialog h2 .instr{flex-direction:row;align-items:center;gap:12px}
+.actions .primary,.actions .ghost{display:inline-flex;align-items:center;justify-content:center}
+#back.ghost{padding:6px 14px}

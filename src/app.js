@@ -8,6 +8,12 @@ const $ = (id) => document.getElementById(id);
 const app = $('app');
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const lex = makeLexicon(BLISS_DATA, BLISS_GLOSSES.sv);
+const gearIcon = (() => {
+  const pts = [];
+  for (let i = 0; i < 8; i++) for (const [d, r] of [[-17, 8], [-9, 10.6], [9, 10.6], [17, 8]]) { const a = (i * 45 + d) * Math.PI / 180; pts.push((r * Math.sin(a)).toFixed(2) + ',' + (-r * Math.cos(a)).toFixed(2)); }
+  return `<svg viewBox="-12 -12 24 24" width="28" height="28" aria-hidden="true"><polygon points="${pts.join(' ')}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`;
+})();
+$('open-settings').innerHTML = gearIcon;
 
 // ---------------------------------------------------------------- sparat (i den här webbläsaren)
 const KEY = 'bliss-rollspel';
@@ -24,6 +30,18 @@ function sentence(tokens, { scale = 1, labels = P.set.text } = {}) {
   return meningSVG(items(tokens), { unit: SIZE[P.set.size] * scale, labels });
 }
 const sym1 = (t, scale = 1) => sentence([t], { scale, labels: false });
+/** En instruktion i bliss: symbolerna, och det skrivna under (eller för skärmläsare när ordet under symbolen är avstängt). */
+function instr(tokens, sv, { scale = 1, bare = false } = {}) {
+  const t = typeof tokens === 'string' ? tokens.split(' ') : tokens;
+  return `<span class="instr">${sentence(t, { scale })}${bare ? `<span class="sr-only">${esc(sv)}</span>` : P.set.text ? `<small class="sv">${esc(sv)}</small>` : `<span class="sr-only">${esc(sv)}</span>`}</span>`;
+}
+/** Fyller alla element med data-b="ord ord" (symboler) och data-sv="text". Knappar får texten som etikett. */
+function fillBliss(root = document) {
+  for (const el of root.querySelectorAll('[data-b]')) {
+    el.innerHTML = instr(el.dataset.b, el.dataset.sv, { scale: el.matches('h2') ? 0.8 : el.id === 'back' ? 0.55 : 0.6, bare: !!el.dataset.bare });
+    if (el.tagName === 'BUTTON') el.setAttribute('aria-label', el.dataset.sv);
+  }
+}
 const plain = (tokens) => tokens.join(' ').replace(/ ([?!.])/g, '$1');
 
 // ---------------------------------------------------------------- tal
@@ -63,13 +81,13 @@ function menu() {
   speechSynthesis?.cancel?.();
   $('title').textContent = 'Bliss-rollspel';
   $('back').hidden = true;
-  app.innerHTML = `<p class="lead">Välj ett äventyr. Läs med symbolerna och välj vad du gör.</p><ul class="stories">${INDEX.map((e, i) => {
+  app.innerHTML = `<div class="lead">${instr('välja äventyr . läsa . välja .', 'Välj ett äventyr. Läs symbolerna och välj vad du gör.', { scale: 0.7 })}</div><ul class="stories">${INDEX.map((e, i) => {
     const st = STORIES[e.id], open = unlocked(i), done = P.done[e.id], ends = endsOf(st), got = done ? Object.keys(done.ends || {}).length : 0;
     return `<li><button type="button" class="story${open ? '' : ' locked'}" data-story="${e.id}" ${open ? '' : 'disabled'} aria-label="${esc(st.title)}${open ? '' : ' – låst'}">
-      <span class="story-sym">${open ? sentence(st.titel, { scale: 1.1 }) : sym1('lås', 1.4)}</span>
+      <span class="story-sym">${open ? sentence(st.titel, { scale: 0.9 }) : sym1('lås', 1.4)}</span>
       <span class="story-meta"><b>${esc(st.title)}</b><small>${esc(st.intro || '')}</small>
         <span class="story-foot"><span class="level" title="Nivå ${st.level}" aria-label="Nivå ${st.level} av 5">${'●'.repeat(st.level)}<i>${'●'.repeat(5 - st.level)}</i></span>
-        ${done ? `<span class="got">✓ ${got}/${ends.length} slut</span>` : open ? '<span class="got new">Ny</span>' : '<span class="got">Klara förra först</span>'}</span></span></button></li>`;
+        ${done ? `<span class="got">${instr('slut', `${got} av ${ends.length} slut`, { scale: 0.6 })}<b>${got}/${ends.length}</b></span>` : open ? `<span class="got new">${instr('ny', 'Ny', { scale: 0.7 })}</span>` : `<span class="got">${instr('lås', 'Klara det förra först', { scale: 0.6 })}</span>`}</span></span></button></li>`;
   }).join('')}</ul>`;
 }
 
@@ -94,22 +112,22 @@ function render(first, quiet) {
   const text = story.nodes[v.id].tal || plain(v.say);
   let choices = '';
   if (v.end) {
-    const kinds = { bra: ['stjärna', 'Bra slut'], vanlig: ['hem', 'Ett slut'], knasig: ['skratta', 'Ett knasigt slut'] };
-    const [ks, kt] = kinds[v.end] || kinds.vanlig;
-    choices = `<div class="end"><div class="end-sym">${sym1(ks, 1.6)}</div><h2>${kt}</h2>
+    const kinds = { bra: ['stjärna', 'bra slut', 'Ett bra slut'], vanlig: ['hem', 'slut', 'Ett slut'], knasig: ['skratta', 'knasig slut', 'Ett knasigt slut'] };
+    const [ks, kt, kv] = kinds[v.end] || kinds.vanlig;
+    choices = `<div class="end"><div class="end-sym">${sym1(ks, 1.6)}</div><h2>${instr(kt.replace('knasig', 'konstig'), kv, { scale: 1.2 })}</h2>
       <p class="small">${endsFound()}</p>
-      <div class="actions"><button type="button" class="primary" data-act="again">Spela igen</button><button type="button" class="ghost" data-act="menu">Till äventyren</button></div></div>`;
+      <div class="actions"><button type="button" class="primary" data-act="again" aria-label="Spela igen">${instr('spela igen', 'Spela igen', { scale: 0.85 })}</button><button type="button" class="ghost" data-act="menu" aria-label="Till äventyren">${instr('tillbaka äventyr', 'Till äventyren', { scale: 0.85 })}</button></div></div>`;
   } else if (v.choices.length) {
-    choices = `<ol class="choices" aria-label="Vad gör du?">${v.choices.map((c, k) => `<li><button type="button" class="choice" data-choice="${c.i}" aria-label="${esc(c.tal || plain(c.say))}">
+    choices = `<div class="q">${instr('jag göra vad ?', 'Vad gör du?', { scale: 0.8 })}</div><ol class="choices" aria-label="Vad gör du?">${v.choices.map((c, k) => `<li><button type="button" class="choice" data-choice="${c.i}" aria-label="${esc(c.tal || plain(c.say))}">
       <kbd aria-hidden="true">${k + 1}</kbd><span class="c-sym">${sentence(c.say, { scale: 0.9 })}</span></button>${CAN_SPEAK && P.set.speak ? `<button type="button" class="ear" data-ear="${c.i}" aria-label="Lyssna: ${esc(c.tal || plain(c.say))}">🔊</button>` : ''}</li>`).join('')}</ol>`;
   } else {
-    choices = `<div class="actions"><button type="button" class="primary go" data-act="next" aria-label="Fortsätt">${sym1('fortsätta', 0.9)}<span>Fortsätt</span></button></div>`;
+    choices = `<div class="actions"><button type="button" class="primary go" data-act="next" aria-label="Fortsätt">${instr('fortsätta', 'Fortsätt', { scale: 1 })}</button></div>`;
   }
   app.innerHTML = `<div class="scene${v.who ? '' : ' narr'}" style="--c:${ch ? colorOf(v.who) : 'var(--dim)'}">
     <div class="bar">${place}<span class="grow"></span>${inv ? `<span class="items" aria-label="Du har">${inv}</span>` : ''}<span class="moods">${moods}</span></div>
     <div class="speaker">${ch ? `<div class="avatar" aria-hidden="true">${sym1(ch.sym, 2.6)}</div>` : ''}
       <div class="bubble"><div class="who">${ch ? esc(ch.name) : 'Berättare'}</div>
-        <div class="line" role="group" aria-label="${esc(text)}">${sentence(v.say, { scale: 1.25 })}</div>
+        <div class="line" role="group" aria-label="${esc(text)}">${sentence(v.say, { scale: 0.9 })}</div>
         ${CAN_SPEAK && P.set.speak ? `<button type="button" class="ear" data-ear="line" aria-label="Lyssna">🔊</button>` : ''}</div></div>
     ${choices}</div>`;
   $('sr').textContent = (ch ? ch.name + ': ' : '') + text;
@@ -164,8 +182,8 @@ $('set-speak').onchange = (e) => { P.set.speak = e.target.checked; save(); if (!
 $('set-size').onchange = (e) => { P.set.size = +e.target.value; save(); redraw(); };
 $('set-open').onchange = (e) => { P.set.open = e.target.checked; save(); redraw(); };
 $('reset').onclick = () => { if (confirm('Ta bort allt du klarat?')) { P = { ...DEF, set: { ...P.set } }; P.done = {}; P.keep = {}; save(); menu(); dlg.close(); } };
-function redraw() { if (view) render(true, true); else if (INDEX.length) menu(); }
+function redraw() { fillBliss(); if (view) render(true, true); else if (INDEX.length) menu(); }
 
-load().then((ok) => { if (ok) menu(); });
+load().then((ok) => { fillBliss(); if (ok) menu(); });
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

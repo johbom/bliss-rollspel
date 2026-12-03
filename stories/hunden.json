@@ -6,7 +6,7 @@
   "borta"
  ],
  "level": 3,
- "intro": "Kväll i parken. Ludde har sprungit iväg och det blir mörkt.",
+ "intro": "Kväll i parken. Ludde har rivit sig loss och mörkret faller.",
  "chars": {
   "ludde": {
    "name": "Ludde",
@@ -42,25 +42,40 @@
     "kväll",
     ".",
     "park",
+    "tyst",
+    ".",
+    "träd",
+    "mörk",
+    ".",
+    "rep",
+    "tom",
+    "i",
+    "min",
+    "hand",
     ".",
     "hund",
     "borta",
     "!"
    ],
-   "tal": "Det är kväll i parken. Ludde är borta!",
+   "tal": "Skymningen lägger sig över parken. Träden blir mörka silhuetter och det är nästan helt tyst. I din hand hänger kopplet, tomt och slappt. Ludde har rivit sig loss.",
    "next": "sok"
   },
   "sok": {
    "place": "park",
    "say": [
-    "jag",
-    "leta",
-    "hund",
+    "luft",
+    "kall",
+    ".",
+    "ljus",
+    "tända",
     ".",
     "var",
+    "jag",
+    "leta",
+    "först",
     "?"
    ],
-   "tal": "Var ska du leta?",
+   "tal": "Det blir kallare för varje minut, och lyktorna längs stigen tänds en efter en. Var ska du börja leta?",
    "choices": [
     {
      "say": [
@@ -133,15 +148,25 @@
    "who": "vakt",
    "say": [
     "hej",
-    "!",
+    ".",
+    "jag",
+    "se",
+    "du",
+    "leta",
+    ".",
     "hund",
     "borta",
     "?",
     "ta",
+    "min",
     "lykta",
-    "!"
+    ".",
+    "den",
+    "lysa",
+    "bra",
+    "."
    ],
-   "tal": "Hej! Har du tappat bort en hund? Ta min ficklampa.",
+   "tal": "God kväll. Jag ser att du letar efter något. En hund, tänker jag. Ta min ficklampa, den lyser långt in i buskarna.",
    "next": "sok",
    "give": "lykta",
    "set": [
@@ -161,13 +186,20 @@
     "?",
     "jag",
     "se",
+    "hund",
+    "!",
+    "jag",
+    "se",
+    "alla",
+    "från",
+    "träd",
     "!",
     "jag",
     "inte",
     "säga",
     "!"
    ],
-   "tal": "Haha! En hund? Jag såg den. Men jag säger inget!",
+   "tal": "Haha! En hund? Jag såg en hund! Jag ser allt härifrån, varje svans, varje tass! Men jag säger ingenting. Inte just nu.",
    "choices": [
     {
      "say": [
@@ -217,13 +249,19 @@
     "tunnel",
     "!",
     "hund",
+    "springa",
+    "mot",
     "tunnel",
     "!",
     "ha",
     "ha",
+    "!",
+    "kanske",
+    "jag",
+    "ljuga",
     "!"
    ],
-   "tal": "Tunneln! Hunden är i tunneln! Fast jag kanske ljuger.",
+   "tal": "Tunneln! Hunden sprang mot tunneln! Det tror jag i alla fall. Eller så ljuger jag. Det är svårt att veta med mig.",
    "next": "sok",
    "set": [
     "tunnel"
@@ -239,35 +277,56 @@
     "!",
     "nej",
     "!",
+    "jag",
+    "inte",
+    "veta",
+    "!",
+    "ha",
     "ha",
     "ha",
     "!"
    ],
-   "tal": "Bron! Nej, skogen! Nej, jag vet inte alls!",
+   "tal": "Bron! Nej, skogen! Nej! Jag har ingen aning! Haha, ni tror alltid på fåglar!",
    "next": "sok"
   },
   "fagelsur": {
    "who": "fagel",
    "say": [
     "dum",
+    "själv",
     "!",
-    "du",
-    "dum",
+    "jag",
+    "säga",
+    "ingenting",
+    "mer",
+    ".",
+    "aldrig",
     "!"
    ],
-   "tal": "Dum själv! Jag säger ingenting mer.",
+   "tal": "Dum själv! Då säger jag ingenting mer. Aldrig, aldrig, aldrig.",
    "next": "sok"
   },
   "bro": {
    "place": "bro",
    "say": [
     "bro",
+    "gammal",
     ".",
     "flod",
+    "svart",
+    "och",
+    "snabb",
     ".",
-    "mörk"
+    "lukt",
+    "av",
+    "vatten",
+    ".",
+    "ljud",
+    "under",
+    "bro",
+    "."
    ],
-   "tal": "Bron går över en mörk flod.",
+   "tal": "Den gamla träbron gnisslar under fötterna. Floden under är svart och snabb, och det luktar vatten och löv. Något rör sig under bron.",
    "choices": [
     {
      "say": [
@@ -299,11 +358,18 @@
    "say": [
     "ingen",
     "hund",
+    "här",
     ".",
+    "men",
     "spår",
+    "i",
+    "lera",
+    "!",
+    "stor",
+    "tass",
     "!"
    ],
-   "tal": "Ingen hund här. Men tassavtryck i leran!",
+   "tal": "Ingen hund här. Men i leran vid brofästet syns tassavtryck, stora och färska, på väg bort från vattnet.",
    "next": "sok",
    "set": [
     "spar"
@@ -313,13 +379,24 @@
    "who": "tjuv",
    "say": [
     "hej",
-    "!",
     "du",
     "!",
+    "fin",
     "lykta",
-    "!"
+    "!",
+    "jag",
+    "inte",
+    "se",
+    "bra",
+    "i",
+    "mörker",
+    ".",
+    "jag",
+    "kunna",
+    "låna",
+    "?"
    ],
-   "tal": "Hej du! Fin ficklampa!",
+   "tal": "Hej där! Vilken fin ficklampa du har! Jag ser inte särskilt bra i mörker. Kan jag få låna den ett tag?",
    "choices": [
     {
      "say": [
@@ -365,15 +442,22 @@
   "tjuv_glad": {
    "who": "tjuv",
    "say": [
-    "bra",
-    "!",
     "tack",
     "!",
+    "du",
+    "vara",
+    "bra",
+    "människa",
+    "!",
+    "jag",
+    "se",
     "hund",
+    "gå",
+    "mot",
     "tunnel",
     "!"
    ],
-   "tal": "Tack! Jag såg en hund gå mot tunneln!",
+   "tal": "Tack! Du är en bra människa. Och hör nu, jag såg faktiskt en hund gå mot tunneln för en stund sedan.",
    "next": "sok",
    "set": [
     "tunnel"
@@ -383,13 +467,20 @@
    "who": "tjuv",
    "say": [
     "hund",
-    "!",
+    "?",
     "ja",
     "!",
+    "stor",
+    "och",
+    "glad",
+    "!",
     "tunnel",
+    "!",
+    "gå",
+    "fort",
     "!"
    ],
-   "tal": "En hund? Ja! Mot tunneln!",
+   "tal": "En hund? Ja! Stor och glad och full av lera! Den gick mot tunneln! Skynda dig!",
    "next": "sok",
    "set": [
     "tunnel"
@@ -401,23 +492,38 @@
     "ha",
     "ha",
     "!",
+    "du",
+    "inte",
+    "tro",
+    "!",
+    "jag",
     "springa",
+    "!",
+    "hej",
+    "då",
     "!"
    ],
-   "tal": "Haha! Spring! Spring!",
+   "tal": "Haha! Du tror inte på mig! Bra! Jag springer! Hej då, hej då!",
    "next": "sok"
   },
   "skog": {
    "place": "skog",
    "say": [
     "skog",
-    ".",
     "mörk",
     ".",
+    "träd",
+    "tät",
+    ".",
     "ljud",
+    "i",
+    "buske",
+    ".",
+    "jag",
+    "rädd",
     "?"
    ],
-   "tal": "Skogen är mörk. Något prasslar.",
+   "tal": "Skogen sluter sig om dig. Träden står tätt och det prasslar i buskarna. Något andas där inne, eller så är det bara vinden.",
    "choices": [
     {
      "say": [
@@ -458,12 +564,21 @@
   "skogljus": {
    "say": [
     "ljus",
+    "lysa",
+    "på",
+    "mark",
+    ".",
+    "tass",
+    "i",
+    "lera",
     ".",
     "spår",
-    ".",
-    "tunnel"
+    "gå",
+    "mot",
+    "tunnel",
+    "."
    ],
-   "tal": "Ljuset visar spår som går mot tunneln.",
+   "tal": "Ljuskäglan glider över marken och stannar vid något. Tassavtryck i den fuktiga jorden, och de leder mot tunneln.",
    "next": "sok",
    "set": [
     "spar"
@@ -471,10 +586,19 @@
   },
   "eko": {
    "say": [
+    "jag",
+    "ropa",
+    ".",
     "ingen",
-    "svar"
+    "svar",
+    ".",
+    "bara",
+    "vind",
+    "och",
+    "tyst",
+    "."
    ],
-   "tal": "Inget svar. Bara tystnad.",
+   "tal": "Du ropar Luddes namn. Inget svar. Bara ekot från träden och vinden i grenarna.",
    "next": "sok"
   },
   "rav1": {
@@ -487,11 +611,18 @@
     "hund",
     "!",
     "nej",
-    "!",
+    ".",
+    "jag",
     "räv",
-    "!"
+    ".",
+    "jag",
+    "vara",
+    "bra",
+    "på",
+    "låtsas",
+    "."
    ],
-   "tal": "Jag är en hund! Nej. Jag är en räv.",
+   "tal": "Haha! Jag är en hund! Nej. Jag är en räv. Jag är bra på att låtsas, det kan du inte neka till.",
    "choices": [
     {
      "say": [
@@ -517,16 +648,24 @@
   "ravhund": {
    "who": "rav",
    "say": [
+    "hund",
+    "?",
     "ja",
     "!",
+    "stor",
+    "och",
+    "bråkig",
+    ".",
     "tunnel",
     "!",
     "du",
-    "ge",
+    "ha",
     "mat",
+    "till",
+    "jag",
     "?"
    ],
-   "tal": "Ja, i tunneln! Har du mat åt mig?",
+   "tal": "En riktig hund? Ja, stor och bråkig och fullständigt omöjlig att få tyst på. I tunneln! Har du någon mat till mig, som tack?",
    "next": "sok",
    "set": [
     "tunnel"
@@ -536,15 +675,20 @@
    "place": "tunnel",
    "say": [
     "tunnel",
+    "svart",
     ".",
-    "mörk",
+    "lukt",
+    "av",
+    "fukt",
     ".",
     "ljud",
+    "i",
+    "mörker",
     ".",
     "hund",
     "?"
    ],
-   "tal": "Det prasslar i tunneln. Är det en hund?",
+   "tal": "Tunneln är svart som en brunn och luktar fukt och gammal sten. Därinne hörs ett ljud, som något som gnager. Är det en hund?",
    "choices": [
     {
      "say": [
@@ -572,10 +716,20 @@
     "här",
     "!",
     "jag",
+    "hitta",
     "skatt",
+    "!",
+    "stor",
+    "ben",
+    "!",
+    "bra",
+    "ben",
+    "i",
+    "hel",
+    "värld",
     "!"
    ],
-   "tal": "Jag är här! Jag hittade en skatt! Ett jättestort ben!",
+   "tal": "Jag är här! Jag har hittat en skatt! Ett jättestort ben! Det bästa benet i hela världen, och jag tänker aldrig dela!",
    "choices": [
     {
      "say": [
@@ -600,15 +754,24 @@
   "skatt": {
    "who": "ludde",
    "say": [
+    "nej",
+    "vänta",
+    "!",
     "inte",
     "ben",
     "!",
     "nyckel",
     "!",
     "guld",
+    "!",
+    "gammal",
+    "!",
+    "den",
+    "lysa",
+    "lite",
     "!"
    ],
-   "tal": "Det är inget ben. Det är en gammal nyckel av guld!",
+   "tal": "Nej, vänta. Det är inget ben. Det är en nyckel! Gammal och gjord av guld, och den lyser faktiskt lite i mörkret!",
    "choices": [
     {
      "say": [
@@ -637,38 +800,64 @@
     "!",
     "mat",
     "!",
+    "varm",
+    "korg",
+    "!",
     "bra",
+    "kväll",
+    "i",
+    "hel",
+    "liv",
     "!"
    ],
-   "tal": "Hem! Mat! Det här var den bästa kvällen någonsin!",
+   "tal": "Hem! Mat! Min varma korg! Det här var den bästa kvällen i hela mitt liv, och du är min allra bästa människa!",
    "end": "bra"
   },
   "knasig": {
    "who": "ludde",
    "say": [
     "nyckel",
+    "lysa",
     "!",
-    "magi",
+    "den",
+    "vilja",
+    "öppna",
+    "något",
+    "stor",
     "!",
     "ha",
     "ha",
+    "!",
+    "jag",
+    "skälla",
     "!"
    ],
-   "tal": "Nyckeln lyser lite i mörkret. Den passar säkert i något stort. Ludde skäller glatt.",
+   "tal": "Nyckeln lyser svagt i handen på dig. Den är gjord för att öppna något stort, någonstans. Ludde skäller förtjust, och ekot rullar genom tunneln.",
    "end": "knasig"
   },
   "vanlig": {
    "say": [
     "jag",
+    "gå",
     "hem",
+    ".",
+    "tom",
+    "rep",
     ".",
     "hund",
     "borta",
     ".",
     "jag",
-    "ledsen"
+    "inte",
+    "sova",
+    ".",
+    "imorgon",
+    "jag",
+    "leta",
+    "igen",
+    "."
    ],
-   "tal": "Du går hem utan Ludde. Imorgon letar du igen.",
+   "tal": "Du går hemåt med det tomma kopplet. Huset är tyst och du kommer inte att sova särskilt bra. Imorgon letar du igen, från första gryningen.",
    "end": "vanlig"
   }
  }

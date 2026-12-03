@@ -6,7 +6,7 @@
   "hem"
  ],
  "level": 1,
- "intro": "En vanlig morgon. En hungrig katt och en kopp kaffe.",
+ "intro": "En vanlig morgon. En hungrig katt med stora åsikter och en kopp kaffe.",
  "chars": {
   "katt": {
    "name": "Misse",
@@ -24,10 +24,23 @@
   "start": {
    "place": "hem",
    "say": [
-    "morgon",
-    "sol"
+    "sol",
+    "skina",
+    "genom",
+    "fönster",
+    ".",
+    "luft",
+    "varm",
+    ".",
+    "kaffe",
+    "lukt",
+    ".",
+    "jag",
+    "fortfarande",
+    "trött",
+    "."
    ],
-   "tal": "Det är morgon. Solen skiner in genom fönstret.",
+   "tal": "Solen skiner in genom fönstret och fyller rummet med värme. Från köket drar doften av nybryggt kaffe. Du är fortfarande trött, men någon har redan bestämt att din morgon har börjat.",
    "next": "kattmat"
   },
   "kattmat": {
@@ -35,9 +48,23 @@
    "say": [
     "jag",
     "hungrig",
+    "!",
+    "mycket",
+    "hungrig",
+    "!",
+    "jag",
+    "vänta",
+    "tyst",
+    "hel",
+    "natt",
+    ".",
+    "du",
+    "inte",
+    "se",
+    "jag",
     "!"
    ],
-   "tal": "Jag är hungrig! Nu! Genast!",
+   "tal": "Jag är hungrig! Fruktansvärt hungrig! Jag har suttit helt tyst hel natten och väntat på dig, och du har inte ens sett mig!",
    "choices": [
     {
      "say": [
@@ -79,9 +106,16 @@
     "vänta",
     "lång",
     "tid",
+    ".",
+    "jag",
+    "nästan",
+    "dö",
+    "här",
+    "på",
+    "golv",
     "!"
    ],
-   "tal": "Vänta? Jag har väntat i HELA mitt liv!",
+   "tal": "Vänta? Jag har väntat i hundra år. Jag håller på att försvinna här på golvet, mitt framför dina ögon.",
    "choices": [
     {
      "say": [
@@ -109,9 +143,25 @@
    "who": "katt",
    "say": [
     "jag",
-    "sur"
+    "sur",
+    ".",
+    "jag",
+    "sitta",
+    "på",
+    "jacka",
+    ".",
+    "du",
+    "få",
+    "hår",
+    "på",
+    "jacka",
+    ".",
+    "du",
+    "välja",
+    "detta",
+    "!"
    ],
-   "tal": "Då blir jag sur. Jag sätter mig på din jacka.",
+   "tal": "Då blir jag sur. Jag lägger mig på din bästa jacka och lämnar varenda hår jag har. Det var du som valde det här.",
    "next": "kok",
    "set": [
     "jacka"
@@ -123,10 +173,21 @@
     "du",
     "hungrig",
     "?",
-    "ha",
-    "ha"
+    "så",
+    "rolig",
+    ".",
+    "men",
+    "jag",
+    "äta",
+    "först",
+    ".",
+    "jag",
+    "alltid",
+    "äta",
+    "först",
+    "!"
    ],
-   "tal": "Du också? Gissa vem som äter först. Jag.",
+   "tal": "Du är hungrig också? Så roligt. Det spelar ingen roll, jag äter ändå först. Jag äter alltid först.",
    "choices": [
     {
      "say": [
@@ -144,10 +205,25 @@
   "mat": {
    "who": "katt",
    "say": [
+    "mat",
     "bra",
-    "mat"
+    ".",
+    "jag",
+    "äta",
+    ".",
+    "det",
+    "vara",
+    "nästan",
+    "nog",
+    "bra",
+    ".",
+    "jag",
+    "inte",
+    "säga",
+    "tack",
+    "."
    ],
-   "tal": "Mums. Det här är nästan bra nog.",
+   "tal": "Mums. Det här är nästan tillräckligt bra. Jag säger inte tack, men jag har tänkt det.",
    "next": "kok",
    "set": [
     "matad"
@@ -158,9 +234,23 @@
    "place": "kök",
    "say": [
     "god",
-    "morgon"
+    "morgon",
+    ".",
+    "kaffe",
+    "varm",
+    ".",
+    "du",
+    "se",
+    "trött",
+    "ut",
+    ".",
+    "du",
+    "vilja",
+    "ha",
+    "kaffe",
+    "?"
    ],
-   "tal": "God morgon! Vill du ha kaffe?",
+   "tal": "God morgon! Kaffet är varmt, och du ser ut som någon som inte sovit särskilt mycket. Vill du ha en kopp?",
    "choices": [
     {
      "say": [
@@ -196,30 +286,73 @@
    "who": "sam",
    "say": [
     "kaffe",
-    "bra"
+    "stark",
+    ".",
+    "som",
+    "du",
+    "vilja",
+    ".",
+    "sitta",
+    "här",
+    ".",
+    "ingen",
+    "bråttom",
+    ".",
+    "nästan",
+    "ingen",
+    "."
    ],
-   "tal": "Varsågod. Starkt, precis som du vill ha det.",
+   "tal": "Varsågod. Starkt, som du vill ha det. Sätt dig en stund, det är ingen brådska. Nästan ingen.",
    "next": "katt2"
   },
   "vatten": {
    "who": "sam",
    "say": [
     "vatten",
-    "bra"
+    "kall",
+    "och",
+    "ren",
+    ".",
+    "det",
+    "vara",
+    "också",
+    "val",
+    ".",
+    "jag",
+    "ta",
+    "kaffe",
+    "själv",
+    "."
    ],
-   "tal": "Okej. Vatten är också bra.",
+   "tal": "Okej, vatten. Kallt och rent, det är också ett val. Jag tar kaffet själv.",
    "next": "katt2"
   },
   "trott": {
    "who": "sam",
    "say": [
-    "sova",
+    "trött",
     "?",
-    "nej",
+    "jag",
+    "förstå",
+    ".",
+    "men",
+    "du",
+    "ha",
+    "möte",
+    "om",
+    "en",
+    "timme",
+    ".",
+    "nu",
+    "bli",
+    "det",
     "kaffe",
-    "!"
+    ".",
+    "stor",
+    "kopp",
+    "."
    ],
-   "tal": "Sova lite till? Nej, du ska iväg. Här, ta kaffe.",
+   "tal": "Trött? Det förstår jag. Men du har ett möte om en timme, så nu blir det kaffe. Ett stort.",
    "next": "katt2",
    "mood": {
     "sam": 1
@@ -233,10 +366,23 @@
     "gå",
     "ut",
     "?",
-    "nej",
-    "!"
+    "utan",
+    "jag",
+    "?",
+    "jag",
+    "sitta",
+    "stanna",
+    "i",
+    "tom",
+    "hus",
+    ".",
+    "i",
+    "mörker",
+    ".",
+    "ensam",
+    "."
    ],
-   "tal": "Ska du gå ut? Utan mig? Typiskt.",
+   "tal": "Ska du gå ut? Utan mig? Jag blir kvar i det tomma huset, i det mörka mörkret, alldeles ensam med mina tankar.",
    "choices": [
     {
      "say": [
@@ -283,14 +429,25 @@
    "say": [
     "jag",
     "sitta",
+    "i",
     "fönster",
     ".",
+    "jag",
+    "titta",
+    "på",
+    "fågel",
+    ".",
+    "jag",
+    "inte",
+    "vänta",
+    "på",
     "du",
+    ".",
     "komma",
     "snart",
     "."
    ],
-   "tal": "Jag sitter i fönstret och väntar. Kom snart.",
+   "tal": "Jag sätter mig i fönstret och tittar på fåglarna. Jag väntar absolut inte på dig. Kom snart.",
    "end": "bra"
   },
   "vanlig": {
@@ -299,9 +456,21 @@
     "jag",
     "inte",
     "sur",
-    "!"
+    ".",
+    "jag",
+    "sitta",
+    "här",
+    ".",
+    "jag",
+    "titta",
+    "bort",
+    ".",
+    "det",
+    "betyda",
+    "ingenting",
+    "."
    ],
-   "tal": "Hmm. Jag låtsas att jag inte bryr mig.",
+   "tal": "Jag är inte sur. Jag sitter bara här och tittar åt andra hållet, helt neutralt. Det betyder ingenting.",
    "end": "vanlig"
   },
   "knasig": {
@@ -313,9 +482,21 @@
     "komma",
     "!",
     "jag",
-    "väska"
+    "åka",
+    "i",
+    "väska",
+    ".",
+    "ingen",
+    "få",
+    "veta",
+    ".",
+    "möte",
+    "få",
+    "veta",
+    "snart",
+    "."
    ],
-   "tal": "Ja! Jag följer med! Fast jag åker i väskan.",
+   "tal": "Ja! Jag följer med! Jag åker i väskan och ingen kommer någonsin att få veta det. Förutom mötet, som kommer att få veta det väldigt snabbt.",
    "end": "knasig"
   }
  }
