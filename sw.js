@@ -1,8 +1,8 @@
 /* Service worker: appen fungerar utan nät efter första besöket. Nätet först, kopian som reserv.
    Lägger du till en fil appen behöver: skriv in den i CORE och höj VERSION. Äventyren hämtas ur stories/index.json. */
-const VERSION = '1';
+const VERSION = '2';
 const CACHE = 'bliss-rollspel-' + VERSION;
-const CORE = ['./', 'index.html', 'rollspel.css', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-maskable.svg',
+const CORE = ['./', 'index.html', 'rollspel.css', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-maskable.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png',
   'src/lexikon.js', 'src/mening.js', 'src/story.js', 'src/app.js',
   'vendor/blissmotor/bliss-data.js', 'vendor/blissmotor/glosses-sv.js', 'vendor/blissmotor/bliss-shapes.js', 'vendor/blissmotor/bliss-engine.js',
   'stories/index.json'];

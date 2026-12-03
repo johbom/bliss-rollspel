@@ -8,7 +8,15 @@ Vissa karaktärer är trygga och går att gissa, andra är oberäkneliga.
 - Sex äventyr i nivåer, nästa öppnas när du klarat det förra. Valen kan ge olika slut. Vissa saker följer med mellan äventyren.
 - Allt körs i webbläsaren, kan installeras som app (PWA) och fungerar utan nät. Framsteg sparas i webbläsaren.
 
-## Kör
+**Öppna appen:** https://johbom.github.io/bliss-rollspel/
+
+Fungerar i webbläsaren på dator, surfplatta och mobil och kan installeras som app (iPhone: Safari → Dela → Lägg till på hemskärmen; Android: Chrome → Installera app). Installerad fungerar den utan internet.
+
+## Publicera en ny version
+
+Höj `VERSION` i `sw.js` (och lägg nya filer i `CORE`), kör `node tests/run.js`, commita och pusha till `main`. GitHub Pages (Settings → Pages → Deploy from a branch → `main`, `/ (root)`) publicerar då automatiskt, och de som har appen installerad får den nya versionen nästa gång de öppnar den med nät.
+
+## Kör lokalt
 
 Appen måste öppnas via en webbserver (äventyren hämtas som filer), t.ex. `python3 -m http.server` i mappen.
 
