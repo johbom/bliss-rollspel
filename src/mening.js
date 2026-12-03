@@ -17,12 +17,12 @@
    * items: [{ sym, word }]. Varje symbol blir en egen liten SVG med gemensam höjdled (så att linjerna går rakt
    * igenom) och sidan radbryter dem som ord i en text. opts: unit (px per ruta ·100), labels (ord under).
    */
-  function meningSVG(items, { unit = 6, labels = true } = {}) {
+  function meningSVG(items, { unit = 6, labels = true, font = 0 } = {}) {
     if (!items.length) return '';
     const bs = items.map((it) => one(it.sym));
     let minY = 300, maxY = 1700;
     for (const b of bs) { minY = Math.min(minY, b.vy); maxY = Math.max(maxY, b.vy + b.vh); }
-    const FS = 300, pad = 40, textY = Math.max(maxY, 1600) + 400, k = unit / 100;
+    const k = unit / 100, FS = font ? font / k : 300, pad = 40, textY = Math.max(maxY, 1600) + FS * 1.35;
     const vy = minY - pad, vh = (labels ? textY + FS * 0.3 : maxY) - vy + pad;
     const cells = items.map((it, i) => {
       const b = bs[i], lw = labels ? it.word.length * FS * 0.56 : 0, w = Math.max(b.vw, lw) + 2 * pad;
