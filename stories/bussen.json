@@ -6,11 +6,12 @@
   "regn"
  ],
  "level": 2,
- "intro": "Det regnar, bussen kommer snart och din biljett är borta.",
+ "intro": "Regn, en busstur som kan gå fel och en träff med en gammal vän.",
  "bakgrund": [
   "Du ska till en viktig träff i dag. Du gick från hemmet i god tid, men det regnar mycket.",
   "Du står vid en busshållplats. Bussen kommer om en liten stund. Du behöver en biljett, men den är inte i fickan.",
-  "Vid hållplatsen finns en kiosk och en bänk. På bänken sitter en man som du inte känner."
+  "Vid hållplatsen finns en kiosk och en bänk. På bänken sitter en man som du inte känner.",
+  "Du ska träffa din gamla vän Vera. Det var{vara} länge sedan, och hon har något viktigt att säga."
  ],
  "chars": {
   "forare": {
@@ -29,6 +30,18 @@
    "name": "Främlingen",
    "sym": "främling",
    "roll": "en man på bänken, ingen vet vem han är",
+   "typ": "oberäknelig"
+  },
+  "vera": {
+   "name": "Vera",
+   "sym": "kvinna",
+   "roll": "din gamla vän, som du ska träffa",
+   "typ": "trygg"
+  },
+  "servit": {
+   "name": "Servitören",
+   "sym": "man",
+   "roll": "mannen som arbetar där",
    "typ": "oberäknelig"
   }
  },
@@ -334,14 +347,20 @@
   "slut_katt": {
    "who": "forare",
    "tal": "Tack för hjälpen! Du får åka gratis nästa dag. Och katten får vara med, så länge den är tyst.",
-   "end": "bra",
+   "next": "stad0",
+   "set": [
+    "katt"
+   ],
    "keep": [
     "forare"
    ]
   },
   "slut_sen": {
    "tal": "Du kommer fram sent, men du kommer fram. Du är torr och trött. Det var{vara} inte som du tänkte, men det gick bra.",
-   "end": "vanlig"
+   "next": "stad0",
+   "set": [
+    "sen"
+   ]
   },
   "smyg": {
    "tal": "Du går snabbt på bussen utan biljett. Föraren ser dig, och en man som tittar på biljetter stiger på vid nästa hållplats. Du får betala mycket pengar, och du kommer inte till din träff.",
@@ -350,6 +369,413 @@
   "fastnar": {
    "tal": "Bussen kör in i skogen, men vägen är full av lera. Bussen stannar och kommer inte vidare. Ni väntar till morgonen, och du kommer inte till träffen.",
    "end": "miss"
+  },
+  "stad0": {
+   "tal": "Du går av bussen vid torget. Det har slutat regna, och gatorna glänser. Du ska träffa Vera i ett litet hus med kaffe.",
+   "place": "stad",
+   "next": [
+    {
+     "to": "stad_sen",
+     "if": [
+      "sen"
+     ]
+    },
+    {
+     "to": "stad1",
+     "if": [
+      "!sen"
+     ]
+    }
+   ]
+  },
+  "stad_sen": {
+   "tal": "Du tittar på klockan. Du är mycket sen. Vera har säkert väntat länge. Du måste springa.",
+   "next": "stad1"
+  },
+  "stad1": {
+   "tal": "Torget är fullt av människor. Det finns blommor, en gammal fontän och ett fönster i en butik med en stor klocka. Huset med kaffe ligger på andra sidan.",
+   "choices": [
+    {
+     "tal": "Gå raka vägen.",
+     "go": "cafe0"
+    },
+    {
+     "tal": "Ta blommor.",
+     "go": "blommor"
+    },
+    {
+     "tal": "Titta på klockan i fönstret.",
+     "go": "klocka"
+    }
+   ]
+  },
+  "blommor": {
+   "tal": "Det luktar friskt vid blommorna. En gammal kvinna säljer buketter. En bukett kostar pengar.",
+   "place": "torg",
+   "choices": [
+    {
+     "tal": "Ta en bukett.",
+     "go": "blommor_kop",
+     "if": [
+      "har:pengar"
+     ],
+     "take": "pengar"
+    },
+    {
+     "tal": "Jag har inga pengar.",
+     "go": "blommor_nej"
+    },
+    {
+     "tal": "Gå vidare.",
+     "go": "cafe0"
+    }
+   ]
+  },
+  "blommor_kop": {
+   "tal": "Du köper en stor, gul bukett. Kvinnan ler och ger dig en liten blomma till. Den är gratis.",
+   "next": "cafe0",
+   "give": "blommor",
+   "set": [
+    "gav"
+   ]
+  },
+  "blommor_nej": {
+   "tal": "Kvinnan tittar på dig. Hon ger dig en blomma, helt gratis. Hon säger att alla ska ha en blomma i dag.",
+   "next": "cafe0",
+   "give": "blommor"
+  },
+  "klocka": {
+   "tal": "Klockan i fönstret är gammal och vacker. Den går bakåt! Människor stannar och tittar.",
+   "place": "torg",
+   "choices": [
+    {
+     "tal": "Titta länge.",
+     "go": "klocka_lang"
+    },
+    {
+     "tal": "Gå in i butiken.",
+     "go": "klocka_in"
+    },
+    {
+     "tal": "Gå vidare.",
+     "go": "cafe0"
+    }
+   ]
+  },
+  "klocka_lang": {
+   "tal": "Du tittar och tittar. När du vaknar upp har det gått en lång stund. Du springer mot huset med kaffe.",
+   "next": "cafe0",
+   "set": [
+    "sen3"
+   ]
+  },
+  "klocka_in": {
+   "tal": "I butiken står en gammal man. Han säger att klockan visar vad man tänker på, inte vad klockan är. Han ger dig en liten klocka.",
+   "next": "cafe0",
+   "give": "klocka"
+  },
+  "cafe0": {
+   "tal": "Huset är litet och varmt. Det luktar kaffe och bullar. Vera sitter vid ett bord vid fönstret och tittar på dörren.",
+   "place": "kaffe",
+   "next": [
+    {
+     "to": "vera_borta",
+     "if": [
+      "sen3",
+      "sen"
+     ]
+    },
+    {
+     "to": "vera1",
+     "if": [
+      "!sen3"
+     ]
+    },
+    {
+     "to": "vera1",
+     "if": [
+      "!sen"
+     ]
+    }
+   ]
+  },
+  "vera_borta": {
+   "tal": "Du ser dig om, men Vera är inte där. Servitören säger att en kvinna gick för en kvart sedan. Hon lämnade en lapp.",
+   "next": "lapp"
+  },
+  "lapp": {
+   "tal": "På lappen står: Jag väntade. Jag hade något viktigt att säga. Ring mig. Du står där med blommor eller tomma händer. Ingen svarar på din telefon.",
+   "end": "miss"
+  },
+  "vera1": {
+   "who": "vera",
+   "tal": "Äntligen! Jag trodde att du inte skulle komma. Sitt, sitt! Jag har så mycket att tala om.",
+   "choices": [
+    {
+     "tal": "Förlåt att jag kom.",
+     "go": "vera_forlat"
+    },
+    {
+     "tal": "Jag tog med blommor.",
+     "go": "vera_blommor",
+     "if": [
+      "har:blommor"
+     ]
+    },
+    {
+     "tal": "Hur är det med dig?",
+     "go": "vera_mar"
+    }
+   ]
+  },
+  "vera_forlat": {
+   "who": "vera",
+   "tal": "Det gör inget. Du kom, och det är det viktiga. Servitören! Kan vi få kaffe?",
+   "next": "servit1"
+  },
+  "vera_blommor": {
+   "who": "vera",
+   "tal": "Blommor! Vad fina. De är gula, precis som min gamla trädgård. Tack. Du vet alltid vad jag vill ha.",
+   "next": "servit1",
+   "mood": {
+    "vera": 2
+   }
+  },
+  "vera_mar": {
+   "who": "vera",
+   "tal": "Jag är bra, men jag har ett problem. Jag ska tala om det, men först kaffe. Servitören!",
+   "next": "servit1",
+   "mood": {
+    "vera": 1
+   }
+  },
+  "servit1": {
+   "tal": "Servitören kommer med en bricka. Han ser glad ut, men han går som om golvet rör sig. Han ställer ner kaffet och tittar på dig.",
+   "next": [
+    {
+     "to": "servit_katt",
+     "if": [
+      "katt"
+     ]
+    },
+    {
+     "to": "servit2",
+     "if": [
+      "!katt"
+     ]
+    }
+   ]
+  },
+  "servit_katt": {
+   "who": "servit",
+   "tal": "Vad är det där i din väska? Ett djur? Djur är inte tillåtna här! Eller är de? Jag vet inte. Jag frågar chefen.",
+   "choices": [
+    {
+     "tal": "Det är en katt.",
+     "go": "servit_katt2"
+    },
+    {
+     "tal": "Det är en väska.",
+     "go": "servit_vaska"
+    },
+    {
+     "tal": "Hon är tyst.",
+     "go": "servit_tyst"
+    }
+   ]
+  },
+  "servit_katt2": {
+   "who": "servit",
+   "tal": "En katt! Jag älskar katter! Jag har fem hemma. Jag tar med en bit fisk till henne!",
+   "next": "servit2",
+   "give": "fisk"
+  },
+  "servit_vaska": {
+   "who": "servit",
+   "tal": "Då är det en väska som spinner. Det är också tillåtet, tror jag.",
+   "next": "servit2"
+  },
+  "servit_tyst": {
+   "who": "servit",
+   "tal": "Då är det i ordning. Men tala om för henne att inte hoppa på borden.",
+   "next": "servit2"
+  },
+  "servit2": {
+   "who": "servit",
+   "tal": "Servitören tappar kaffet. Det går över bordet, och Vera hoppar upp. Han tar en trasa och torkar fel bord.",
+   "next": "vera2"
+  },
+  "vera2": {
+   "who": "vera",
+   "tal": "Nu kan vi prata. Jag har fått två jobb: ett jobb här i staden, och ett jobb långt borta, vid havet. Jag vet inte vad jag ska göra.",
+   "choices": [
+    {
+     "tal": "Stanna här.",
+     "go": "rad_stanna"
+    },
+    {
+     "tal": "Flytta till havet.",
+     "go": "rad_hav"
+    },
+    {
+     "tal": "Vad vill du själv?",
+     "go": "rad_fraga",
+     "mood": {
+      "vera": 1
+     }
+    }
+   ]
+  },
+  "rad_stanna": {
+   "who": "vera",
+   "tal": "Här? Men jag har bott här hela mitt liv. Skulle det inte vara skönt med något annat? Men du kanske har rätt.",
+   "next": "cafe_mitt",
+   "set": [
+    "stanna"
+   ]
+  },
+  "rad_hav": {
+   "who": "vera",
+   "tal": "Havet! Det låter vackert. Men jag känner ingen där. Och jag är rädd för att åka ensam.",
+   "next": "cafe_mitt",
+   "set": [
+    "hav"
+   ]
+  },
+  "rad_fraga": {
+   "who": "vera",
+   "tal": "Vad jag vill? Ingen har frågat mig det förut. Jag vill se havet. Men jag vill också ha dig nära. Det är svårt.",
+   "next": "cafe_mitt",
+   "set": [
+    "fragade"
+   ]
+  },
+  "cafe_mitt": {
+   "tal": "Det blir tyst en stund. Ni dricker kaffe. Utanför går människor på gatan. Servitören står vid disken och tittar på er.",
+   "next": "fram_dyker"
+  },
+  "fram_dyker": {
+   "tal": "Dörren öppnas med ett ljud. Främlingen kommer in, och han bär en stor båt av papper på huvudet. Han ropar åt alla.",
+   "next": "fram_cafe"
+  },
+  "fram_cafe": {
+   "who": "fram",
+   "tal": "Hej! Här är jag! Jag har kommit för att sälja skepp! Skepp till alla! Du där, ska du ha ett skepp?",
+   "choices": [
+    {
+     "tal": "Nej tack.",
+     "go": "fram_nej"
+    },
+    {
+     "tal": "Hur mycket kostar det?",
+     "go": "fram_pris",
+     "if": [
+      "har:pengar"
+     ]
+    },
+    {
+     "tal": "Vera behöver ett skepp.",
+     "go": "fram_vera"
+    }
+   ]
+  },
+  "fram_nej": {
+   "who": "fram",
+   "tal": "Alla säger nej! Ingen vill ha skepp! Jag går och säljer dem till havet!",
+   "next": "vera3"
+  },
+  "fram_pris": {
+   "who": "fram",
+   "tal": "Du får det för alla pengar du har! Det är ett bra pris!",
+   "next": "fram_kop"
+  },
+  "fram_kop": {
+   "tal": "Du ger honom pengarna, och han ger dig ett litet skepp av papper. Det är vackert vikt. Vera ser på det och ler.",
+   "next": "vera3",
+   "take": "pengar",
+   "set": [
+    "skepp"
+   ]
+  },
+  "fram_vera": {
+   "tal": "Vera tittar på skeppet. Sedan tittar hon på dig. Du ser att hon tänker på havet.",
+   "next": "vera3",
+   "set": [
+    "fragade"
+   ]
+  },
+  "vera3": {
+   "who": "vera",
+   "tal": "Vera sitter tyst och tittar på kaffet. Sedan tittar hon upp. Jag tror att jag vet vad jag vill. Men jag vill höra vad du tycker.",
+   "choices": [
+    {
+     "tal": "Jag följer med dig.",
+     "go": "slut_hav"
+    },
+    {
+     "tal": "Gör som du vill.",
+     "go": "slut_fri",
+     "if": [
+      "fragade"
+     ]
+    },
+    {
+     "tal": "Jag vet inte.",
+     "go": "slut_osaker"
+    },
+    {
+     "tal": "Du ska stanna här.",
+     "go": "slut_tvang"
+    }
+   ]
+  },
+  "slut_hav": {
+   "who": "vera",
+   "tal": "Du följer med? Menar du det? Då åker vi! Servitören, vi vill betala.",
+   "next": [
+    {
+     "to": "slut_bra",
+     "if": [
+      "skepp"
+     ]
+    },
+    {
+     "to": "slut_bra",
+     "if": [
+      "fragade"
+     ]
+    },
+    {
+     "to": "slut_vanlig2",
+     "if": [
+      "!skepp",
+      "!fragade"
+     ]
+    }
+   ]
+  },
+  "slut_fri": {
+   "who": "vera",
+   "tal": "Tack. Det var{vara} det jag behövde höra. Jag åker till havet, och du ska komma på besök. Servitören, vi vill betala!",
+   "next": "slut_bra"
+  },
+  "slut_vanlig2": {
+   "tal": "Det blir en trevlig stund, men Vera är inte säker. Ni tar kaffe och pratar om annat. Hon åker hem och funderar.",
+   "end": "vanlig"
+  },
+  "slut_osaker": {
+   "who": "vera",
+   "tal": "Ja, det är svårt. Vi tänker på det. Jag skriver till dig i kväll.",
+   "end": "vanlig"
+  },
+  "slut_tvang": {
+   "who": "vera",
+   "tal": "Du säger vad jag ska göra? Du har aldrig frågat vad jag vill. Jag trodde att du var{vara} min vän.",
+   "end": "miss"
+  },
+  "slut_bra": {
+   "tal": "Vera betalar och reser sig. Hon tar din arm. Ni går ut i solen, och bussen väntar vid hållplatsen. Ni åker den tillsammans mot havet.",
+   "end": "bra"
   }
  }
 }

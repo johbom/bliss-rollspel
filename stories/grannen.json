@@ -6,11 +6,12 @@
   "hus"
  ],
  "level": 1,
- "intro": "Hissen är trasig, ett paket har kommit fel och en hund har egna planer.",
+ "intro": "Ett paket, en sur granne och en middag som kan sluta hur som helst.",
  "bakgrund": [
   "Du bor på tredje våningen i ett stort hus. Hissen är trasig, så alla måste gå i trappan.",
   "Kvällen före hade grannen Olle fest, och man hörde musiken i hela huset. I dag står ett paket utanför din dörr. Det är adresserat till Berit, grannen på våningen under.",
-  "Berit är ofta sur. Olle är nästan alltid glad. Hans hund Bamse har sina idéer."
+  "Berit är ofta sur. Olle är nästan alltid glad. Hans hund Bamse har sina idéer.",
+  "På kvällen ska du komma på middag hos Berit. Då ska alla ses: Berit, Olle och Bamse."
  ],
  "chars": {
   "olle": {
@@ -360,16 +361,20 @@
   },
   "slut_berit": {
    "who": "berit",
-   "tal": "Nej. Det gjorde hon inte. Tack för att du kom med paketet. Du får gärna komma på soppa en dag. Du och den där Olle också.",
-   "end": "bra",
-   "keep": [
-    "berit"
+   "tal": "Nej. Det gjorde hon inte. Tack för att du kom med paketet. Kom på soppa i kväll. Du och den där Olle också.",
+   "next": "kvall0",
+   "set": [
+    "inbjuden",
+    "tankte"
    ]
   },
   "slut_ring": {
    "who": "berit",
-   "tal": "Ja. Ja, det ska jag. Tack. Och du får gärna sitta här och äta soppa medan jag ringer.",
-   "end": "bra"
+   "tal": "Ja, det ska jag. Tack. Sitt här och ta soppa medan jag ringer.",
+   "next": "ring2",
+   "set": [
+    "ringt"
+   ]
   },
   "slut_vanlig": {
    "who": "berit",
@@ -438,6 +443,428 @@
   "slut_paket": {
    "tal": "Ni ställer paketet utanför dörren och går. Bamse kommer tillbaka och tuggar sönder det. Berit hittar bara trasigt papper. Hon tror att någon har tagit hennes hatt.",
    "end": "miss"
+  },
+  "ring2": {
+   "tal": "Berit ringer sin dotter. Du hör bara en liten del av samtalet. Berit skrattar, och sedan gråter hon lite. Efteråt ler hon mot dig.",
+   "next": "ring3"
+  },
+  "ring3": {
+   "who": "berit",
+   "tal": "Lena kommer på besök nästa vecka! Tack för att du kom. Kom på soppa i kväll. Du och Olle också.",
+   "next": "kvall0",
+   "set": [
+    "inbjuden"
+   ],
+   "mood": {
+    "berit": 1
+   }
+  },
+  "kvall0": {
+   "tal": "På kvällen knackar det på din dörr. Det är Olle. Han håller en stor skål och ser nervös ut.",
+   "place": "dörr",
+   "next": "kvall1"
+  },
+  "kvall1": {
+   "who": "olle",
+   "tal": "Berit vill att vi kommer på soppa. Jag har gjort efterrätt, men jag är orolig. Hon kanske inte gillar den!",
+   "choices": [
+    {
+     "tal": "Vad har du gjort?",
+     "go": "efterratt"
+    },
+    {
+     "tal": "Berit gillar dig.",
+     "go": "olle_glad",
+     "mood": {
+      "olle": 1
+     }
+    },
+    {
+     "tal": "Hon gillar nog soppan mest.",
+     "go": "olle_oro",
+     "mood": {
+      "olle": -1
+     }
+    }
+   ]
+  },
+  "olle_glad": {
+   "who": "olle",
+   "tal": "Tror du det? Vad vänligt. Då känns det bättre.",
+   "next": "efterratt"
+  },
+  "olle_oro": {
+   "who": "olle",
+   "tal": "Ja, det kan du ha rätt i. Men jag har gjort den ändå.",
+   "next": "efterratt"
+  },
+  "efterratt": {
+   "who": "olle",
+   "tal": "Det är en tårta som är mycket stark! Det är min idé. Alla ska bli glada!",
+   "choices": [
+    {
+     "tal": "Ta med den.",
+     "go": "trappan_ner",
+     "set": [
+      "chili"
+     ]
+    },
+    {
+     "tal": "Gör något annat.",
+     "go": "bullar"
+    }
+   ]
+  },
+  "bullar": {
+   "tal": "Ni bakar bullar tillsammans i ditt kök. Olle spiller mjöl överallt, men bullarna blir fina. Det luktar bra i hela huset.",
+   "next": "trappan_ner",
+   "set": [
+    "bullar"
+   ],
+   "give": "bullar",
+   "mood": {
+    "olle": 1
+   }
+  },
+  "trappan_ner": {
+   "tal": "Ni går ner för trappan till dörren hos Berit. Bamse går före och nosar på alla dörrar. Du hör musik från dörren.",
+   "place": "trappa",
+   "next": "berit_dorr2"
+  },
+  "berit_dorr2": {
+   "who": "berit",
+   "tal": "Berit öppnar dörren. Hon har en fin klänning och ser nästan glad ut. Hon tittar på skålen och på Olle.",
+   "choices": [
+    {
+     "tal": "Tack för att vi får komma.",
+     "go": "bord",
+     "mood": {
+      "berit": 1
+     }
+    },
+    {
+     "tal": "Det luktar bra här.",
+     "go": "bord",
+     "mood": {
+      "berit": 1
+     }
+    },
+    {
+     "tal": "Bamse är med också.",
+     "go": "bord_hund"
+    }
+   ]
+  },
+  "bord_hund": {
+   "who": "berit",
+   "tal": "Hunden får vara här, men han ska ligga tyst. Jag har inte råd med fler olyckor i dag.",
+   "next": "bord"
+  },
+  "bord": {
+   "tal": "Köket är litet och varmt. På bordet står tre tallrikar, ett ljus och en stor kastrull med soppa. På väggen hänger bilder av en liten flicka.",
+   "place": "kök",
+   "next": "plats"
+  },
+  "plats": {
+   "who": "berit",
+   "tal": "Berit säger att ni ska sitta. Du får välja plats.",
+   "choices": [
+    {
+     "tal": "Sitt bredvid Olle.",
+     "go": "plats_olle"
+    },
+    {
+     "tal": "Sitt bredvid Berit.",
+     "go": "plats_berit",
+     "mood": {
+      "berit": 1
+     }
+    },
+    {
+     "tal": "Sitt vid fönstret.",
+     "go": "plats_fonster"
+    }
+   ]
+  },
+  "plats_olle": {
+   "tal": "Du sitter bredvid Olle. Han är glad och pratar mycket. Bamse lägger sig under bordet.",
+   "next": "soppa2"
+  },
+  "plats_berit": {
+   "tal": "Du sitter bredvid Berit. Hon visar dig en bild av Lena. Hon pratar om henne med varm röst.",
+   "next": "soppa2",
+   "set": [
+    "lena"
+   ]
+  },
+  "plats_fonster": {
+   "tal": "Du sitter vid fönstret och ser ut över gården. Det är mörkt ute, och lamporna lyser.",
+   "next": "soppa2"
+  },
+  "soppa2": {
+   "tal": "Berit häller upp soppan. Den är tjock och varm, och det luktar bra. Alla blir tysta när de börjar äta.",
+   "next": "olle_kommentar"
+  },
+  "olle_kommentar": {
+   "who": "olle",
+   "tal": "Den är god! Men jag tycker att den är lite salt. Eller är det jag som är törstig?",
+   "next": "berit_stel"
+  },
+  "berit_stel": {
+   "tal": "Berit lägger ner skeden. Hon säger ingenting, men hon ser sårad ut. Det blir mycket tyst.",
+   "choices": [
+    {
+     "tal": "Olle menar väl.",
+     "go": "medla_olle",
+     "mood": {
+      "olle": 1
+     }
+    },
+    {
+     "tal": "Soppan är precis lagom.",
+     "go": "medla_soppa",
+     "mood": {
+      "berit": 1
+     }
+    },
+    {
+     "tal": "Ja, den är salt.",
+     "go": "medla_sant",
+     "mood": {
+      "berit": -1
+     }
+    },
+    {
+     "tal": "Byt samtal.",
+     "go": "bytprat"
+    }
+   ]
+  },
+  "medla_olle": {
+   "tal": "Olle tittar ner i tallriken. Berit tittar på dig och sedan på Olle. Hon ler lite.",
+   "next": [
+    {
+     "to": "olle_ursakt",
+     "if": [
+      "olleursakt"
+     ]
+    },
+    {
+     "to": "olle_tyst",
+     "if": [
+      "!olleursakt"
+     ]
+    }
+   ]
+  },
+  "olle_ursakt": {
+   "who": "olle",
+   "tal": "Förlåt, Berit. Jag är dålig på att tänka innan jag pratar. Soppan är bra. Jag ska äta två tallrikar.",
+   "next": "desserten",
+   "mood": {
+    "berit": 1
+   }
+  },
+  "olle_tyst": {
+   "tal": "Olle säger ingenting mer. Det blir en lång och tyst middag. Bamse ligger tyst under bordet.",
+   "next": "desserten"
+  },
+  "medla_soppa": {
+   "tal": "Berit tittar på dig. Hon ler. Olle andas ut.",
+   "next": "desserten"
+  },
+  "medla_sant": {
+   "tal": "Berit ställer ner skeden. Hon tittar på dig. Du hör ett svagt ljud från Olle, som om han vill säga något.",
+   "next": "gräl"
+  },
+  "bytprat": {
+   "tal": "Du frågar hur Berit lagade soppa först. Hon pratar om sin mormor, som kokade soppa varje söndag. Alla lyssnar.",
+   "next": [
+    {
+     "to": "prat_bra",
+     "if": [
+      "lena"
+     ]
+    },
+    {
+     "to": "prat_ok",
+     "if": [
+      "!lena"
+     ]
+    }
+   ]
+  },
+  "prat_bra": {
+   "tal": "Hon pratar också om Lena, och om hur de lagade soppa tillsammans när Lena var{vara} liten. Berit blir glad.",
+   "next": "desserten",
+   "mood": {
+    "berit": 1
+   }
+  },
+  "prat_ok": {
+   "tal": "Samtalet går bra, och Olle lyssnar med stora ögon. Berit blir lite gladare.",
+   "next": "desserten"
+  },
+  "gräl": {
+   "who": "olle",
+   "tal": "Olle reser sig. Du säger inte så om min mat! Och du, Berit, du säger aldrig tack! Alla blir arga!",
+   "choices": [
+    {
+     "tal": "Sluta, båda två.",
+     "go": "gräl_stopp"
+    },
+    {
+     "tal": "Gå ut en stund.",
+     "go": "gräl_ut"
+    },
+    {
+     "tal": "Gör ingenting.",
+     "go": "gräl_tyst"
+    }
+   ]
+  },
+  "gräl_stopp": {
+   "tal": "Ni tittar på dig. Det blir tyst. Berit sätter sig, och Olle sätter sig. Ingen vill säga något först.",
+   "next": [
+    {
+     "to": "desserten",
+     "w": 1
+    },
+    {
+     "to": "slut_gral",
+     "w": 1
+    }
+   ]
+  },
+  "gräl_ut": {
+   "tal": "Du går ut i trappan och väntar. Du hör röster. Sedan blir det tyst. Dörren öppnas, och Berit står där med armarna i kors.",
+   "next": "slut_gral"
+  },
+  "gräl_tyst": {
+   "tal": "Du säger ingenting. Berit och Olle skriker på varandra, och Bamse börjar skälla. Ljudet hörs i hela huset.",
+   "next": "slut_gral"
+  },
+  "slut_gral": {
+   "tal": "Berit säger att ni ska gå. Dörren stängs hårt. Du står i trappan med Olle och Bamse, och ingen säger något. Kvällen är slut.",
+   "end": "miss"
+  },
+  "desserten": {
+   "tal": "Det är dags för efterrätt. Olle ställer fram sin skål med ett stort ljud. Alla tittar på den.",
+   "next": [
+    {
+     "to": "chili_visa",
+     "if": [
+      "chili"
+     ]
+    },
+    {
+     "to": "bullar_visa",
+     "if": [
+      "bullar"
+     ]
+    }
+   ]
+  },
+  "chili_visa": {
+   "who": "berit",
+   "tal": "Olle tar fram sin tårta som är stark. Berit tittar på den. Bamse reser sig och nosar.",
+   "choices": [
+    {
+     "tal": "Smaka först.",
+     "go": "chili_smak"
+    },
+    {
+     "tal": "Ge den till Bamse.",
+     "go": "chili_bamse"
+    },
+    {
+     "tal": "Den ser fin ut.",
+     "go": "chili_fin",
+     "mood": {
+      "olle": 1
+     }
+    }
+   ]
+  },
+  "chili_smak": {
+   "tal": "Du tar en liten bit. Först är den söt. Sedan blir din mun varm. Sedan blir den mycket varm! Du dricker mycket vatten, och alla skrattar.",
+   "next": "slut_sk",
+   "set": [
+    "skratt"
+   ]
+  },
+  "chili_bamse": {
+   "tal": "Bamse tar en bit och står stilla en sekund. Sedan springer han tre varv vid bordet och skäller. Berit skrattar högt.",
+   "next": "slut_sk",
+   "set": [
+    "skratt"
+   ]
+  },
+  "chili_fin": {
+   "tal": "Olle blir mycket glad. Berit tar en liten bit och tittar länge på honom. Hon säger att hon aldrig har smakat något liknande.",
+   "next": "slut_sk"
+  },
+  "bullar_visa": {
+   "tal": "Ni delar bullarna. De är mjuka och varma. Berit tar en och tittar upp. Hon säger att de smakar som hos hennes mormor.",
+   "next": "slut_sk",
+   "mood": {
+    "berit": 1
+   }
+  },
+  "slut_sk": {
+   "who": "berit",
+   "tal": "Klockan blir mycket. Det är sent, och alla är mätta och trötta. Berit tittar på er och på bilderna på väggen.",
+   "next": [
+    {
+     "to": "slut_bra",
+     "if": [
+      "ringt"
+     ]
+    },
+    {
+     "to": "slut_bra",
+     "if": [
+      "lena",
+      "skratt"
+     ]
+    },
+    {
+     "to": "slut_knas",
+     "if": [
+      "skratt",
+      "!lena",
+      "!ringt"
+     ]
+    },
+    {
+     "to": "slut_vanlig2",
+     "if": [
+      "!skratt",
+      "!ringt"
+     ]
+    }
+   ]
+  },
+  "slut_bra": {
+   "who": "berit",
+   "tal": "Tack för i kväll. Det är länge sedan jag har haft gäster. Kom gärna igen, alla tre. Och du också, Bamse.",
+   "end": "bra",
+   "keep": [
+    "berit"
+   ]
+  },
+  "slut_knas": {
+   "who": "berit",
+   "tal": "Jag har aldrig skrattat så mycket! Och en tårta som är stark! Ska vi göra det här varje vecka? Bamse får den stora biten!",
+   "end": "knasig",
+   "keep": [
+    "berit"
+   ]
+  },
+  "slut_vanlig2": {
+   "who": "berit",
+   "tal": "Tack för i kväll. Det var{vara} trevligt. Nu ska jag diska. Ni hittar ut själva.",
+   "end": "vanlig"
   }
  }
 }

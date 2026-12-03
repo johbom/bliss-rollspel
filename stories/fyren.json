@@ -6,11 +6,12 @@
   "magi"
  ],
  "level": 5,
- "intro": "Ljuset i fyren har slocknat. Ett skepp är i fara, och det behövs lite magi.",
+ "intro": "En mörk fyr, en trasig kristall, ett skepp i fara och en kapten som inte vill ha hjälp.",
  "bakgrund": [
   "Du är vid havet. Det är natt, och det blåser mycket. Längst ut på en klippa står en gammal fyr.",
   "Fyren ska lysa för skeppen så att de ser klippan. Men i natt är ljuset släckt. Långt ute på havet syns ett skepp.",
-  "I fyren bor en uggla som vaktar den. Där finns också en katt, och en trollkarl som ibland kommer på besök. Du måste hjälpa dem att tända ljuset."
+  "I fyren bor en uggla som vaktar den. Där finns också en katt, och en trollkarl som ibland kommer på besök. Du måste hjälpa dem att tända ljuset.",
+  "Fyren har tre våningar. Där finns saker som kan hjälpa dig att laga kristallen, om du hittar dem."
  ],
  "chars": {
   "uggla": {
@@ -30,6 +31,12 @@
    "sym": "katt",
    "roll": "din katt, som bor i fyren om natten",
    "typ": "retfull"
+  },
+  "kapten": {
+   "name": "Kaptenen",
+   "sym": "man",
+   "roll": "mannen som kör skeppet, hög röst",
+   "typ": "oberäknelig"
   }
  },
  "start": "start",
@@ -158,9 +165,9 @@
    }
   },
   "uppe": {
-   "place": "rum",
-   "tal": "Ni går upp för trappan. Det är långt. Där uppe, i det stora rummet, hör du något. Det är en katt som spinner.",
-   "next": "misse1"
+   "tal": "Ni går upp för trappan. Det är många trappsteg, och ugglan går före med en liten lampa. Första dörren står öppen.",
+   "place": "trappa",
+   "next": "v1"
   },
   "misse1": {
    "who": "misse",
@@ -227,11 +234,29 @@
      "go": [
       {
        "to": "lagaok",
-       "w": 1
+       "if": [
+        "bok"
+       ]
+      },
+      {
+       "to": "lagaok",
+       "if": [
+        "har:olja"
+       ]
+      },
+      {
+       "to": "lagaok",
+       "if": [
+        "har:tändstickor"
+       ]
       },
       {
        "to": "lagafel",
-       "w": 2
+       "if": [
+        "!bok",
+        "!har:olja",
+        "!har:tändstickor"
+       ]
       }
      ]
     },
@@ -359,9 +384,13 @@
    ]
   },
   "sist": {
+   "tal": "Ugglan och Misse står bredvid dig vid fönstret. Skeppet är långt borta. Det är tyst, och havet är lugnt. Då hör du fötter i trappan.",
    "place": "ljus",
-   "tal": "Ugglan och Misse står bredvid dig vid fönstret. Skeppet är långt borta nu och på väg bort från klippan. Det är tyst, och havet är lugnt.",
    "choices": [
+    {
+     "tal": "Vänta på besökaren.",
+     "go": "sk0"
+    },
     {
      "tal": "Tack för i natt.",
      "go": "sist2"
@@ -391,6 +420,308 @@
   "slut_sov": {
    "tal": "Du går ner och lägger dig. Ljuset tänds aldrig. På morgonen ser du ett skepp som har gått på klippan. Ugglan tittar på dig och är tyst.",
    "end": "miss"
+  },
+  "v1": {
+   "tal": "Första våningen är ett kök. Där står en gammal spis och en stor kittel. Det luktar olja och rök.",
+   "place": "kök",
+   "choices": [
+    {
+     "tal": "Leta i skåpen.",
+     "go": "v2",
+     "give": "olja"
+    },
+    {
+     "tal": "Titta i kitteln.",
+     "go": "v2",
+     "give": "tändstickor"
+    },
+    {
+     "tal": "Gå upp.",
+     "go": "v2"
+    }
+   ]
+  },
+  "v2": {
+   "tal": "Andra våningen är full av böcker. En stor bok ligger öppen på ett bord. Ugglan säger att den vet allt om kristaller.",
+   "place": "bibliotek",
+   "choices": [
+    {
+     "tal": "Läs boken.",
+     "go": "bok"
+    },
+    {
+     "tal": "Fråga Ugglan.",
+     "go": "bok_uggla",
+     "mood": {
+      "uggla": 1
+     }
+    },
+    {
+     "tal": "Gå upp.",
+     "go": "v3"
+    }
+   ]
+  },
+  "bok": {
+   "tal": "Du läser i boken. Där står: En kristall kan lagas med ljus och värme. Men den kräver en ren hand och ett ärligt hjärta.",
+   "next": "v3",
+   "set": [
+    "bok"
+   ]
+  },
+  "bok_uggla": {
+   "who": "uggla",
+   "tal": "Jag har läst den boken i många år. Den säger att man ska vara ärlig när man lagar kristallen. Om inte lyser den inte.",
+   "next": "v3",
+   "set": [
+    "bok"
+   ]
+  },
+  "v3": {
+   "tal": "Tredje våningen har en stor klocka. Den har stannat, och visarna pekar på midnatt. Det är tyst, bara en droppe hörs.",
+   "place": "klocka",
+   "choices": [
+    {
+     "tal": "Dra upp klockan.",
+     "go": "klocka_ok"
+    },
+    {
+     "tal": "Slå på klockan.",
+     "go": "klocka_fel"
+    },
+    {
+     "tal": "Gå upp.",
+     "go": "misse1"
+    }
+   ]
+  },
+  "klocka_ok": {
+   "tal": "Du vrider försiktigt. Klockan börjar gå. Det känns som om hela fyren andas ut.",
+   "next": "misse1",
+   "mood": {
+    "uggla": 1
+   }
+  },
+  "klocka_fel": {
+   "tal": "Du slår på klockan, och den gör ett stort ljud. Från rummet ovanför kommer ett långt jamande. Någon har vaknat.",
+   "next": "misse1",
+   "mood": {
+    "misse": -1
+   }
+  },
+  "sk0": {
+   "tal": "Dörren går upp, och en stor man kommer in. Han är våt och håller en lampa i handen. Han ser mycket arg ut.",
+   "next": "sk1"
+  },
+  "sk1": {
+   "who": "kapten",
+   "tal": "Vem gjorde det där ljuset? Jag hade rätt kurs! Jag behövde ingen hjälp! Jag är Kaptenen, och jag har åkt här i många år!",
+   "choices": [
+    {
+     "tal": "Det var{vara} jag.",
+     "go": "sk_jag"
+    },
+    {
+     "tal": "Det var{vara} Ugglan.",
+     "go": "sk_uggla"
+    },
+    {
+     "tal": "Det var{vara} Misse.",
+     "go": "sk_misse"
+    },
+    {
+     "tal": "Du hade inte klarat det.",
+     "go": "sk_arg"
+    }
+   ]
+  },
+  "sk_jag": {
+   "who": "kapten",
+   "tal": "Du? Ha! Du ser inte ut som en man av havet. Men kanske har du gjort rätt. Jag tackar inte ofta. Det är viktigt att veta.",
+   "next": "sk2",
+   "mood": {
+    "kapten": 1
+   }
+  },
+  "sk_uggla": {
+   "who": "kapten",
+   "tal": "Ugglan! Jag känner henne. Hon har vaktat här sedan jag var{vara} liten. Då måste jag tacka. Jag gör det inte gärna.",
+   "next": "sk2",
+   "mood": {
+    "uggla": 1
+   }
+  },
+  "sk_misse": {
+   "who": "kapten",
+   "tal": "Katten? Ha, ha, ha! Jag trodde att jag hade sett allt. Hon får en fisk av mig. Det är det minsta jag kan göra.",
+   "next": "sk2",
+   "mood": {
+    "misse": 1
+   }
+  },
+  "sk_arg": {
+   "who": "kapten",
+   "tal": "Vad säger du? Jag har kört många skepp vid den här klippan! Jag behöver inte lyssna på dig!",
+   "next": "sk_arg2",
+   "mood": {
+    "kapten": -2
+   }
+  },
+  "sk_arg2": {
+   "tal": "Kaptenen tar sin lampa och går ner för trappan. Ugglan tittar på dig och är tyst. Skeppet seglar bort i mörkret, och ingen säger tack.",
+   "end": "miss"
+  },
+  "sk2": {
+   "tal": "Kaptenen sätter sig tungt på en stol och tar av sig hatten. Han ser trött ut. Misse hoppar upp i hans knä och börjar spinna.",
+   "next": "sk3"
+  },
+  "sk3": {
+   "who": "kapten",
+   "tal": "Jag ska tala om något. Jag letar efter en man som heter Trollkarlen. Han har min kompass. Utan den hittar jag aldrig hem på riktigt.",
+   "choices": [
+    {
+     "tal": "Trollkarlen är här.",
+     "go": "sk_troll"
+    },
+    {
+     "tal": "Jag kan hjälpa dig.",
+     "go": "sk_hjalp"
+    },
+    {
+     "tal": "Det är inte vårt problem.",
+     "go": "sk_nej"
+    }
+   ]
+  },
+  "sk_nej": {
+   "who": "kapten",
+   "tal": "Nej, kanske inte. Jag vill bara ha en tyst natt. Ge mig te, så går jag på morgonen.",
+   "next": "sk_te"
+  },
+  "sk_te": {
+   "tal": "Ni sitter i fyren och dricker te. Det är tyst, men inte obehagligt. På morgonen går Kaptenen ner till skeppet och seglar bort.",
+   "end": "vanlig"
+  },
+  "sk_hjalp": {
+   "who": "kapten",
+   "tal": "Du? Det vore vänligt. Men Trollkarlen är en man som man inte kan lita på. Han gömmer saker på konstiga ställen.",
+   "next": "sk_leta",
+   "mood": {
+    "kapten": 1
+   }
+  },
+  "sk_troll": {
+   "who": "kapten",
+   "tal": "Här? Är han här? Då ska jag... Nej, vänta. Kan du ropa på honom? Jag vill inte göra honom rädd.",
+   "next": "sk_ropa"
+  },
+  "sk_ropa": {
+   "tal": "Du ropar på Trollkarlen. Efter en stund kommer ett ljud, och Trollkarlen står där med en stor hatt och ler.",
+   "next": "sk_tk"
+  },
+  "sk_leta": {
+   "tal": "Ni letar i fyren. Under trappan, bakom spegeln, i den stora kitteln. Till slut hör ni ett litet skratt från taket. Det är Trollkarlen, och han sitter högt uppe.",
+   "next": "sk_tk"
+  },
+  "sk_tk": {
+   "who": "troll",
+   "tal": "Hej, hej! Ni letar efter mig, förstår jag! Jag har inte tagit något! Jag har bara lånat. Kompassen är fin, och jag har inte gett den tillbaka!",
+   "choices": [
+    {
+     "tal": "Ge tillbaka den.",
+     "go": "tk_tillbaka"
+    },
+    {
+     "tal": "Byt mot något.",
+     "go": "tk_byte"
+    },
+    {
+     "tal": "Du får behålla den.",
+     "go": "tk_behall"
+    }
+   ]
+  },
+  "tk_tillbaka": {
+   "who": "troll",
+   "tal": "Ja, ja. Här är den. Men jag hade den bara en liten stund! Jag ska vara bättre nästa dag.",
+   "next": [
+    {
+     "to": "tk_bra",
+     "if": [
+      "har:fisk"
+     ]
+    },
+    {
+     "to": "tk_bra2",
+     "if": [
+      "!har:fisk"
+     ]
+    }
+   ]
+  },
+  "tk_byte": {
+   "who": "troll",
+   "tal": "Byta! Jag älskar att byta! Vad har du? En fisk? En sten? Ett skepp av papper?",
+   "next": [
+    {
+     "to": "tk_bra",
+     "if": [
+      "har:fisk"
+     ]
+    },
+    {
+     "to": "tk_bra",
+     "if": [
+      "har:sten"
+     ]
+    },
+    {
+     "to": "tk_bra2",
+     "if": [
+      "!har:fisk",
+      "!har:sten"
+     ]
+    }
+   ]
+  },
+  "tk_behall": {
+   "who": "troll",
+   "tal": "Får jag behålla den? Verkligen? Men Kaptenen blir ju arg! Eller... han ser inte arg ut. Han ser ledsen ut. Nej, nej.",
+   "next": "tk_ledsen"
+  },
+  "tk_ledsen": {
+   "tal": "Kaptenen sätter sig på golvet. Han tittar på sina händer. Utan kompassen kommer han aldrig hem. Ugglan och Misse står tysta.",
+   "end": "miss"
+  },
+  "tk_bra": {
+   "tal": "Kaptenen tar kompassen och håller den mot sitt hjärta. Han tittar på dig och på Trollkarlen. Nu ler han stort.",
+   "next": "slut_kapten"
+  },
+  "tk_bra2": {
+   "tal": "Kaptenen tar kompassen. Han tittar på den länge. Sedan säger han tack, så tyst att nästan ingen hör.",
+   "next": "slut_kapten"
+  },
+  "slut_kapten": {
+   "who": "kapten",
+   "tal": "Kaptenen reser sig. Kom med mig till skeppet! Alla som vill! Vi seglar i morgon! Jag ska visa er något som inte finns på någon karta!",
+   "choices": [
+    {
+     "tal": "Kom med.",
+     "go": "slut_segla"
+    },
+    {
+     "tal": "Stanna i fyren.",
+     "go": "slut_stanna"
+    }
+   ]
+  },
+  "slut_segla": {
+   "tal": "Ni går ner till hamnen på morgonen. Skeppet väntar, och seglen fylls av vind. Kaptenen står vid rodret och sjunger. Långt borta syns en ö som du aldrig har sett.",
+   "end": "knasig"
+  },
+  "slut_stanna": {
+   "tal": "Du stannar i fyren med Ugglan och Misse. Du ser skeppet segla bort mot horisonten, och du vet att det kommer tillbaka. Ljuset lyser hela dagen.",
+   "end": "bra"
   }
  }
 }

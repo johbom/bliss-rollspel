@@ -6,11 +6,12 @@
   "hav"
  ],
  "level": 4,
- "intro": "Du reser långt med nattåget, och mitt i natten stannar tåget.",
+ "intro": "Ett nattåg, en främling som vet en genväg och ett hav med många hemligheter.",
  "bakgrund": [
   "Du har en lång resa framför dig. Du ska åka med tåget på natten till havet. Där ska du vila några dagar.",
   "Du har en liten väska. I tåget finns en man som tittar på biljetterna. Han är lugn och vänlig.",
-  "I tåget sitter en främling med en papegoja. Främlingen är konstig, och ingen vet vad han gör. Papegojan Pelle pratar högt och retas."
+  "I tåget sitter en främling med en papegoja. Främlingen är konstig, och ingen vet vad han gör. Papegojan Pelle pratar högt och retas.",
+  "Vid havet väntar en liten stad med en hamn, en strand och en gammal fyr. Du har flera dagar här."
  ],
  "chars": {
   "kond": {
@@ -30,6 +31,12 @@
    "sym": "papegoja",
    "roll": "papegojan hos Främlingen",
    "typ": "retfull"
+  },
+  "fisk": {
+   "name": "Fiskaren",
+   "sym": "man",
+   "roll": "en gammal man i hamnen, lugn och vänlig",
+   "typ": "trygg"
   }
  },
  "start": "start",
@@ -318,12 +325,20 @@
      ]
     },
     {
-     "tal": "Ta tåget hem igen.",
-     "go": "vanlig"
+     "tal": "Gå till hamnen.",
+     "go": "hamn0"
+    },
+    {
+     "tal": "Gå på stranden.",
+     "go": "strand0"
     },
     {
      "tal": "Gå till hotellet.",
      "go": "hotell"
+    },
+    {
+     "tal": "Ta tåget hem igen.",
+     "go": "vanlig"
     }
    ]
   },
@@ -378,6 +393,276 @@
   "slut_missat": {
    "tal": "Du går tillbaka, men tåget har åkt. Spåret är tomt och det är mycket kallt. Du får vänta på stationen till morgonen.",
    "end": "miss"
+  },
+  "hamn0": {
+   "tal": "Hamnen är full av båtar och måsar. Det luktar tång och fisk. En gammal man sitter på en tunna och lagar ett nät.",
+   "place": "hamn",
+   "next": "fisk1"
+  },
+  "fisk1": {
+   "who": "fisk",
+   "tal": "God dag. Jag har fiskat här i många år. Du ser ut som någon som vill se havet från en båt.",
+   "choices": [
+    {
+     "tal": "Ja, gärna.",
+     "go": "bat1"
+    },
+    {
+     "tal": "Vad fiskar du?",
+     "go": "fisk2"
+    },
+    {
+     "tal": "Nej tack.",
+     "go": "hav"
+    }
+   ]
+  },
+  "fisk2": {
+   "who": "fisk",
+   "tal": "Torsk, sill och ibland något konstigare. I går fick jag en gammal hatt. Du får en fisk, om du vill.",
+   "choices": [
+    {
+     "tal": "Ta fisken.",
+     "go": "fisk3"
+    },
+    {
+     "tal": "Åka med båten.",
+     "go": "bat1"
+    }
+   ]
+  },
+  "fisk3": {
+   "tal": "Fiskaren ger dig en stor fisk. Den är kall och glänser i solen. Du bär den försiktigt.",
+   "give": "fisk",
+   "next": "hav"
+  },
+  "bat1": {
+   "who": "fisk",
+   "tal": "Vädret ser bra ut i dag. Men om himlen blir mörk måste vi vända. Det är en regel jag aldrig bryter.",
+   "next": "bat2"
+  },
+  "bat2": {
+   "tal": "Båten glider ut från hamnen. Havet är lugnt och fint. Sälar ligger på en sten och tittar på dig. I vattnet flyter en flaska.",
+   "place": "båt",
+   "choices": [
+    {
+     "tal": "Ta flaskan.",
+     "go": "flaska"
+    },
+    {
+     "tal": "Titta på sälarna.",
+     "go": "salar"
+    },
+    {
+     "tal": "Fråga Fiskaren om havet.",
+     "go": "fisk_hav"
+    }
+   ]
+  },
+  "flaska": {
+   "tal": "Fiskaren tar upp flaskan med en lång hake. I flaskan finns ett papper. Du läser: Kom till fyren när månen är full. Jag väntar. Ugglan.",
+   "give": "flaska",
+   "next": "bat3",
+   "set": [
+    "fyr"
+   ]
+  },
+  "salar": {
+   "tal": "Sälarna tittar på dig med stora ögon. Plötsligt börjar en av dem sjunga, en låg och vacker sång. Alla på båten blir tysta.",
+   "next": "bat3",
+   "set": [
+    "sang"
+   ]
+  },
+  "fisk_hav": {
+   "who": "fisk",
+   "tal": "Havet är mitt hem. Det är vänligt mot den som är försiktig. Men det glömmer aldrig den som är dum.",
+   "next": "bat3"
+  },
+  "bat3": {
+   "tal": "Efter en stund blir himlen grå. Vinden ökar, och molnen kommer snabbt från väster. Fiskaren tittar på dem och säger inget.",
+   "place": "båt",
+   "choices": [
+    {
+     "tal": "Vi vänder nu.",
+     "go": "bat_hem"
+    },
+    {
+     "tal": "Vi åker lite till.",
+     "go": "bat_mer"
+    },
+    {
+     "tal": "Fråga Fiskaren.",
+     "go": "bat_fraga"
+    }
+   ]
+  },
+  "bat_hem": {
+   "tal": "Fiskaren vänder båten. Ni kommer tillbaka till hamnen precis när regnet börjar. Det doftar av salt och våt tråd.",
+   "next": "hamn_slut",
+   "place": "hamn"
+  },
+  "bat_fraga": {
+   "who": "fisk",
+   "tal": "Vi vänder. Det är regeln. Jag har aldrig ångrat att jag har vänt.",
+   "next": "bat_hem"
+  },
+  "bat_mer": {
+   "tal": "Fiskaren tittar på dig, men han vänder inte. Ni åker längre ut. Vågorna blir högre, och ni blir våta.",
+   "next": [
+    {
+     "to": "storm",
+     "w": 2
+    },
+    {
+     "to": "lugnare",
+     "w": 1
+    }
+   ]
+  },
+  "storm": {
+   "tal": "Vågorna blir mycket höga. Båten gungar, och du håller i dig med båda händerna. Det tar flera timmar att komma tillbaka. Du är sjuk i tre dagar och ser inte havet mer.",
+   "end": "miss"
+  },
+  "lugnare": {
+   "tal": "Det blåser, men sedan blir det lugnt igen. Ni har tur. Fiskaren skakar på huvudet och vänder. Du lovar att aldrig fråga om mer.",
+   "next": "hamn_slut",
+   "set": [
+    "tur"
+   ]
+  },
+  "hamn_slut": {
+   "who": "fisk",
+   "tal": "Fiskaren ställer ner nätet och ler. Du har varit en bra gast. Du får komma när du vill.",
+   "next": [
+    {
+     "to": "slut_hamn",
+     "if": [
+      "fyr"
+     ]
+    },
+    {
+     "to": "slut_hamn2",
+     "if": [
+      "!fyr"
+     ]
+    }
+   ]
+  },
+  "slut_hamn": {
+   "tal": "Du går upp mot fyren med flaskan i handen. Månen kommer upp över havet, och ljuset i fyren blinkar. Det väntar på dig.",
+   "next": "fyren",
+   "place": "fyr"
+  },
+  "slut_hamn2": {
+   "tal": "Du går tillbaka till hotellet. Det är en lång dag, men en bra dag. Du somnar med ljudet av havet.",
+   "end": "bra"
+  },
+  "strand0": {
+   "tal": "Stranden är lång och nästan tom. Sanden är kall under skorna. Måsarna skriker, och vågorna kommer in en och en.",
+   "place": "strand",
+   "choices": [
+    {
+     "tal": "Gå långt.",
+     "go": "lang"
+    },
+    {
+     "tal": "Gör en borg av sand.",
+     "go": "borg"
+    },
+    {
+     "tal": "Sitt och titta.",
+     "go": "sitt"
+    }
+   ]
+  },
+  "lang": {
+   "tal": "Du går länge. Till slut hittar du ett gammalt hus av trä vid havet. Dörren har ett litet hål för en nyckel.",
+   "place": "strand",
+   "choices": [
+    {
+     "tal": "Prova nyckeln av guld.",
+     "go": "sjohus",
+     "if": [
+      "arv:nyckel"
+     ]
+    },
+    {
+     "tal": "Titta in genom fönstret.",
+     "go": "sjohus_fonster"
+    },
+    {
+     "tal": "Gå tillbaka.",
+     "go": "strand0"
+    }
+   ]
+  },
+  "sjohus": {
+   "tal": "Nyckeln passar! Dörren går upp, och inne ligger gamla kartor och en stor lampa. På en karta har någon ritat en fyr, och en prick på klippan.",
+   "next": "hav",
+   "set": [
+    "fyr"
+   ]
+  },
+  "sjohus_fonster": {
+   "tal": "Genom fönstret ser du kartor och en gammal lampa. Du kan inte komma in. Men du ser en karta med en fyr på.",
+   "next": "strand0",
+   "set": [
+    "fyr"
+   ]
+  },
+  "borg": {
+   "tal": "Du gör en stor borg av sand med torn. Ett litet djur kryper fram vid ett torn. Det är en krabba!",
+   "next": [
+    {
+     "to": "borg_sten",
+     "w": 1
+    },
+    {
+     "to": "borg_nyp",
+     "w": 1
+    }
+   ]
+  },
+  "borg_sten": {
+   "tal": "Krabban ger dig en liten vit sten. Den glänser som en måne. Du lägger den i fickan.",
+   "next": "strand0",
+   "give": "sten"
+  },
+  "borg_nyp": {
+   "tal": "Krabban nyper dig i fingret! Det gör ont, men det går över fort. Du skrattar och gör mer.",
+   "next": "strand0"
+  },
+  "sitt": {
+   "tal": "Du sitter på sanden och tittar på havet. Solen går ner och målar vågorna orange. En man med en hund säger hej.",
+   "next": [
+    {
+     "to": "sitt_lugn",
+     "if": [
+      "tur"
+     ]
+    },
+    {
+     "to": "sitt_ok",
+     "if": [
+      "!tur"
+     ]
+    }
+   ]
+  },
+  "sitt_lugn": {
+   "tal": "Du tänker på allt, på tåget, på främlingen och på natten. Du är lugn. Du vet att du har gjort rätt.",
+   "next": "hav",
+   "set": [
+    "lugn"
+   ]
+  },
+  "sitt_ok": {
+   "tal": "Du tänker på resan. Det var{vara} en lång väg, och du är trött. Men havet är vackert, och det räcker i kväll.",
+   "next": "hav",
+   "set": [
+    "lugn"
+   ]
   }
  }
 }

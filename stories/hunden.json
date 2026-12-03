@@ -6,11 +6,12 @@
   "borta"
  ],
  "level": 3,
- "intro": "Det är kväll i parken. Ludde har rivit sig loss, och det blir mörkt.",
+ "intro": "Ludde är borta i en mörk park, och vägen hem kan vara stängd.",
  "bakgrund": [
   "Du går ut med din hund Ludde i den stora parken. Ludde är glad och stark, och han tycker om att jaga fåglar.",
   "Plötsligt ser han en fågel, drar i repet och springer iväg. Repet går av. Nu är du ensam i parken, och det blir mörkt.",
-  "I parken finns en bro, en skog och en gammal tunnel. Där finns också en vakt och en del djur som talar. Du måste hitta Ludde innan det blir natt."
+  "I parken finns en bro, en skog och en gammal tunnel. Där finns också en vakt och en del djur som talar. Du måste hitta Ludde innan det blir natt.",
+  "Parken stänger på natten. Om du hittar Ludde sent måste du ta dig ut genom en stängd grind."
  ],
  "chars": {
   "ludde": {
@@ -108,8 +109,9 @@
   },
   "vakt2": {
    "who": "vakt",
-   "tal": "Jag har sett en stor hund i dag. Men jag vet inte vart den gick. Fråga gärna fåglarna. De ser allt.",
-   "next": "sok"
+   "tal": "Jag har sett en stor hund i dag. Men jag vet inte vart den gick. Fråga gärna fåglarna. De ser allt. Och ta en kaka, om du blir hungrig.",
+   "next": "sok",
+   "give": "kaka"
   },
   "fagel1": {
    "who": "fagel",
@@ -384,16 +386,17 @@
    "next": "hemvag",
    "set": [
     "harnyckel"
-   ]
+   ],
+   "give": "nyckel"
   },
   "hemvag": {
+   "tal": "Ni går ut ur tunneln. Det är mycket mörkt och mycket sent. Ludde går tätt intill dig, och ni går mot grinden.",
    "place": "park",
-   "tal": "Ni går ut ur tunneln. Det är mörkt, och det är sent. Vakten står vid grinden och väntar. Han ser lättad ut.",
-   "next": "vakt_slut"
+   "next": "grind0"
   },
   "vakt_slut": {
    "who": "vakt",
-   "tal": "Där är ni! Jag blev lite orolig. Jag stänger parken nu, men jag väntade på er.",
+   "tal": "Där är ni! Jag blev lite orolig. Jag stänger grinden nu, men jag väntade på er. Kom, så öppnar jag.",
    "choices": [
     {
      "tal": "Tack för hjälpen.",
@@ -417,18 +420,13 @@
   },
   "vakt_nyckel": {
    "who": "vakt",
-   "tal": "En nyckel av guld? Jag har sett en nyckel förut, men bara i en gammal saga. Ta väl hand om den.",
-   "next": "knasig"
+   "tal": "En nyckel av guld? Jag har sett en nyckel förut, men bara i en gammal saga. Ta väl hand om den. I natt kan den öppna något vid staketet.",
+   "next": "nyckelhal"
   },
   "bra": {
    "who": "ludde",
    "tal": "Hem! Mat! Min varma korg! Det här var{vara} den bästa kvällen i hela mitt liv. Du är min bästa människa!",
    "end": "bra"
-  },
-  "knasig": {
-   "who": "ludde",
-   "tal": "Nyckeln lyser! Den vill öppna något stort! Ha, ha! Jag skäller! Jag skäller så högt att fåglarna flyger!",
-   "end": "knasig"
   },
   "vanlig": {
    "tal": "Du går hem med det tomma repet. Huset är tyst. Du kommer inte att sova bra i natt. I morgon letar du igen.",
@@ -437,6 +435,305 @@
   "vilse": {
    "tal": "Du går längre in i skogen. Det blir mörkare, och du kan inte se stigen. Efter en lång stund hittar vakten dig. Ludde har gått hem själv.",
    "end": "miss"
+  },
+  "grind0": {
+   "tal": "Grinden är stängd. En tung kedja hänger över den, och i kedjan sitter ett lås. På grinden hänger en lapp: Parken är stängd.",
+   "place": "grind",
+   "choices": [
+    {
+     "tal": "Ropa på Parkvakten.",
+     "go": "ropa"
+    },
+    {
+     "tal": "Klättra över grinden.",
+     "go": "klattra"
+    },
+    {
+     "tal": "Leta efter ett hål.",
+     "go": "hal"
+    },
+    {
+     "tal": "Prova nyckeln.",
+     "go": "nyckelhal",
+     "if": [
+      "harnyckel"
+     ]
+    },
+    {
+     "tal": "Vänta här.",
+     "go": "vanta_natt"
+    }
+   ]
+  },
+  "ropa": {
+   "tal": "Du ropar så högt du kan. Ludde skäller också. Ni lyssnar.",
+   "next": [
+    {
+     "to": "vakt_hor",
+     "w": 1
+    },
+    {
+     "to": "ropa_ingen",
+     "w": 2
+    }
+   ]
+  },
+  "ropa_ingen": {
+   "tal": "Ingen svarar. Det är bara vinden som svarar, och en uggla långt borta. Du står vid grinden.",
+   "next": "grind0"
+  },
+  "vakt_hor": {
+   "tal": "Du hör fötter på stigen, och en lampa kommer. Det är Parkvakten. Han ser trött ut.",
+   "next": "vakt_slut"
+  },
+  "klattra": {
+   "tal": "Du tar grinden med händerna och klättrar. Den är kall.",
+   "next": [
+    {
+     "to": "klattra_ok",
+     "w": 1
+    },
+    {
+     "to": "klattra_fall",
+     "w": 1
+    }
+   ]
+  },
+  "klattra_ok": {
+   "tal": "Du kommer över, men Ludde står där och skäller. Han kan inte klättra. Du måste klättra tillbaka.",
+   "next": "grind0"
+  },
+  "klattra_fall": {
+   "tal": "Du faller i en buske. Det gör ont i foten. Nu kan du knappt gå. Ludde slickar dig i ansiktet.",
+   "next": "grind0",
+   "set": [
+    "ont"
+   ]
+  },
+  "hal": {
+   "tal": "Ludde nosar längs staketet. Plötsligt börjar han gräva. Det finns ett hål under staketet, stort nog för en hund.",
+   "place": "staket",
+   "choices": [
+    {
+     "tal": "Krypa genom hålet.",
+     "go": "hal2"
+    },
+    {
+     "tal": "Gör hålet större.",
+     "go": "hal_stor"
+    }
+   ]
+  },
+  "hal2": {
+   "tal": "Du kryper genom hålet. Det är lera överallt, men du kommer ut. Ludde kommer efter och hoppar på dig.",
+   "next": [
+    {
+     "to": "slut_ont",
+     "if": [
+      "ont"
+     ]
+    },
+    {
+     "to": "slut_hal",
+     "if": [
+      "!ont"
+     ]
+    }
+   ]
+  },
+  "hal_stor": {
+   "tal": "Du gräver med händerna. Det tar lång tid, och jorden är kall. Till slut är hålet stort nog för dig.",
+   "next": "hal2"
+  },
+  "slut_hal": {
+   "tal": "Ni går hem på gatorna. Det är tyst, och lamporna lyser. Ludde har lera på hela pälsen, men han är mycket glad. Du somnar med honom vid dina fötter.",
+   "end": "bra"
+  },
+  "slut_ont": {
+   "tal": "Du kryper genom hålet, men foten gör mycket ont. Du går sakta hem i mörkret med Ludde vid din sida. Det tar flera timmar.",
+   "end": "vanlig"
+  },
+  "nyckelhal": {
+   "tal": "Du går längs staketet med nyckeln i handen. Plötsligt lyser den starkare. Vid staketet finns en liten dörr som du aldrig har sett.",
+   "place": "staket",
+   "next": "nyckeldorr"
+  },
+  "nyckeldorr": {
+   "tal": "Dörren är liten och grön, och hålet för nyckeln lyser. Ludde tittar på dig. Han vill gå in.",
+   "choices": [
+    {
+     "tal": "Öppna dörren.",
+     "go": "tradgard0"
+    },
+    {
+     "tal": "Det är för mörkt.",
+     "go": "grind0"
+    },
+    {
+     "tal": "Ropa på Parkvakten.",
+     "go": "ropa"
+    }
+   ]
+  },
+  "tradgard0": {
+   "tal": "Dörren går upp utan ljud. Innanför ligger en trädgård där allt lyser: träden, blommorna och till och med gräset. Det luktar sommar, fast det är natt.",
+   "place": "trädgård",
+   "next": "tradgard1"
+  },
+  "tradgard1": {
+   "tal": "Du går in med Ludde. Där sitter Fågeln på en gren och tittar ner på er. Räven sitter under trädet med en liten lykta.",
+   "next": "fagel_gata"
+  },
+  "fagel_gata": {
+   "who": "fagel",
+   "tal": "Ha, ha! Ni kom! Ingen kommer in utan nyckel. Om ni vill gå ut genom andra sidan måste ni svara på en gåta. Jag har tänder men biter aldrig. Vad är jag?",
+   "choices": [
+    {
+     "tal": "En kam.",
+     "go": "gata_ratt"
+    },
+    {
+     "tal": "En hund.",
+     "go": "gata_hund"
+    },
+    {
+     "tal": "En vinter.",
+     "go": "gata_fel"
+    }
+   ]
+  },
+  "gata_hund": {
+   "who": "fagel",
+   "tal": "En hund? Ha, ha, ha! Nej, nej! Din hund bits ibland. Försök igen!",
+   "next": "fagel_gata"
+  },
+  "gata_fel": {
+   "who": "fagel",
+   "tal": "Nej, nej! Det är fel. Men jag är vänlig i natt. Försök igen!",
+   "next": "fagel_gata"
+  },
+  "gata_ratt": {
+   "who": "fagel",
+   "tal": "En kam! Rätt! Du är klok, fast du är människa. Nu kan du gå vidare. Räven visar vägen.",
+   "next": "rav_tradgard",
+   "set": [
+    "ratt"
+   ]
+  },
+  "rav_tradgard": {
+   "who": "rav",
+   "tal": "Jag visar er vägen ut. Men jag vill ha något som tack. Jag vill ha nyckeln. Den är vacker, och ni behöver den inte längre.",
+   "choices": [
+    {
+     "tal": "Ge honom nyckeln.",
+     "go": "rav_nyckel",
+     "take": "nyckel"
+    },
+    {
+     "tal": "Nej, den behåller jag.",
+     "go": "rav_nej"
+    },
+    {
+     "tal": "Jag ger dig en kaka.",
+     "go": "rav_kaka",
+     "if": [
+      "har:kaka"
+     ]
+    }
+   ]
+  },
+  "rav_nyckel": {
+   "who": "rav",
+   "tal": "Tack! Du är vänlig. Här, ta lyktan. Den visar vägen hem.",
+   "next": "slut_tradgard",
+   "give": "lykta2"
+  },
+  "rav_nej": {
+   "who": "rav",
+   "tal": "Ha, ha! Då får du gå själv! Men jag lovar inget. Gå där borta!",
+   "choices": [
+    {
+     "tal": "Gå åt vänster.",
+     "go": "vilse2"
+    },
+    {
+     "tal": "Gå åt höger.",
+     "go": "vilse2"
+    },
+    {
+     "tal": "Gå efter Ludde.",
+     "go": "ludde_vag"
+    }
+   ]
+  },
+  "ludde_vag": {
+   "tal": "Ludde stannar, nosar och går rakt fram. Han vet vägen. Han känner lukten av gatan och av sin korg. Ni går efter honom.",
+   "next": "slut_tradgard",
+   "mood": {
+    "ludde": 1
+   }
+  },
+  "vilse2": {
+   "tal": "Ni går och går mellan lysande träd. Allt ser lika ut. Efter en lång tid sätter du dig ner. Du är trött, och Ludde också. Du somnar i det mjuka gräset.",
+   "end": "miss"
+  },
+  "rav_kaka": {
+   "who": "rav",
+   "tal": "En kaka! Jag älskar kakor! Det är den bästa gåvan jag har fått. Kom med mig!",
+   "next": "slut_tradgard"
+  },
+  "slut_tradgard": {
+   "tal": "Ni går ut genom en liten grind på andra sidan, och ni står på gatan. Hemma lyser fönstret. Ludde skäller av glädje, och bakom er stängs grinden. Den är borta.",
+   "end": "knasig"
+  },
+  "vanta_natt": {
+   "tal": "Ni sätter er vid grinden. Det blir kallare. Ludde lägger sig mot dig, och du sitter tyst. Månen går upp över träden.",
+   "place": "grind",
+   "next": [
+    {
+     "to": "vakt_morgon",
+     "w": 1
+    },
+    {
+     "to": "rav_natt",
+     "w": 1
+    }
+   ]
+  },
+  "vakt_morgon": {
+   "tal": "När det blir ljust kommer Parkvakten med nycklar. Han tittar på er och skakar på huvudet. Sedan öppnar han grinden. Ni är kalla och trötta, men ni är hemma.",
+   "end": "vanlig"
+  },
+  "rav_natt": {
+   "who": "rav",
+   "tal": "En skugga rör sig vid staketet. Det är Räven. Han tittar på er och ler. Jag kan visa en väg ut. Men jag vill ha något.",
+   "choices": [
+    {
+     "tal": "Ge honom nyckeln.",
+     "go": "rav_natt_nyckel",
+     "if": [
+      "har:nyckel"
+     ]
+    },
+    {
+     "tal": "Nej tack.",
+     "go": "grind0"
+    },
+    {
+     "tal": "Vad vill du ha?",
+     "go": "rav_natt_vad"
+    }
+   ]
+  },
+  "rav_natt_vad": {
+   "who": "rav",
+   "tal": "Jag vill ha något som lyser. Det är allt. Jag har inte hittat något på länge.",
+   "next": "grind0"
+  },
+  "rav_natt_nyckel": {
+   "tal": "Räven tar nyckeln och leder er genom ett hål. Det är en lång väg, men ni kommer hem. Du saknar nyckeln lite, men Ludde är hemma.",
+   "end": "vanlig",
+   "take": "nyckel"
   }
  }
 }

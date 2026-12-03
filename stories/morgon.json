@@ -6,11 +6,12 @@
   "hem"
  ],
  "level": 1,
- "intro": "En vanlig morgon, en hungrig katt, en hund som måste ut och nycklar som försvunnit.",
+ "intro": "En vanlig morgon som blir en lång dag, med katt, hund, nycklar och ett möte.",
  "bakgrund": [
   "Du bor i en lägenhet tillsammans med din sambo Sam, katten Misse och hunden Ludde.",
   "I dag ska du på ett möte klockan nio. Klockan är sju, och du har sovit för länge.",
-  "Misse tycker att hon är den mest viktiga personen i huset. Hon pratar mycket, och hon har alltid åsikter."
+  "Misse tycker att hon är den mest viktiga personen i huset. Hon pratar mycket, och hon har alltid åsikter.",
+  "Efter frukosten ska du till jobbet, där du har ett viktigt möte. Din kollega Kim och din chef är där."
  ],
  "chars": {
   "katt": {
@@ -29,6 +30,18 @@
    "name": "Ludde",
    "sym": "hund",
    "roll": "din hund",
+   "typ": "trygg"
+  },
+  "kim": {
+   "name": "Kim",
+   "sym": "man",
+   "roll": "din kollega, full av idéer",
+   "typ": "oberäknelig"
+  },
+  "chef": {
+   "name": "Chefen",
+   "sym": "kvinna",
+   "roll": "din chef, sträng men rättvis",
    "typ": "trygg"
   }
  },
@@ -320,72 +333,45 @@
    "choices": [
     {
      "tal": "Jag kommer snart hem.",
-     "go": [
-      {
-       "to": "slut_last",
-       "if": [
-        "utanny"
-       ]
-      },
-      {
-       "to": "bra",
-       "if": [
-        "!utanny",
-        "matad"
-       ]
-      },
-      {
-       "to": "vanlig",
-       "if": [
-        "!utanny",
-        "!matad"
-       ]
-      }
+     "go": "ad1",
+     "set": [
+      "lovade"
      ]
     },
     {
      "tal": "Förlåt för förut.",
-     "go": "bra",
+     "go": "ad1",
+     "set": [
+      "lovade"
+     ],
+     "mood": {
+      "katt": 2
+     },
      "if": [
       "humör:katt<=-1"
      ]
     },
     {
      "tal": "Hej då, Misse.",
-     "go": [
-      {
-       "to": "slut_last",
-       "if": [
-        "utanny"
-       ]
-      },
-      {
-       "to": "vanlig",
-       "if": [
-        "!utanny"
-       ]
-      }
-     ]
+     "go": "ad1"
     },
     {
      "tal": "Vill du följa med?",
-     "go": "knasig"
+     "go": "ad_kat"
     }
    ]
   },
   "bra": {
-   "who": "katt",
-   "tal": "Jag sitter i fönstret och väntar på dig. Kom hem snart. Jag väntar inte, jag tittar bara på fåglarna.",
+   "tal": "Du sitter i soffan med Misse i knät. Sam kommer med te, och Ludde somnar vid dina fötter. Det har varit en lång dag, men nu är alla hemma.",
    "end": "bra"
   },
   "vanlig": {
-   "who": "katt",
-   "tal": "Jag är inte arg. Jag sitter här och tittar åt andra hållet. Det betyder ingenting alls.",
+   "tal": "Misse är inte arg, men hon sitter med ryggen mot dig. Du äter middag, och kvällen går. Imorgon blir det en ny dag.",
    "end": "vanlig"
   },
   "knasig": {
    "who": "katt",
-   "tal": "Ja! Jag följer med! Jag åker i väskan, och ingen får veta något. Men mötet får veta det.",
+   "tal": "Jag var{vara} på ett möte! Jag har sett chefen! Jag har hoppat på ett bord! Det här var{vara} min bästa dag, och jag ska göra om det!",
    "end": "knasig"
   },
   "pol": {
@@ -412,6 +398,484 @@
   "slut_last": {
    "tal": "Du kommer hem sent på kvällen. Dörren är låst, och du har inga nycklar. Sam svarar inte i telefonen. Du får sitta på trappan.",
    "end": "miss"
+  },
+  "ad_kat": {
+   "who": "katt",
+   "tal": "Ja! Jag följer med! Jag åker i väskan, och ingen får veta något. Men du får inte säga något!",
+   "next": "ad_kat2",
+   "set": [
+    "foljde"
+   ]
+  },
+  "ad_kat2": {
+   "tal": "Misse hoppar ner i väskan och rullar ihop sig. Du stänger den nästan helt. Hon spinner så att väskan skakar.",
+   "next": "ad1"
+  },
+  "ad1": {
+   "tal": "Du stänger dörren och går ut. Det är kallt, och bussen går om fem minuter.",
+   "place": "gata",
+   "next": "halls"
+  },
+  "halls": {
+   "tal": "Vid hållplatsen står Kim, din kollega. Kim har många idéer. Ibland är de bra, ibland inte. I dag har Kim en idé.",
+   "place": "buss",
+   "next": "kim1"
+  },
+  "kim1": {
+   "who": "kim",
+   "tal": "Hej! Har du hört? Chefen vill ha en ny plan i dag. Alla ska visa något på mötet!",
+   "choices": [
+    {
+     "tal": "Det visste jag inte.",
+     "go": "kim2"
+    },
+    {
+     "tal": "Jag har en plan.",
+     "go": "kim2",
+     "set": [
+      "redo"
+     ]
+    },
+    {
+     "tal": "Har du en idé?",
+     "go": "kim_ide"
+    }
+   ]
+  },
+  "kim_ide": {
+   "who": "kim",
+   "tal": "Ja, jag har två! Du får välja en!",
+   "choices": [
+    {
+     "tal": "Visa mig den första.",
+     "go": "kim_lista",
+     "set": [
+      "ide"
+     ]
+    },
+    {
+     "tal": "Visa mig den andra.",
+     "go": "kim_robot",
+     "set": [
+      "robot"
+     ]
+    }
+   ]
+  },
+  "kim_lista": {
+   "who": "kim",
+   "tal": "Vi gör en enkel lista som sparar tid. Alla förstår den direkt. Det är en trygg idé.",
+   "next": "kim2"
+  },
+  "kim_robot": {
+   "who": "kim",
+   "tal": "Jag har byggt en robot som gör kaffe! Den ska stå på bordet under mötet! Den är nästan klar!",
+   "next": "kim2"
+  },
+  "kim2": {
+   "tal": "Bussen kommer inte. Kim tittar på klockan. Du kan vänta, cykla eller gå.",
+   "choices": [
+    {
+     "tal": "Vänta på bussen.",
+     "go": "buss1"
+    },
+    {
+     "tal": "Hämta cykeln.",
+     "go": [
+      {
+       "to": "cykel_ok",
+       "w": 2
+      },
+      {
+       "to": "cykel_punka",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "tal": "Gå.",
+     "go": "gar"
+    }
+   ],
+   "place": "buss"
+  },
+  "buss1": {
+   "tal": "Bussen kommer till slut, och den är full. Du står bredvid en kvinna med en stor väska. Det går sakta, men du kommer fram.",
+   "place": "buss",
+   "next": "jobbet",
+   "set": [
+    "sen2"
+   ]
+  },
+  "cykel_ok": {
+   "tal": "Du cyklar snabbt genom gatorna. Vinden är kall, men du är först på plats.",
+   "next": "jobbet"
+  },
+  "cykel_punka": {
+   "tal": "Det är hål på däcket! Du måste springa sista biten, och du är trött och varm när du kommer fram.",
+   "next": "jobbet",
+   "set": [
+    "sen2"
+   ]
+  },
+  "gar": {
+   "tal": "Du går i kylan och tänker på mötet. Det tar lång tid, men du får tid att tänka på din plan.",
+   "next": "jobbet",
+   "set": [
+    "tankt"
+   ]
+  },
+  "jobbet": {
+   "tal": "Kontoret är stort och ljust. Chefen står vid dörren till mötesrummet och tittar på klockan.",
+   "place": "kontor",
+   "next": [
+    {
+     "to": "jobbet_sen",
+     "if": [
+      "sen2"
+     ]
+    },
+    {
+     "to": "jobbet_ok",
+     "if": [
+      "!sen2"
+     ]
+    }
+   ]
+  },
+  "jobbet_sen": {
+   "who": "chef",
+   "tal": "Du är sen. Vi har börjat. Sätt dig tyst.",
+   "next": "mote",
+   "mood": {
+    "chef": -1
+   }
+  },
+  "jobbet_ok": {
+   "who": "chef",
+   "tal": "God morgon. Bra att du är här i tid. Vi börjar om en minut.",
+   "next": "mote0",
+   "mood": {
+    "chef": 1
+   }
+  },
+  "mote0": {
+   "tal": "Alla sätter sig vid ett långt bord i mötesrummet. Det är tyst, och chefen ser sträng ut.",
+   "place": "mötesrum",
+   "next": [
+    {
+     "to": "misse_mote",
+     "if": [
+      "foljde"
+     ]
+    },
+    {
+     "to": "mote",
+     "if": [
+      "!foljde"
+     ]
+    }
+   ]
+  },
+  "misse_mote": {
+   "tal": "Plötsligt rör sig din väska. Misse sticker ut huvudet, tittar på alla och hoppar upp på bordet. Alla blir tysta.",
+   "next": "misse_mote2"
+  },
+  "misse_mote2": {
+   "who": "chef",
+   "tal": "Vem är det här? Och varför är det en katt på mitt bord?",
+   "choices": [
+    {
+     "tal": "Det är min katt. Förlåt.",
+     "go": "mote",
+     "mood": {
+      "chef": -1
+     },
+     "set": [
+      "kattsagd"
+     ]
+    },
+    {
+     "tal": "Hon är viktig.",
+     "go": "misse_knas"
+    }
+   ]
+  },
+  "misse_knas": {
+   "tal": "Chefen tittar på dig. Sedan tittar hon på Misse. Misse sätter sig ner och tittar tillbaka. Alla skrattar, och mötet blir mycket långt.",
+   "end": "knasig"
+  },
+  "mote": {
+   "tal": "Chefen vänder sig mot dig. Det är din tur. Hon säger att du ska visa din plan.",
+   "place": "mötesrum",
+   "choices": [
+    {
+     "tal": "Visa idén från Kim.",
+     "go": "robot_visa",
+     "if": [
+      "robot"
+     ]
+    },
+    {
+     "tal": "Visa listan från Kim.",
+     "go": "lista_visa",
+     "if": [
+      "ide"
+     ]
+    },
+    {
+     "tal": "Visa din plan.",
+     "go": "egen"
+    },
+    {
+     "tal": "Fråga om mer tid.",
+     "go": "tid"
+    },
+    {
+     "tal": "Du är inte klar.",
+     "go": "slut_mote"
+    }
+   ]
+  },
+  "robot_visa": {
+   "tal": "Du ställer roboten från Kim på bordet. Den surrar, blinkar och börjar hälla kaffe. Alla tittar på den.",
+   "next": [
+    {
+     "to": "robot_ok",
+     "w": 1
+    },
+    {
+     "to": "robot_fel",
+     "w": 1
+    }
+   ]
+  },
+  "robot_ok": {
+   "tal": "Roboten häller kaffe i varje kopp, utan att spilla. Alla klappar händerna. Chefen smakar, och hon ler.",
+   "next": "lunch",
+   "set": [
+    "bramote"
+   ],
+   "mood": {
+    "chef": 2
+   }
+  },
+  "robot_fel": {
+   "tal": "Roboten häller kaffe, men den träffar inte koppen. Kaffet går över bordet och ner på papperen. Det blir mycket tyst.",
+   "next": "lunch",
+   "set": [
+    "dalig"
+   ],
+   "mood": {
+    "chef": -2
+   }
+  },
+  "lista_visa": {
+   "tal": "Du visar listan på väggen. Den är enkel och klar, och alla förstår den direkt. Chefen säger ja.",
+   "next": "lunch",
+   "set": [
+    "bramote"
+   ],
+   "mood": {
+    "chef": 1
+   }
+  },
+  "egen": {
+   "tal": "Du reser dig och börjar prata. Du är lite nervös, men du har din plan.",
+   "next": [
+    {
+     "to": "egen_bra",
+     "if": [
+      "tankt"
+     ]
+    },
+    {
+     "to": "egen_osaker",
+     "if": [
+      "!tankt"
+     ]
+    }
+   ]
+  },
+  "egen_bra": {
+   "tal": "Du har tänkt på allt under promenaden. Orden kommer lätt, och planen är klar. Chefen ställer en fråga, och du har ett svar.",
+   "next": "lunch",
+   "set": [
+    "bramote"
+   ],
+   "mood": {
+    "chef": 2
+   }
+  },
+  "egen_osaker": {
+   "tal": "Du tappar tråden mitt i. Du letar bland papperen och hittar rätt igen, men det tar tid. Chefen tittar på klockan.",
+   "next": "lunch",
+   "set": [
+    "dalig"
+   ]
+  },
+  "tid": {
+   "who": "chef",
+   "tal": "En kort tid. Sedan vill jag se något.",
+   "choices": [
+    {
+     "tal": "Fråga Kim om hjälp.",
+     "go": "egen",
+     "if": [
+      "ide"
+     ]
+    },
+    {
+     "tal": "Gör något själv.",
+     "go": "egen"
+    }
+   ]
+  },
+  "slut_mote": {
+   "tal": "Chefen tittar länge på dig. Sedan ger hon arbetet till någon annan. Du får sitta tyst sedan.",
+   "end": "miss"
+  },
+  "lunch": {
+   "tal": "Mötet är slut. Det är dags för lunch, och Kim ropar på dig.",
+   "place": "kontor",
+   "choices": [
+    {
+     "tal": "Sitt med Kim.",
+     "go": "lunch_kim"
+    },
+    {
+     "tal": "Sitt med Chefen.",
+     "go": "lunch_chef"
+    },
+    {
+     "tal": "Sitt själv.",
+     "go": "lunch_sjalv"
+    }
+   ]
+  },
+  "lunch_kim": {
+   "who": "kim",
+   "tal": "Du äter med Kim. Kim pratar hela tiden om nya idéer, och du skrattar mycket. Det är en trevlig lunch.",
+   "next": "hem0",
+   "mood": {
+    "kim": 1
+   }
+  },
+  "lunch_chef": {
+   "who": "chef",
+   "tal": "Chefen är tyst i början. Sedan säger hon att hon gillar människor som är modiga. Hon frågar vad du vill göra nu.",
+   "next": [
+    {
+     "to": "lunch_chef_bra",
+     "if": [
+      "bramote"
+     ]
+    },
+    {
+     "to": "lunch_chef_dal",
+     "if": [
+      "!bramote"
+     ]
+    }
+   ]
+  },
+  "lunch_chef_bra": {
+   "tal": "Du säger att du vill ha mer ansvar. Chefen säger ja och säger att hon ska tänka på det.",
+   "next": "hem0",
+   "set": [
+    "ansvar"
+   ]
+  },
+  "lunch_chef_dal": {
+   "tal": "Du försöker prata, men det går inte bra. Chefen säger att du får försöka igen en annan dag.",
+   "next": "hem0"
+  },
+  "lunch_sjalv": {
+   "tal": "Du äter själv vid fönstret och tittar ut. Det är tyst, och du är trött efter mötet.",
+   "next": "hem0"
+  },
+  "hem0": {
+   "tal": "Dagen går, och till slut är det dags att åka hem. Det har blivit mörkt, och du är trött.",
+   "place": "gata",
+   "next": [
+    {
+     "to": "slut_last",
+     "if": [
+      "utanny"
+     ]
+    },
+    {
+     "to": "hem1",
+     "if": [
+      "!utanny"
+     ]
+    }
+   ]
+  },
+  "hem1": {
+   "tal": "Du öppnar dörren. Det luktar mat. Sam står i köket, Ludde kommer springande, och Misse sitter i fönstret med ryggen mot dig.",
+   "place": "hem",
+   "next": "hem2"
+  },
+  "hem2": {
+   "who": "katt",
+   "tal": "Du har kommit hem sent. Jag har väntat hela dagen.",
+   "choices": [
+    {
+     "tal": "Förlåt, Misse.",
+     "go": [
+      {
+       "to": "bra",
+       "if": [
+        "lovade",
+        "matad"
+       ]
+      },
+      {
+       "to": "vanlig",
+       "if": [
+        "!lovade"
+       ]
+      },
+      {
+       "to": "vanlig",
+       "if": [
+        "lovade",
+        "!matad"
+       ]
+      }
+     ]
+    },
+    {
+     "tal": "Hur har du haft det?",
+     "go": "hem3"
+    },
+    {
+     "tal": "Vi gick på ett möte.",
+     "go": "knasig",
+     "if": [
+      "foljde"
+     ]
+    }
+   ]
+  },
+  "hem3": {
+   "who": "katt",
+   "tal": "Jag har sovit, ätit och tittat på fåglar. Det var{vara} en bra dag. Men jag saknade dig. Tala inte om det för någon.",
+   "next": [
+    {
+     "to": "bra",
+     "if": [
+      "bramote"
+     ]
+    },
+    {
+     "to": "vanlig",
+     "if": [
+      "!bramote"
+     ]
+    }
+   ]
   }
  }
 }
