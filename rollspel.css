@@ -97,3 +97,15 @@ select{padding:8px 10px;border-radius:10px;border:2px solid var(--rule);backgrou
 dialog h2 .instr{flex-direction:row;align-items:center;gap:12px}
 .actions .primary,.actions .ghost{display:inline-flex;align-items:center;justify-content:center}
 #back.ghost{padding:6px 14px}
+/* presentation */
+.intro{display:flex;flex-direction:column;gap:14px}
+.intro-title{display:flex;justify-content:center;padding:8px 0}
+.para{background:var(--panel);border-radius:18px;padding:12px 16px;box-shadow:var(--shadow)}
+.sv-text{margin-top:8px;color:var(--dim);font-size:16px}
+.cast-h{font-size:18px;margin-top:4px}
+.cast-list{list-style:none;padding:0;display:grid;gap:10px}
+.cast{--c:var(--dim);display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:var(--panel);border:3px solid var(--c)}
+.avatar.sm{width:64px;min-height:64px;padding:6px;flex:none}
+.cast-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cast-roll{color:var(--dim);font-size:15px}
+.cast-b{margin-top:2px}

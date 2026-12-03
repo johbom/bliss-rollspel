@@ -6,21 +6,29 @@
   "hus"
  ],
  "level": 1,
- "intro": "Hissen är trasig. I trappan bor en sur granne, en glad granne och en hund med åsikter.",
+ "intro": "Hissen är trasig, ett paket har kommit fel och en hund har egna planer.",
+ "bakgrund": [
+  "Du bor på tredje våningen i ett stort hus. Hissen är trasig, så alla måste gå i trappan.",
+  "Kvällen före hade grannen Olle fest, och man hörde musiken i hela huset. I dag står ett paket utanför din dörr. Det är adresserat till Berit, grannen på våningen under.",
+  "Berit är ofta sur. Olle är nästan alltid glad. Hans hund Bamse har sina idéer."
+ ],
  "chars": {
-  "berit": {
-   "name": "Berit",
-   "sym": "kvinna",
-   "typ": "sur"
-  },
   "olle": {
    "name": "Olle",
    "sym": "man",
+   "roll": "grannen på samma våning",
    "typ": "glad"
+  },
+  "berit": {
+   "name": "Berit",
+   "sym": "kvinna",
+   "roll": "grannen på våningen under",
+   "typ": "sur"
   },
   "bamse": {
    "name": "Bamse",
    "sym": "hund",
+   "roll": "hunden hos Olle",
    "typ": "retfull"
   }
  },
@@ -28,506 +36,386 @@
  "nodes": {
   "start": {
    "place": "trappa",
-   "say": [
-    "hiss",
-    "stopp",
-    ".",
-    "skylt",
-    "på",
-    "dörr",
-    ".",
-    "jag",
-    "gå",
-    "i",
-    "trappa",
-    ".",
-    "luft",
-    "kall",
-    "och",
-    "lukta",
-    "mat",
-    "."
-   ],
-   "tal": "Hissen är sönder, med en skylt som någon skrivit för hand. Du får gå i trappan. Luften är kylig och luktar kål och rengöringsmedel från tre olika våningar.",
-   "next": "berit1"
-  },
-  "berit1": {
-   "who": "berit",
-   "say": [
-    "du",
-    "!",
-    "hög",
-    "ljud",
-    "hel",
-    "natt",
-    "!",
-    "jag",
-    "inte",
-    "sova",
-    ".",
-    "jag",
-    "ha",
-    "öga",
-    "stor",
-    "som",
-    "tallrik",
-    "!"
-   ],
-   "tal": "Du! Det var oväsen hela natten! Jag har inte sovit en blund, och nu är mina ögon stora som tallrikar!",
-   "choices": [
-    {
-     "say": [
-      "förlåt"
-     ],
-     "tal": "Förlåt. Det blir tyst nu.",
-     "go": "mjuk",
-     "mood": {
-      "berit": 1
-     }
-    },
-    {
-     "say": [
-      "inte",
-      "jag"
-     ],
-     "tal": "Det var inte jag.",
-     "go": "arg",
-     "mood": {
-      "berit": -1
-     }
-    },
-    {
-     "say": [
-      "vad",
-      "?",
-      "natt",
-      "?"
-     ],
-     "tal": "Vad hände i natt?",
-     "go": "forklar"
-    }
-   ]
-  },
-  "forklar": {
-   "who": "berit",
-   "say": [
-    "musik",
-    "!",
-    "bas",
-    "!",
-    "ljud",
-    "i",
-    "vägg",
-    "!",
-    "klocka",
-    "tre",
-    "!",
-    "det",
-    "måste",
-    "sluta",
-    "!"
-   ],
-   "tal": "Musik! Bas! Dunk, dunk, dunk i väggen! Klockan tre på natten! Det måste upphöra, och det genast!",
-   "choices": [
-    {
-     "say": [
-      "jag",
-      "fråga"
-     ],
-     "tal": "Jag lovar att fråga vem det var.",
-     "go": "mjuk",
-     "mood": {
-      "berit": 1
-     }
-    },
-    {
-     "say": [
-      "inte",
-      "jag"
-     ],
-     "tal": "Det var inte jag.",
-     "go": "arg",
-     "mood": {
-      "berit": -1
-     }
-    }
-   ]
-  },
-  "mjuk": {
-   "who": "berit",
-   "say": [
-    "bra",
-    ".",
-    "tack",
-    ".",
-    "ingen",
-    "säga",
-    "det",
-    "vänlig",
-    ".",
-    "du",
-    "inte",
-    "så",
-    "dum",
-    "."
-   ],
-   "tal": "Bra. Tack. Det är första gången någon säger det på ett vettigt sätt. Du är inte så dum som du ser ut.",
-   "next": "olle1",
-   "set": [
-    "beritok"
-   ]
-  },
-  "arg": {
-   "who": "berit",
-   "say": [
-    "nej",
-    "!",
-    "du",
-    "!",
-    "jag",
-    "veta",
-    "!",
-    "jag",
-    "höra",
-    "du",
-    "!",
-    "du",
-    "ha",
-    "tung",
-    "fot",
-    "!"
-   ],
-   "tal": "Jo! Det var du! Jag vet! Jag hör dina steg varje dag, tunga som en elefants! Och sluta låtsas något annat!",
+   "tal": "Du tar paketet och går ut i trappan. Det hänger en skylt på hissen. Där står: Hissen är trasig.",
    "next": "olle1"
   },
   "olle1": {
    "who": "olle",
    "place": "dörr",
-   "say": [
-    "hej",
-    "hej",
-    "!",
-    "sol",
-    "!",
-    "fin",
-    "dag",
-    "!",
-    "jag",
-    "glad",
-    "!",
-    "komma",
-    "in",
-    "!",
-    "jag",
-    "ha",
-    "kaka",
-    "!"
-   ],
-   "tal": "Hej hej! Vilken dag! Solen skiner, fåglarna sjunger, och jag har bakat! Kom in, kom in!",
+   "tal": "God morgon! Förlåt om det var{vara} högt kvällen före. Jag fyllde år, och alla mina vänner kom!",
    "choices": [
     {
-     "say": [
-      "hej"
-     ],
-     "tal": "Hej Olle!",
-     "go": "bamse1"
+     "tal": "Det var{vara} inte farligt.",
+     "go": "olle_snall",
+     "mood": {
+      "olle": 1
+     }
     },
     {
-     "say": [
-      "du",
-      "musik",
-      "natt",
-      "?"
-     ],
-     "tal": "Hade du musik i natt?",
-     "go": "musik"
+     "tal": "Det var{vara} mycket högt.",
+     "go": "olle_hogt"
+    },
+    {
+     "tal": "Berit är arg på dig.",
+     "go": "olle_berit"
     }
    ]
   },
-  "musik": {
+  "olle_snall": {
    "who": "olle",
-   "say": [
-    "ja",
-    "!",
-    "fest",
-    "!",
-    "jag",
-    "fylla",
-    "år",
-    "!",
-    "många",
-    "vän",
-    "!",
-    "mycket",
-    "musik",
-    "!",
-    "du",
-    "skulle",
-    "komma",
-    "!"
-   ],
-   "tal": "Ja! Jag fyllde år! Det kom massor av vänner, och vi dansade till långt in på natten! Du skulle ha kommit!",
+   "tal": "Vad vänligt av dig! Här, ta en bit tårta. Jag har mycket tårta.",
+   "next": "bamse1",
+   "give": "tårta",
+   "mood": {
+    "olle": 1
+   }
+  },
+  "olle_hogt": {
+   "who": "olle",
+   "tal": "Ja, jag vet. Jag lovar att vara tyst nästa fest. Jag ska säga förlåt till Berit också.",
+   "next": "bamse1",
+   "set": [
+    "olleursakt"
+   ]
+  },
+  "olle_berit": {
+   "who": "olle",
+   "tal": "Nej, nej. Det var{vara} inte meningen. Hon är nog trött. Berit är ofta sur, men hon är inte elak.",
+   "next": "bamse1",
+   "set": [
+    "olleursakt"
+   ]
+  },
+  "bamse1": {
+   "who": "bamse",
+   "tal": "Hej! Vad har du där? Är det mat? Det luktar mat! Ge mig det!",
    "choices": [
     {
-     "say": [
-      "tyst",
-      "natt"
-     ],
-     "tal": "Kan du ha lägre ljud nästa gång?",
-     "go": "ollejo"
+     "tal": "Det är ett paket. Det är inte mat.",
+     "go": "bamse_paket"
     },
     {
-     "say": [
-      "bra",
-      "fest"
-     ],
-     "tal": "Grattis då!",
-     "go": "tarta",
+     "tal": "Nej, Bamse. Sitt!",
+     "go": "bamse_sitt"
+    },
+    {
+     "tal": "Ge honom tårta.",
+     "go": "bamse_tarta",
+     "if": [
+      "har:tårta"
+     ]
+    }
+   ]
+  },
+  "bamse_sitt": {
+   "who": "bamse",
+   "tal": "Sitta? Jag? Nej tack.",
+   "next": [
+    {
+     "to": "bamse_ta",
+     "w": 2
+    },
+    {
+     "to": "bamse_sitter",
+     "w": 1
+    }
+   ]
+  },
+  "bamse_sitter": {
+   "who": "bamse",
+   "tal": "Okej, jag sitter. Men bara en liten stund. Det är svårt.",
+   "next": "berit_dorr",
+   "set": [
+    "bamsesnall"
+   ]
+  },
+  "bamse_tarta": {
+   "who": "bamse",
+   "tal": "Tårta! Det är den bästa dagen i mitt liv!",
+   "next": "berit_dorr",
+   "take": "tårta",
+   "set": [
+    "bamsesnall"
+   ],
+   "mood": {
+    "bamse": 1
+   }
+  },
+  "bamse_paket": {
+   "who": "bamse",
+   "tal": "Ett paket? Jag älskar paket! Det är mitt nu!",
+   "next": "bamse_ta"
+  },
+  "bamse_ta": {
+   "place": "trappa",
+   "tal": "Bamse hoppar upp, tar paketet i munnen och springer ner för trappan. Olle ropar efter honom, men det hjälper inte.",
+   "next": "jakt"
+  },
+  "jakt": {
+   "tal": "Du springer efter honom ner för trappan. Bamse är snabb. Han stannar utanför dörren till Berit och sätter sig på paketet.",
+   "choices": [
+    {
+     "tal": "Ropa på Olle.",
+     "go": "jakt_olle"
+    },
+    {
+     "tal": "Gå försiktigt.",
+     "go": "jakt_smyg"
+    },
+    {
+     "tal": "Knacka på hos Berit.",
+     "go": "berit_ledsen"
+    }
+   ]
+  },
+  "jakt_olle": {
+   "who": "olle",
+   "tal": "Jag kommer! Bamse, nej! Det är inte ditt paket! Ge det till mig!",
+   "next": "berit_dorr",
+   "set": [
+    "olleiväg"
+   ]
+  },
+  "jakt_smyg": {
+   "tal": "Du går försiktigt fram. Bamse tittar på dig och är glad. Du tar paketet försiktigt. Det är trasigt i ena hörnet.",
+   "next": "berit_dorr",
+   "set": [
+    "harpaket"
+   ]
+  },
+  "berit_ledsen": {
+   "who": "berit",
+   "tal": "Vem knackar? Jag har inte tid! Min soppa håller på att koka över!",
+   "next": "berit1"
+  },
+  "berit_dorr": {
+   "place": "dörr",
+   "tal": "Ni står utanför dörren till Berit. Bamse sitter på paketet och ser glad ut. Dörren öppnas, och Berit tittar ut. Hon ser inte glad ut.",
+   "next": "berit1"
+  },
+  "berit1": {
+   "who": "berit",
+   "tal": "Vad är det här? Varför är det ett paket utanför min dörr? Och varför är det trasigt?",
+   "choices": [
+    {
+     "tal": "Det är ditt paket.",
+     "go": "berit_paket",
      "mood": {
-      "olle": 1
+      "berit": 1
+     }
+    },
+    {
+     "tal": "Förlåt, det var{vara} Bamse.",
+     "go": "berit_arg"
+    },
+    {
+     "tal": "Jag kan förklara.",
+     "go": "berit_forklara"
+    }
+   ]
+  },
+  "berit_arg": {
+   "who": "berit",
+   "tal": "Hunden! Alltid hunden! Och festen kvällen före, och musiken! Jag har inte sovit på hela natten!",
+   "choices": [
+    {
+     "tal": "Det blir tyst i natt.",
+     "go": "berit_tyst",
+     "mood": {
+      "berit": 1
+     },
+     "if": [
+      "olleursakt"
+     ]
+    },
+    {
+     "tal": "Jag förstår att du är trött.",
+     "go": "berit_trott",
+     "mood": {
+      "berit": 1
+     }
+    },
+    {
+     "tal": "Det var{vara} inte jag.",
+     "go": "berit_nej",
+     "mood": {
+      "berit": -1
      }
     }
    ]
   },
-  "ollejo": {
-   "who": "olle",
-   "say": [
-    "självklart",
-    "!",
-    "förlåt",
-    "!",
-    "jag",
-    "fråga",
-    "granne",
-    "också",
-    "!",
-    "jag",
-    "lova",
-    "!"
-   ],
-   "tal": "Självklart! Förlåt, förlåt! Jag ber Berit om ursäkt också. Nästa gång blir det tyst som i ett bibliotek!",
-   "next": "bamse1",
-   "set": [
-    "tyst"
-   ]
-  },
-  "tarta": {
-   "who": "olle",
-   "say": [
-    "tack",
-    "!",
-    "här",
-    "!",
-    "ta",
-    "tårta",
-    "!",
-    "stor",
-    "bit",
-    "!",
-    "jag",
-    "ha",
-    "mycket",
-    "mer",
-    "!"
-   ],
-   "tal": "Tack, tack! Här, ta en bit tårta! En stor bit! Jag har enormt mycket kvar.",
-   "next": "bamse1",
-   "give": "tårta"
-  },
-  "bamse1": {
-   "who": "bamse",
-   "say": [
-    "ha",
-    "ha",
-    "!",
-    "granne",
-    "sur",
-    "!",
-    "jag",
-    "älska",
-    "när",
-    "granne",
-    "sur",
-    "!",
-    "jag",
-    "se",
-    "alla",
-    "från",
-    "fönster",
-    "!"
-   ],
-   "tal": "Haha! Hör du Berit! Så sur hon blir! Jag älskar när hon blir sur. Jag ser allt från fönstret, jag missar ingenting.",
-   "choices": [
-    {
-     "say": [
-      "tyst",
-      "hund"
-     ],
-     "tal": "Sch, Bamse.",
-     "go": "berit2"
-    },
-    {
-     "say": [
-      "ha",
-      "ha"
-     ],
-     "tal": "Haha, ja.",
-     "go": "berit2",
-     "set": [
-      "skrattade"
-     ]
-    }
-   ]
-  },
-  "berit2": {
+  "berit_forklara": {
    "who": "berit",
-   "place": "trappa",
-   "say": [
-    "vad",
-    "vilja",
-    "du",
-    "nu",
-    "?",
-    "jag",
-    "ha",
-    "inte",
-    "tid",
-    ".",
-    "min",
-    "soppa",
-    "koka",
-    "över",
-    "!"
-   ],
-   "tal": "Vad vill du nu? Jag har inte tid, min soppa håller på att koka över!",
+   "tal": "Då ska du göra det snabbt. Min soppa kokar över.",
+   "next": "berit_paket"
+  },
+  "berit_nej": {
+   "who": "berit",
+   "tal": "Det hjälper inte. Du bor här också. Gå nu.",
+   "next": "berit_sluta",
+   "mood": {
+    "berit": -1
+   }
+  },
+  "berit_tyst": {
+   "who": "berit",
+   "tal": "Verkligen? Det vore bra. Men tack för att du säger det.",
+   "next": "berit_paket",
+   "mood": {
+    "berit": 1
+   }
+  },
+  "berit_trott": {
+   "who": "berit",
+   "tal": "Ja, tack. Det är inte ofta någon säger det. Kom in en stund, så får du se soppan.",
+   "next": "soppa"
+  },
+  "berit_paket": {
+   "who": "berit",
+   "tal": "Ett paket? Till mig? Från vem? Jag får aldrig några paket.",
+   "next": "soppa"
+  },
+  "soppa": {
+   "place": "kök",
+   "tal": "Berit släpper in dig i köket. Det luktar mat, men soppan kokar över. Berit blir arg på spisen.",
    "choices": [
     {
-     "say": [
-      "ge",
-      "tårta"
-     ],
-     "tal": "Vill du ha lite tårta?",
-     "go": "bra",
-     "if": [
-      "har:tårta"
-     ],
+     "tal": "Ta bort grytan.",
+     "go": "soppa_gryta",
      "mood": {
-      "berit": 2
-     },
-     "take": "tårta"
+      "berit": 1
+     }
     },
     {
-     "say": [
-      "tyst",
-      "natt",
-      "lova"
-     ],
-     "tal": "Det blir tyst i natt. Jag lovar.",
-     "go": "vanlig",
-     "if": [
-      "tyst"
-     ]
+     "tal": "Slå av spisen.",
+     "go": "soppa_spis",
+     "mood": {
+      "berit": 1
+     }
     },
     {
-     "say": [
-      "hej"
-     ],
-     "tal": "Ha en fin dag.",
-     "go": "vanlig"
-    },
-    {
-     "say": [
-      "hund",
-      "ha",
-      "ha"
-     ],
-     "tal": "Bamse tycker att du är rolig.",
-     "go": [
-      {
-       "to": "knasig",
-       "w": 2
-      },
-      {
-       "to": "vanlig",
-       "w": 1
-      }
-     ],
-     "if": [
-      "skrattade"
-     ]
+     "tal": "Öppna fönstret.",
+     "go": "soppa_fonster"
     }
    ]
   },
-  "bra": {
+  "soppa_gryta": {
+   "tal": "Du tar grytan med en handduk och ställer den på bordet. Berit är lugn igen. Hon sätter sig.",
+   "next": "paket"
+  },
+  "soppa_spis": {
+   "tal": "Du slår av spisen. Soppan sjunker ihop. Berit tittar på dig. Det var{vara} rätt.",
+   "next": "paket"
+  },
+  "soppa_fonster": {
+   "tal": "Ångan går ut genom fönstret. Det hjälper inte soppan, men köket blir kallt. Berit tittar på dig en lång stund.",
+   "next": "paket"
+  },
+  "paket": {
    "who": "berit",
-   "say": [
-    "tårta",
-    "?",
-    "jag",
-    "?",
-    "ja",
-    ".",
-    "tack",
-    ".",
-    "du",
-    "vara",
-    "bra",
-    ".",
-    "komma",
-    "in",
-    "på",
-    "kaffe",
-    "!"
-   ],
-   "tal": "Tårta? Till mig? Ja... tack. Du är faktiskt riktigt vänlig. Kom in på en kopp kaffe någon dag, så kanske jag slutar vara sur.",
+   "tal": "Nu, paketet. Kan du öppna det? Mina händer skakar lite.",
+   "choices": [
+    {
+     "tal": "Ja, jag öppnar.",
+     "go": "oppna"
+    },
+    {
+     "tal": "Öppna det själv, du.",
+     "go": "oppna_sjalv"
+    }
+   ]
+  },
+  "oppna_sjalv": {
+   "who": "berit",
+   "tal": "Ja, ja. Då gör jag det.",
+   "next": "oppna"
+  },
+  "oppna": {
+   "tal": "I paketet ligger en stickad hatt och ett kort. På kortet står: Till mamma, från Lena. Jag tänker på dig. Berit tittar länge på hatten.",
+   "next": "berit_hatt"
+  },
+  "berit_hatt": {
+   "who": "berit",
+   "tal": "Det är min dotter. Hon bor långt bort. Hon skickar något varje år, men i år kom det inte alls. Jag trodde att hon inte tänkte på mig.",
+   "choices": [
+    {
+     "tal": "Hon tänkte på dig.",
+     "go": "slut_berit",
+     "mood": {
+      "berit": 1
+     }
+    },
+    {
+     "tal": "Vill du ringa henne?",
+     "go": "slut_ring",
+     "mood": {
+      "berit": 1
+     }
+    },
+    {
+     "tal": "Hatten är fin.",
+     "go": "slut_vanlig"
+    }
+   ]
+  },
+  "slut_berit": {
+   "who": "berit",
+   "tal": "Nej. Det gjorde hon inte. Tack för att du kom med paketet. Du får gärna komma på soppa en dag. Du och den där Olle också.",
+   "end": "bra",
+   "keep": [
+    "berit"
+   ]
+  },
+  "slut_ring": {
+   "who": "berit",
+   "tal": "Ja. Ja, det ska jag. Tack. Och du får gärna sitta här och äta soppa medan jag ringer.",
    "end": "bra"
   },
-  "vanlig": {
+  "slut_vanlig": {
    "who": "berit",
-   "say": [
-    "ja",
-    "ja",
-    ".",
-    "gå",
-    "nu",
-    ".",
-    "jag",
-    "ha",
-    "soppa",
-    ".",
-    "jag",
-    "ha",
-    "inte",
-    "tid",
-    "med",
-    "samtal",
-    "."
-   ],
-   "tal": "Ja ja. Gå nu. Jag har min soppa, och jag har ingen tid med prat.",
+   "tal": "Ja, den är fin. Tack för att du kom. Nu vill jag vara ensam en stund.",
    "end": "vanlig"
   },
-  "knasig": {
+  "berit_sluta": {
+   "who": "berit",
+   "tal": "Nu stänger jag dörren. Hunden får inte komma in, och inte paketet heller.",
+   "next": "ute"
+  },
+  "ute": {
+   "tal": "Berit stänger dörren. Du står i trappan med paketet, Olle och Bamse. Alla tittar på varandra.",
+   "next": "ute2"
+  },
+  "ute2": {
+   "who": "olle",
+   "tal": "Det gick inte bra, eller hur? Vi kan ställa paketet utanför hennes dörr och gå. Eller så provar vi igen.",
+   "choices": [
+    {
+     "tal": "Vi går.",
+     "go": "slut_gar"
+    },
+    {
+     "tal": "Vi provar igen.",
+     "go": "berit1",
+     "mood": {
+      "berit": 1
+     }
+    },
+    {
+     "tal": "Bamse tar paketet.",
+     "go": "slut_knasig",
+     "if": [
+      "bamsesnall"
+     ]
+    }
+   ]
+  },
+  "slut_gar": {
+   "tal": "Ni ställer paketet utanför dörren och går. Du hör inget ljud bakom dörren. Du hoppas att Berit hittar det.",
+   "end": "vanlig"
+  },
+  "slut_knasig": {
    "who": "bamse",
-   "say": [
-    "granne",
-    "!",
-    "ha",
-    "ha",
-    "ha",
-    "!",
-    "jag",
-    "ta",
-    "tårta",
-    "!",
-    "jag",
-    "springa",
-    "!",
-    "jag",
-    "aldrig",
-    "sluta",
-    "!"
-   ],
-   "tal": "Berit! Haha! Titta! Jag har tårtan! Jag springer! Jag springer genom hela huset, och jag stannar aldrig!",
+   "tal": "Jag tar paketet och springer! Jag springer ner till gatan! Titta på mig!",
    "end": "knasig"
   }
  }

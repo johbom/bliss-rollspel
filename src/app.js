@@ -25,9 +25,15 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch
 
 // ---------------------------------------------------------------- symboler
 const SIZE = { 1: 4.5, 2: 6, 3: 8 };
-function items(tokens) { return tokens.map((t) => lex.find(t)).filter(Boolean); }
-function sentence(tokens, { scale = 1, labels = P.set.text } = {}) {
-  return meningSVG(items(tokens), { unit: SIZE[P.set.size] * scale, labels });
+/** En replik: en lista med ord/symbol-id (say), vanlig svenska (tal, ritas ord för ord) eller ett objekt med någon av dem. */
+function items(src) {
+  if (Array.isArray(src)) return src.map((t) => lex.find(t)).filter(Boolean);
+  if (typeof src === 'string') return lex.line(src).items;
+  return src.say ? items(src.say) : lex.line(src.tal).items;
+}
+const clean = (t) => String(t || '').replace(/\{[^}]*\}/g, '');
+function sentence(src, { scale = 1, labels = P.set.text } = {}) {
+  return meningSVG(items(src), { unit: SIZE[P.set.size] * scale, labels });
 }
 const sym1 = (t, scale = 1) => sentence([t], { scale, labels: false });
 /** En instruktion i bliss: symbolerna, och det skrivna under (eller för skärmläsare när ordet under symbolen är avstängt). */
@@ -42,7 +48,7 @@ function fillBliss(root = document) {
     if (el.tagName === 'BUTTON') el.setAttribute('aria-label', el.dataset.sv);
   }
 }
-const plain = (tokens) => tokens.join(' ').replace(/ ([?!.])/g, '$1');
+const plain = (src) => (Array.isArray(src) ? src.join(' ').replace(/ ([?!.])/g, '$1') : clean(typeof src === 'string' ? src : src.tal || (src.say || []).join(' ')));
 
 // ---------------------------------------------------------------- tal
 const CAN_SPEAK = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
@@ -92,8 +98,25 @@ function menu() {
 }
 
 // ---------------------------------------------------------------- spelet
+/** Först en presentation (bakgrund och personer), sedan spelet. */
 function begin(id) {
   story = STORIES[id];
+  if (story.bakgrund) return intro();
+  play();
+}
+function intro() {
+  state = view = null;
+  $('title').textContent = story.title;
+  $('back').hidden = false;
+  const paras = story.bakgrund.map((t) => `<div class="para">${sentence(t, { scale: 0.8 })}<p class="sv-text">${esc(clean(t))}</p></div>`).join('');
+  const cast = Object.entries(story.chars).map(([k, c]) => `<li class="cast" style="--c:${colorOf(k)}"><span class="avatar sm">${sym1(c.sym, 1.3)}</span>
+    <span class="cast-t"><b>${esc(c.name)}</b><span class="cast-roll">${esc(c.roll || '')}</span>${c.roll ? `<span class="cast-b">${sentence(c.roll, { scale: 0.6, labels: false })}</span>` : ''}</span></li>`).join('');
+  app.innerHTML = `<div class="intro"><div class="intro-title">${sentence(story.titel, { scale: 1.1 })}</div>${paras}
+    <h2 class="cast-h">${instr('människa', 'Personerna', { scale: 0.7 })}</h2><ul class="cast-list">${cast}</ul>
+    <div class="actions"><button type="button" class="primary" data-act="start" aria-label="Börja">${instr('börja', 'Börja', { scale: 0.85 })}</button></div></div>`;
+  app.focus();
+}
+function play() {
   state = RollspelStory.start(story, P.keep);
   view = RollspelStory.view(story, state);
   $('title').textContent = story.title;
@@ -109,7 +132,7 @@ function render(first, quiet) {
   }).join('');
   const inv = state.items.map((it) => `<span class="item" title="${esc(it)}">${sym1(it, 1)}</span>`).join('');
   const place = v.place ? `<span class="place">${sym1(v.place, 1)}${P.set.text ? `<span>${esc(v.place)}</span>` : ''}</span>` : '';
-  const text = story.nodes[v.id].tal || plain(v.say);
+  const text = plain(v);
   let choices = '';
   if (v.end) {
     const kinds = { bra: ['stjärna', 'bra slut', 'Ett bra slut'], vanlig: ['hem', 'slut', 'Ett slut'], knasig: ['skratta', 'knasig slut', 'Ett knasigt slut'] };
@@ -118,16 +141,16 @@ function render(first, quiet) {
       <p class="small">${endsFound()}</p>
       <div class="actions"><button type="button" class="primary" data-act="again" aria-label="Spela igen">${instr('spela igen', 'Spela igen', { scale: 0.85 })}</button><button type="button" class="ghost" data-act="menu" aria-label="Till äventyren">${instr('tillbaka äventyr', 'Till äventyren', { scale: 0.85 })}</button></div></div>`;
   } else if (v.choices.length) {
-    choices = `<div class="q">${instr('jag göra vad ?', 'Vad gör du?', { scale: 0.8 })}</div><ol class="choices" aria-label="Vad gör du?">${v.choices.map((c, k) => `<li><button type="button" class="choice" data-choice="${c.i}" aria-label="${esc(c.tal || plain(c.say))}">
-      <kbd aria-hidden="true">${k + 1}</kbd><span class="c-sym">${sentence(c.say, { scale: 0.9 })}</span></button>${CAN_SPEAK && P.set.speak ? `<button type="button" class="ear" data-ear="${c.i}" aria-label="Lyssna: ${esc(c.tal || plain(c.say))}">🔊</button>` : ''}</li>`).join('')}</ol>`;
+    choices = `<div class="q">${instr('jag göra vad ?', 'Vad gör du?', { scale: 0.8 })}</div><ol class="choices" aria-label="Vad gör du?">${v.choices.map((c, k) => `<li><button type="button" class="choice" data-choice="${c.i}" aria-label="${esc(plain(c))}">
+      <kbd aria-hidden="true">${k + 1}</kbd><span class="c-sym">${sentence(c, { scale: 0.9 })}</span></button>${CAN_SPEAK && P.set.speak ? `<button type="button" class="ear" data-ear="${c.i}" aria-label="Lyssna: ${esc(plain(c))}">🔊</button>` : ''}</li>`).join('')}</ol>`;
   } else {
     choices = `<div class="actions"><button type="button" class="primary go" data-act="next" aria-label="Fortsätt">${instr('fortsätta', 'Fortsätt', { scale: 1 })}</button></div>`;
   }
   app.innerHTML = `<div class="scene${v.who ? '' : ' narr'}" style="--c:${ch ? colorOf(v.who) : 'var(--dim)'}">
     <div class="bar">${place}<span class="grow"></span>${inv ? `<span class="items" aria-label="Du har">${inv}</span>` : ''}<span class="moods">${moods}</span></div>
     <div class="speaker">${ch ? `<div class="avatar" aria-hidden="true">${sym1(ch.sym, 2.6)}</div>` : ''}
-      <div class="bubble"><div class="who">${ch ? esc(ch.name) : 'Berättare'}</div>
-        <div class="line" role="group" aria-label="${esc(text)}">${sentence(v.say, { scale: 0.9 })}</div>
+      <div class="bubble"><div class="who">${ch ? esc(ch.name) + (ch.roll ? ' · ' + esc(ch.roll) : '') : 'Berättare'}</div>
+        <div class="line" role="group" aria-label="${esc(text)}">${sentence(v, { scale: 0.9 })}</div>
         ${CAN_SPEAK && P.set.speak ? `<button type="button" class="ear" data-ear="line" aria-label="Lyssna">🔊</button>` : ''}</div></div>
     ${choices}</div>`;
   $('sr').textContent = (ch ? ch.name + ': ' : '') + text;
@@ -155,12 +178,13 @@ app.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.story) return begin(b.dataset.story);
   if (b.dataset.act === 'menu') return menu();
-  if (b.dataset.act === 'again') return begin(story.id);
+  if (b.dataset.act === 'again') return play();
+  if (b.dataset.act === 'start') return play();
   if (b.dataset.act === 'next') return next();
   if (b.dataset.choice != null) return choose(+b.dataset.choice);
   if (b.dataset.ear != null) {
-    if (b.dataset.ear === 'line') return speak(story.nodes[view.id].tal || plain(view.say));
-    const c = view.choices.find((x) => x.i === +b.dataset.ear); return speak(c.tal || plain(c.say));
+    if (b.dataset.ear === 'line') return speak(plain(view));
+    const c = view.choices.find((x) => x.i === +b.dataset.ear); return speak(plain(c));
   }
 });
 $('back').onclick = menu;

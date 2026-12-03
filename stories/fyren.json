@@ -6,21 +6,29 @@
   "magi"
  ],
  "level": 5,
- "intro": "Ljuset i fyren har slocknat. Någon behöver hjälpa till, och kanske krävs det lite magi.",
+ "intro": "Ljuset i fyren har slocknat. Ett skepp är i fara, och det behövs lite magi.",
+ "bakgrund": [
+  "Du är vid havet. Det är natt, och det blåser mycket. Längst ut på en klippa står en gammal fyr.",
+  "Fyren ska lysa för skeppen så att de ser klippan. Men i natt är ljuset släckt. Långt ute på havet syns ett skepp.",
+  "I fyren bor en uggla som vaktar den. Där finns också en katt, och en trollkarl som ibland kommer på besök. Du måste hjälpa dem att tända ljuset."
+ ],
  "chars": {
   "uggla": {
    "name": "Ugglan",
    "sym": "uggla",
+   "roll": "han som vaktar fyren, gammal och lugn",
    "typ": "trygg"
   },
   "troll": {
    "name": "Trollkarlen",
    "sym": "trollkarl",
+   "roll": "en trollkarl som lovar mycket och ibland gör fel",
    "typ": "oberäknelig"
   },
   "misse": {
    "name": "Misse",
    "sym": "katt",
+   "roll": "din katt, som bor i fyren om natten",
    "typ": "retfull"
   }
  },
@@ -28,76 +36,24 @@
  "nodes": {
   "start": {
    "place": "fyr",
-   "say": [
-    "natt",
-    ".",
-    "hav",
-    "svart",
-    ".",
-    "vind",
-    "sjunga",
-    ".",
-    "fyr",
-    "stå",
-    "mörk",
-    "på",
-    "klippa",
-    ".",
-    "ljus",
-    "inte",
-    ".",
-    "skepp",
-    "i",
-    "fara",
-    "."
-   ],
-   "tal": "Det är natt. Havet mullrar mot klippan och vinden sjunger i rämnorna. Fyren reser sig mörk mot himlen. Där borde ett ljus lysa, men inte ett enda gör det, och långt ute skymtar ett skepp.",
+   "tal": "Det är natt. Havet slår mot klippan och vinden är stark. Fyren står mörk mot himlen. Där ska det finnas ett ljus. Långt ute syns ett skepp.",
    "next": "dorr"
   },
   "dorr": {
-   "say": [
-    "dörr",
-    "stor",
-    "och",
-    "stängd",
-    ".",
-    "gammal",
-    "järn",
-    ".",
-    "hål",
-    "för",
-    "nyckel",
-    ".",
-    "jag",
-    "göra",
-    "vad",
-    "?"
-   ],
-   "tal": "Dörren är stor, av gammalt järn och stängd för natten. Över den hänger en rostig lykta som svajar i vinden. Hur kommer du in?",
+   "tal": "Dörren är stor, av gammalt järn, och den är stängd. En gammal lykta hänger över den och rör sig i vinden. Hur kommer du in?",
    "choices": [
     {
-     "say": [
-      "guld",
-      "nyckel"
-     ],
-     "tal": "Prova den gamla guldnyckeln.",
+     "tal": "Prova nyckeln av guld.",
      "go": "innyckel",
      "if": [
       "arv:nyckel"
      ]
     },
     {
-     "say": [
-      "knacka"
-     ],
      "tal": "Knacka på dörren.",
      "go": "knacka"
     },
     {
-     "say": [
-      "klättra",
-      "fönster"
-     ],
      "tal": "Klättra in genom fönstret.",
      "go": [
       {
@@ -113,27 +69,7 @@
    ]
   },
   "innyckel": {
-   "say": [
-    "nyckel",
-    "gå",
-    "i",
-    "lås",
-    "!",
-    "lås",
-    "vrida",
-    "sig",
-    "!",
-    "dörr",
-    "öppna",
-    "sig",
-    "själv",
-    ".",
-    "varm",
-    "ljus",
-    "ut",
-    "."
-   ],
-   "tal": "Nyckeln glider in i låset som om den alltid hört hemma där. Det klickar mjukt, och dörren öppnar sig av sig själv. Ett varmt gyllene sken väller ut.",
+   "tal": "Nyckeln går in i låset, som om den passar där. Det låter, och dörren öppnar sig själv. Ett varmt, gult ljus kommer ut.",
    "next": "trappa",
    "set": [
     "nyckelin"
@@ -141,42 +77,16 @@
   },
   "knacka": {
    "who": "uggla",
-   "say": [
-    "vem",
-    "knacka",
-    "så",
-    "sen",
-    "?",
-    "det",
-    "vara",
-    "natt",
-    ".",
-    "jag",
-    "vakta",
-    "fyr",
-    "."
-   ],
-   "tal": "Hoo. Vem är det som knackar så sent på natten? Jag är ugglan som vaktar fyren, och jag hör nästan allt.",
+   "tal": "Vem knackar så sent? Det är natt. Jag är ugglan som vaktar fyren.",
    "choices": [
     {
-     "say": [
-      "hej",
-      ".",
-      "jag",
-      "hjälpa"
-     ],
-     "tal": "Hej. Jag vill hjälpa till.",
+     "tal": "Hej. Jag vill hjälpa.",
      "go": "uppen",
      "mood": {
       "uggla": 1
      }
     },
     {
-     "say": [
-      "öppna",
-      "nu",
-      "!"
-     ],
      "tal": "Öppna nu!",
      "go": "ugglasur",
      "mood": {
@@ -187,87 +97,23 @@
   },
   "uppen": {
    "who": "uggla",
-   "say": [
-    "det",
-    "vara",
-    "vänlig",
-    ".",
-    "komma",
-    "in",
-    ".",
-    "trappa",
-    "vara",
-    "lång",
-    "."
-   ],
-   "tal": "Det var vänligt sagt. Kom in, kom in. Trappan är lång och brant, så ta det lugnt.",
+   "tal": "Det var{vara} vänligt sagt. Kom in, kom in. Trappan är lång och brant, så ta det lugnt.",
    "next": "trappa"
   },
   "ugglasur": {
    "who": "uggla",
-   "say": [
-    "först",
-    "du",
-    "vänta",
-    "en",
-    "liten",
-    "stund",
-    ".",
-    "sedan",
-    "jag",
-    "öppna",
-    ".",
-    "så",
-    "vara",
-    "regel",
-    "."
-   ],
-   "tal": "Hoo. Först väntar du en liten stund. Sedan öppnar jag. Så är det med brådska i fyren, den går inte fortare av att man skriker.",
+   "tal": "Först väntar du en liten stund. Sedan öppnar jag. Brådska hjälper inte i en fyr.",
    "next": "trappa"
   },
   "infonster": {
-   "say": [
-    "jag",
-    "klättra",
-    ".",
-    "sten",
-    "kall",
-    "och",
-    "våt",
-    ".",
-    "fönster",
-    "ge",
-    "efter",
-    ".",
-    "jag",
-    "komma",
-    "in",
-    "."
-   ],
-   "tal": "Du klättrar upp längs den kalla, våta stenen. Fönstret ger efter med ett litet knäpp, och du tumlar in på golvet.",
+   "tal": "Du klättrar upp längs stenen. Den är kall och våt. Fönstret går upp, och du ramlar in på golvet.",
    "next": "trappa",
    "set": [
     "fonster"
    ]
   },
   "ramla": {
-   "say": [
-    "jag",
-    "ramla",
-    "!",
-    "ont",
-    "!",
-    "men",
-    "jag",
-    "vara",
-    "inne",
-    ".",
-    "stjärna",
-    "framför",
-    "öga",
-    "."
-   ],
-   "tal": "Du halkar och faller! Det gör ont, och du ser stjärnor. Men du är inne. Det är något.",
+   "tal": "Du faller! Det gör ont, och du ser stjärnor. Men du är inne. Det är något.",
    "next": "trappa",
    "set": [
     "fonster"
@@ -276,54 +122,22 @@
   "trappa": {
    "who": "uggla",
    "place": "trappa",
-   "say": [
-    "jag",
-    "uggla",
-    ".",
-    "jag",
-    "vakta",
-    "fyr",
-    "i",
-    "många",
-    "år",
-    ".",
-    "kristall",
-    "vara",
-    "trasig",
-    ".",
-    "ljus",
-    "inte",
-    "."
-   ],
-   "tal": "Jag är ugglan som vaktat fyren i hundra år. Kristallen högst upp har fått en spricka i natt, och utan den kan ljuset inte tändas.",
+   "tal": "Jag har vaktat fyren i många år. I natt har kristallen uppe fått en spricka. Utan den kan inte ljuset tändas.",
    "choices": [
     {
-     "say": [
-      "jag",
-      "hjälpa"
-     ],
-     "tal": "Jag vill hjälpa till.",
+     "tal": "Jag vill hjälpa.",
      "go": "uppe",
      "mood": {
       "uggla": 1
      }
     },
     {
-     "say": [
-      "om",
-      "ljus",
-      "inte"
-     ],
-     "tal": "Vad händer om ljuset inte tänds?",
+     "tal": "Vad händer utan ljus?",
      "go": "info"
     },
     {
-     "say": [
-      "jag",
-      "rädd"
-     ],
      "tal": "Jag är lite rädd.",
-     "go": "rädd",
+     "go": "radd",
      "set": [
       "arlig"
      ]
@@ -332,87 +146,41 @@
   },
   "info": {
    "who": "uggla",
-   "say": [
-    "skepp",
-    "i",
-    "natt",
-    ".",
-    "klippa",
-    ".",
-    "mörker",
-    ".",
-    "ingen",
-    "se",
-    "fyr",
-    ".",
-    "fara",
-    "."
-   ],
-   "tal": "Då ser inte skeppen klipporna i natt. De ser ingenting alls i mörkret, och havet vid klippan har tagit många skepp förr.",
+   "tal": "Då ser skeppen inte klippan. De ser ingenting i mörkret. Havet här har tagit många skepp förr.",
    "next": "uppe"
   },
-  "rädd": {
+  "radd": {
    "who": "uggla",
-   "say": [
-    "det",
-    "vara",
-    "modig",
-    "att",
-    "säga",
-    ".",
-    "jag",
-    "hjälpa",
-    "dig",
-    ".",
-    "vi",
-    "gå",
-    "upp",
-    "tillsammans",
-    "."
-   ],
-   "tal": "Det är modigt att säga det högt. Nu går vi upp tillsammans, du och jag. Jag har varit rädd i hundra år, jag vet precis hur det känns.",
+   "tal": "Det är modigt att säga det. Vi går upp tillsammans. Jag har varit rädd i många år. Jag vet hur det känns.",
    "next": "uppe",
    "mood": {
     "uggla": 2
    }
   },
   "uppe": {
-   "who": "misse",
    "place": "rum",
-   "say": [
-    "hej",
-    "!",
-    "jag",
-    "här",
-    "!",
-    "jag",
-    "bo",
-    "i",
-    "fyr",
-    "nu",
-    "!",
-    "jag",
-    "magisk",
-    "!",
-    "bara",
-    "på",
-    "natt",
-    "!"
-   ],
-   "tal": "Hej! Jag bor här nu! Jag är magisk, men bara på nätterna. På dagarna är jag vanlig katt och sover. Gissa vem som är otroligt viktig här.",
+   "tal": "Ni går upp för trappan. Det är långt. Där uppe, i det stora rummet, hör du något. Det är en katt som spinner.",
+   "next": "misse1"
+  },
+  "misse1": {
+   "who": "misse",
+   "tal": "Hej! Jag bor här nu! Jag är magisk, men bara på natten. På dagen är jag en katt och sover. Gissa vem som är viktig här!",
    "choices": [
     {
-     "say": [
-      "katt",
-      "?"
-     ],
-     "tal": "Misse?! Hur kom du hit?",
-     "go": "misse2"
+     "tal": "Misse?! Hur kom du hit{-}?",
+     "go": "misse2",
+     "if": [
+      "arv:misse"
+     ]
     },
     {
-     "say": [
-      "kristall"
-     ],
+     "tal": "Vem är du?",
+     "go": "misse3",
+     "if": [
+      "!arv:misse"
+     ]
+    },
+    {
      "tal": "Gå till kristallen.",
      "go": "krist"
     }
@@ -420,91 +188,42 @@
   },
   "misse2": {
    "who": "misse",
-   "say": [
-    "jag",
-    "åka",
-    "tåg",
-    ".",
-    "jag",
-    "vara",
-    "i",
-    "din",
-    "väska",
-    ".",
-    "du",
-    "glömma",
-    "jag",
-    "!",
-    "men",
-    "jag",
-    "förlåta",
-    "."
-   ],
-   "tal": "Jag åkte tåg. I din väska! Du glömde mig, men jag förlåter dig. Nästan. Ge mig lite tid.",
+   "tal": "Jag åkte tåg, i din väska! Du tänkte inte på mig, men jag förlåter dig. Nästan. Det tar lite tid.",
+   "next": "krist",
+   "mood": {
+    "misse": 1
+   }
+  },
+  "misse3": {
+   "who": "misse",
+   "tal": "Jag är Misse! Jag bor i fyren. Du är den som ska hjälpa oss, eller hur? Jag väntade på dig.",
    "next": "krist"
   },
   "krist": {
    "place": "ljus",
-   "say": [
-    "kristall",
-    "stor",
-    "och",
-    "blå",
-    ".",
-    "spricka",
-    "mitt",
-    "i",
-    ".",
-    "under",
-    "låda",
-    "med",
-    "hål",
-    "för",
-    "nyckel",
-    "."
-   ],
-   "tal": "Mitt i rummet står kristallen, stor som en fotboll och blå som havet. Genom den går en tunn spricka. Under den står en liten låda med ett nyckelhål.",
+   "tal": "Mitt i rummet står kristallen. Den är stor som en fotboll och blå som havet. Genom den går en tunn spricka. Under den står en liten låda med ett hål för nyckel.",
    "choices": [
     {
-     "say": [
-      "nyckel",
-      "låda"
-     ],
-     "tal": "Pröva guldnyckeln i lådan.",
+     "tal": "Prova nyckeln av guld i lådan.",
      "go": "nyckelslut",
      "if": [
       "arv:nyckel"
      ]
     },
     {
-     "say": [
-      "spegel"
-     ],
      "tal": "Titta i den gamla spegeln.",
      "go": "spegel"
     },
     {
-     "say": [
-      "trollkarl",
-      "ropa"
-     ],
-     "tal": "Ropa på trollkarlen.",
+     "tal": "Ropa på Trollkarlen.",
      "go": "troll1"
     },
     {
-     "say": [
-      "uggla",
-      "hjälp"
-     ],
-     "tal": "Be ugglan om hjälp.",
+     "tal": "Fråga Ugglan om hjälp.",
      "go": "ugglahjalp"
     },
     {
-     "say": [
-      "laga",
-      "själv"
-     ],
-     "tal": "Försök laga kristallen själv.",
+     "tal": "Försök laga den själv.",
      "go": [
       {
        "to": "lagaok",
@@ -519,29 +238,9 @@
    ]
   },
   "spegel": {
-   "say": [
-    "spegel",
-    "gammal",
-    ".",
-    "glas",
-    "dimma",
-    ".",
-    "jag",
-    "se",
-    "jag",
-    ".",
-    "vad",
-    "jag",
-    "känna",
-    "?"
-   ],
-   "tal": "På väggen hänger en gammal spegel med ett matt, dimmigt glas. Du ser dig själv i den, och det känns som om den väntar på att du ska säga något ärligt.",
+   "tal": "På väggen hänger en gammal spegel. Glaset är grått. Du ser dig själv i den. Det känns som att spegeln väntar på att du ska säga något ärligt.",
    "choices": [
     {
-     "say": [
-      "jag",
-      "rädd"
-     ],
      "tal": "Jag är rädd.",
      "go": "spegelok",
      "set": [
@@ -549,40 +248,17 @@
      ]
     },
     {
-     "say": [
-      "jag",
-      "modig"
-     ],
      "tal": "Jag är inte rädd.",
      "go": "spegelnej"
     },
     {
-     "say": [
-      "jag",
-      "glad"
-     ],
      "tal": "Jag är glad att jag kom.",
      "go": "spegelok"
     }
    ]
   },
   "spegelok": {
-   "say": [
-    "spegel",
-    "lysa",
-    "varm",
-    ".",
-    "glas",
-    "bli",
-    "klar",
-    ".",
-    "jag",
-    "känna",
-    "mig",
-    "stark",
-    "."
-   ],
-   "tal": "Spegeln börjar lysa varmt och glaset klarnar. Du känner dig plötsligt starkare, som om du kunde bära vad som helst uppför de där trapporna.",
+   "tal": "Spegeln börjar lysa varmt. Glaset blir klart. Du känner dig starkare, som om du kan bära allt.",
    "next": "krist",
    "set": [
     "stark"
@@ -592,46 +268,14 @@
    }
   },
   "spegelnej": {
-   "say": [
-    "spegel",
-    "bli",
-    "mörk",
-    ".",
-    "ingen",
-    "svar",
-    ".",
-    "bara",
-    "tyst",
-    "."
-   ],
-   "tal": "Spegeln mörknar och svarar inte. Det är som om den visste att du ljuger, och inte tänker säga det högt.",
+   "tal": "Spegeln blir mörk och svarar inte. Det känns som att den vet att du ljuger, men säger inget.",
    "next": "krist"
   },
   "ugglahjalp": {
    "who": "uggla",
-   "say": [
-    "jag",
-    "kunna",
-    "hålla",
-    "stege",
-    ".",
-    "men",
-    "du",
-    "laga",
-    "själv",
-    ".",
-    "kristall",
-    "vilja",
-    "en",
-    "människa",
-    "."
-   ],
-   "tal": "Hoo. Jag kan hålla i stegen och lysa åt dig. Men du måste laga själv. Kristallen vill ha en människa i sitt arbete.",
+   "tal": "Jag kan hålla stegen och lysa åt dig. Men du måste laga den själv. Kristallen vill ha en människa.",
    "choices": [
     {
-     "say": [
-      "ja"
-     ],
      "tal": "Ja, vi gör det tillsammans.",
      "go": "lagaok",
      "mood": {
@@ -639,9 +283,6 @@
      }
     },
     {
-     "say": [
-      "nej"
-     ],
      "tal": "Nej, jag provar något annat.",
      "go": "krist"
     }
@@ -649,39 +290,13 @@
   },
   "troll1": {
    "who": "troll",
-   "say": [
-    "hej",
-    "!",
-    "jag",
-    "trolla",
-    "!",
-    "jag",
-    "lyssna",
-    "!",
-    "vad",
-    "du",
-    "önska",
-    "?",
-    "det",
-    "kosta",
-    "lite",
-    "!"
-   ],
-   "tal": "Hej! Jag är Trollkarlen! Jag hör allt som ropas i fyren! Vad önskar du? Det kostar förstås lite, men inte mycket. Nästan ingenting.",
+   "tal": "Hej! Jag är Trollkarlen! Jag hör allt som ropas i fyren! Vad önskar du? Det kostar lite, men inte mycket. Nästan ingenting.",
    "choices": [
     {
-     "say": [
-      "laga",
-      "kristall"
-     ],
      "tal": "Laga kristallen.",
      "go": "trollaga"
     },
     {
-     "say": [
-      "nej",
-      "tack"
-     ],
      "tal": "Nej tack.",
      "go": "krist"
     }
@@ -689,38 +304,12 @@
   },
   "trollaga": {
    "who": "troll",
-   "say": [
-    "ja",
-    "!",
-    "ja",
-    "!",
-    "jag",
-    "laga",
-    "!",
-    "lite",
-    "magi",
-    "bara",
-    "!",
-    "du",
-    "stå",
-    "där",
-    "!",
-    "inte",
-    "röra",
-    "!"
-   ],
-   "tal": "Ja! Ja! Jag lagar! Lite magi bara, en droppe! Stå där borta, och rör ingenting, inget alls!",
+   "tal": "Ja, ja! Jag lagar den! Lite magi bara. Stå där borta, och rör ingenting!",
    "next": "trollresultat"
   },
   "trollresultat": {
    "who": "troll",
-   "say": [
-    "trolla",
-    "trolla",
-    "trolla",
-    "!"
-   ],
-   "tal": "Trolla, trolla, trolla...",
+   "tal": "Trolla, trolla, trolla!",
    "next": [
     {
      "to": "lagaok",
@@ -737,98 +326,63 @@
    ]
   },
   "lagaok": {
-   "say": [
-    "kristall",
-    "bli",
-    "hel",
-    "!",
-    "ljus",
-    "tända",
-    "!",
-    "sken",
-    "gå",
-    "över",
-    "hav",
-    "!",
-    "skepp",
-    "se",
-    "klippa",
-    "!"
-   ],
-   "tal": "Kristallen sluter sig med ett litet klingande ljud. Ljuset tänds, vitt och starkt, och sveper över havet. Långt ute vänder skeppet försiktigt bort från klippan.",
-   "end": "bra"
+   "tal": "Kristallen sluter sig med ett litet ljud. Ljuset tänds, vitt och starkt, och går över havet. Långt ute vänder skeppet bort från klippan.",
+   "next": "sist",
+   "set": [
+    "ljus"
+   ]
   },
   "lagafel": {
    "who": "uggla",
-   "say": [
-    "det",
-    "gå",
-    "inte",
-    ".",
-    "kristall",
-    "vara",
-    "för",
-    "trasig",
-    "i",
-    "natt",
-    ".",
-    "vi",
-    "försöka",
-    "igen",
-    "i",
-    "morgon",
-    "."
-   ],
    "tal": "Det gick inte. Kristallen är för trasig i natt. Vi tänder en lykta på klippan i stället och försöker igen när det blir ljust.",
    "end": "vanlig"
   },
   "lagakatt": {
    "who": "misse",
-   "say": [
-    "magi",
-    "!",
-    "jag",
-    "bli",
-    "stor",
-    "!",
-    "jag",
-    "stor",
-    "som",
-    "häst",
-    "!",
-    "mitt",
-    "öga",
-    "lysa",
-    "!",
-    "skepp",
-    "se",
-    "mig",
-    "!"
-   ],
-   "tal": "Plopp! Misse blir stor som en häst. Hennes ögon lyser som två strålkastare, och hela havet kan se dem. Skeppen hittar hem. Misse är otroligt nöjd med sig själv.",
+   "tal": "Magi! Jag blir stor! Jag är stor som en häst! Mina ögon lyser! Skeppen ser mig!",
+   "next": "sist_katt"
+  },
+  "sist_katt": {
+   "tal": "Misse blir stor som en häst. Hennes ögon lyser som två lampor, och hela havet ser dem. Skeppen hittar hem. Misse är mycket glad.",
    "end": "knasig"
   },
   "nyckelslut": {
    "who": "uggla",
-   "say": [
-    "guld",
-    "nyckel",
-    "!",
-    "stjärna",
-    "ligga",
-    "i",
-    "låda",
-    "!",
-    "kristall",
-    "nu",
-    "hel",
-    "!",
-    "jag",
-    "tacka",
-    "."
-   ],
-   "tal": "Guldnyckeln öppnar lådan med ett klick. Därinne vilar en stjärna av rent ljus. Du lyfter den, och kristallen blir hel. Ugglan bugar djupt, och fyren lyser över hela havet.",
-   "end": "bra"
+   "tal": "En nyckel! En stjärna av ljus ligger i lådan! Nu är kristallen hel. Tack, tack.",
+   "next": "sist",
+   "set": [
+    "ljus"
+   ]
+  },
+  "sist": {
+   "place": "ljus",
+   "tal": "Ugglan och Misse står bredvid dig vid fönstret. Skeppet är långt borta nu och på väg bort från klippan. Det är tyst, och havet är lugnt.",
+   "choices": [
+    {
+     "tal": "Tack för i natt.",
+     "go": "sist2"
+    },
+    {
+     "tal": "Jag stannar här i natt.",
+     "go": "sist3"
+    }
+   ]
+  },
+  "sist2": {
+   "who": "uggla",
+   "tal": "Det var{vara} vi som skulle tacka dig. Du hjälpte oss när det var{vara} svårt. Kom tillbaka när du vill.",
+   "end": "bra",
+   "mood": {
+    "uggla": 1
+   }
+  },
+  "sist3": {
+   "who": "misse",
+   "tal": "Bra! Då får du sova i min korg. Jag sover vid dina fötter. Men inte ett ord om det på dagen!",
+   "end": "bra",
+   "mood": {
+    "misse": 1
+   }
   }
  }
 }

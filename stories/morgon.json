@@ -6,16 +6,29 @@
   "hem"
  ],
  "level": 1,
- "intro": "En vanlig morgon. En hungrig katt med stora åsikter och en kopp kaffe.",
+ "intro": "En vanlig morgon, en hungrig katt, en hund som måste ut och nycklar som försvunnit.",
+ "bakgrund": [
+  "Du bor i en lägenhet tillsammans med din sambo Sam, katten Misse och hunden Ludde.",
+  "I dag ska du på ett möte klockan nio. Klockan är sju, och du har sovit för länge.",
+  "Misse tycker att hon är den mest viktiga personen i huset. Hon pratar mycket, och hon har alltid åsikter."
+ ],
  "chars": {
   "katt": {
    "name": "Misse",
    "sym": "katt",
+   "roll": "din katt",
    "typ": "retfull"
   },
   "sam": {
    "name": "Sam",
-   "sym": "vän",
+   "sym": "sambo",
+   "roll": "din sambo",
+   "typ": "trygg"
+  },
+  "ludde": {
+   "name": "Ludde",
+   "sym": "hund",
+   "roll": "din hund",
    "typ": "trygg"
   }
  },
@@ -23,75 +36,32 @@
  "nodes": {
   "start": {
    "place": "hem",
-   "say": [
-    "sol",
-    "skina",
-    "genom",
-    "fönster",
-    ".",
-    "luft",
-    "varm",
-    ".",
-    "kaffe",
-    "lukt",
-    ".",
-    "jag",
-    "fortfarande",
-    "trött",
-    "."
-   ],
-   "tal": "Solen skiner in genom fönstret och fyller rummet med värme. Från köket drar doften av nybryggt kaffe. Du är fortfarande trött, men någon har redan bestämt att din morgon har börjat.",
-   "next": "kattmat"
+   "tal": "Solen skiner in genom fönstret och det luktar kaffe från köket. Du ligger i sängen och vill inte gå upp.",
+   "next": "vaken"
   },
-  "kattmat": {
+  "vaken": {
+   "tal": "Plötsligt hoppar något upp på din mage. Det är Misse, din katt, och hon ser inte vänlig ut.",
+   "next": "katt1"
+  },
+  "katt1": {
    "who": "katt",
-   "say": [
-    "jag",
-    "hungrig",
-    "!",
-    "mycket",
-    "hungrig",
-    "!",
-    "jag",
-    "vänta",
-    "tyst",
-    "hel",
-    "natt",
-    ".",
-    "du",
-    "inte",
-    "se",
-    "jag",
-    "!"
-   ],
-   "tal": "Jag är hungrig! Fruktansvärt hungrig! Jag har suttit helt tyst hel natten och väntat på dig, och du har inte ens sett mig!",
+   "tal": "Jag är hungrig! Mycket hungrig! Jag har väntat hela natten på dig.",
    "choices": [
     {
-     "say": [
-      "ja",
-      "mat"
-     ],
-     "tal": "Ja, du får mat.",
+     "tal": "Jag ger dig mat.",
      "go": "mat",
      "mood": {
       "katt": 1
      }
     },
     {
-     "say": [
-      "vänta"
-     ],
-     "tal": "Vänta lite.",
+     "tal": "Du får vänta.",
      "go": "vanta",
      "mood": {
       "katt": -1
      }
     },
     {
-     "say": [
-      "jag",
-      "hungrig"
-     ],
      "tal": "Jag är också hungrig.",
      "go": "ocksa"
     }
@@ -99,28 +69,9 @@
   },
   "vanta": {
    "who": "katt",
-   "say": [
-    "vänta",
-    "?",
-    "jag",
-    "vänta",
-    "lång",
-    "tid",
-    ".",
-    "jag",
-    "nästan",
-    "dö",
-    "här",
-    "på",
-    "golv",
-    "!"
-   ],
-   "tal": "Vänta? Jag har väntat i hundra år. Jag håller på att försvinna här på golvet, mitt framför dina ögon.",
+   "tal": "Vänta? Jag har väntat i många år! Jag blir så arg nu.",
    "choices": [
     {
-     "say": [
-      "förlåt"
-     ],
      "tal": "Förlåt. Här kommer maten.",
      "go": "mat",
      "mood": {
@@ -128,9 +79,6 @@
      }
     },
     {
-     "say": [
-      "nej"
-     ],
      "tal": "Nej, du får vänta.",
      "go": "kattsur",
      "mood": {
@@ -141,27 +89,7 @@
   },
   "kattsur": {
    "who": "katt",
-   "say": [
-    "jag",
-    "sur",
-    ".",
-    "jag",
-    "sitta",
-    "på",
-    "jacka",
-    ".",
-    "du",
-    "få",
-    "hår",
-    "på",
-    "jacka",
-    ".",
-    "du",
-    "välja",
-    "detta",
-    "!"
-   ],
-   "tal": "Då blir jag sur. Jag lägger mig på din bästa jacka och lämnar varenda hår jag har. Det var du som valde det här.",
+   "tal": "Då lägger jag mig på din jacka och tappar hår överallt. Det är ditt fel.",
    "next": "kok",
    "set": [
     "jacka"
@@ -169,32 +97,10 @@
   },
   "ocksa": {
    "who": "katt",
-   "say": [
-    "du",
-    "hungrig",
-    "?",
-    "så",
-    "rolig",
-    ".",
-    "men",
-    "jag",
-    "äta",
-    "först",
-    ".",
-    "jag",
-    "alltid",
-    "äta",
-    "först",
-    "!"
-   ],
-   "tal": "Du är hungrig också? Så roligt. Det spelar ingen roll, jag äter ändå först. Jag äter alltid först.",
+   "tal": "Du är hungrig? Då får du vänta. Jag äter alltid först.",
    "choices": [
     {
-     "say": [
-      "ja",
-      "mat"
-     ],
-     "tal": "Okej, du först.",
+     "tal": "Ja, du äter först.",
      "go": "mat",
      "mood": {
       "katt": 1
@@ -204,193 +110,202 @@
   },
   "mat": {
    "who": "katt",
-   "say": [
-    "mat",
-    "bra",
-    ".",
-    "jag",
-    "äta",
-    ".",
-    "det",
-    "vara",
-    "nästan",
-    "nog",
-    "bra",
-    ".",
-    "jag",
-    "inte",
-    "säga",
-    "tack",
-    "."
-   ],
-   "tal": "Mums. Det här är nästan tillräckligt bra. Jag säger inte tack, men jag har tänkt det.",
+   "tal": "Äntligen mat! Det här är nästan bra nog. Jag säger inte tack, men jag tänker det.",
    "next": "kok",
    "set": [
     "matad"
    ]
   },
   "kok": {
-   "who": "sam",
    "place": "kök",
-   "say": [
-    "god",
-    "morgon",
-    ".",
-    "kaffe",
-    "varm",
-    ".",
-    "du",
-    "se",
-    "trött",
-    "ut",
-    ".",
-    "du",
-    "vilja",
-    "ha",
-    "kaffe",
-    "?"
-   ],
-   "tal": "God morgon! Kaffet är varmt, och du ser ut som någon som inte sovit särskilt mycket. Vill du ha en kopp?",
+   "tal": "Du går till köket. Sam, din sambo, står vid spisen och steker ägg. Ludde ligger under bordet och tittar hoppfullt på ägget.",
+   "next": "sam1"
+  },
+  "sam1": {
+   "who": "sam",
+   "tal": "God morgon! Jag har gjort frukost. Vill du ha kaffe eller te?",
    "choices": [
     {
-     "say": [
-      "ja",
-      "tack"
-     ],
-     "tal": "Ja tack.",
-     "go": "kaffe",
+     "tal": "Kaffe, tack.",
+     "go": "samkaffe",
      "mood": {
       "sam": 1
      }
     },
     {
-     "say": [
-      "nej",
-      "tack",
-      "vatten"
-     ],
-     "tal": "Nej tack, jag tar vatten.",
-     "go": "vatten"
+     "tal": "Te, tack.",
+     "go": "samte"
     },
     {
-     "say": [
-      "jag",
-      "trött"
-     ],
-     "tal": "Jag är så trött.",
-     "go": "trott"
+     "tal": "Jag har ingen tid.",
+     "go": "samhast"
     }
    ]
   },
-  "kaffe": {
+  "samkaffe": {
    "who": "sam",
-   "say": [
-    "kaffe",
-    "stark",
-    ".",
-    "som",
-    "du",
-    "vilja",
-    ".",
-    "sitta",
-    "här",
-    ".",
-    "ingen",
-    "bråttom",
-    ".",
-    "nästan",
-    "ingen",
-    "."
-   ],
-   "tal": "Varsågod. Starkt, som du vill ha det. Sätt dig en stund, det är ingen brådska. Nästan ingen.",
-   "next": "katt2"
+   "tal": "Starkt, precis som du vill ha det.",
+   "next": "ludde1"
   },
-  "vatten": {
+  "samte": {
    "who": "sam",
-   "say": [
-    "vatten",
-    "kall",
-    "och",
-    "ren",
-    ".",
-    "det",
-    "vara",
-    "också",
-    "val",
-    ".",
-    "jag",
-    "ta",
-    "kaffe",
-    "själv",
-    "."
-   ],
-   "tal": "Okej, vatten. Kallt och rent, det är också ett val. Jag tar kaffet själv.",
-   "next": "katt2"
+   "tal": "Te? Du dricker aldrig te. Är du sjuk?",
+   "next": "ludde1"
   },
-  "trott": {
+  "samhast": {
    "who": "sam",
-   "say": [
-    "trött",
-    "?",
-    "jag",
-    "förstå",
-    ".",
-    "men",
-    "du",
-    "ha",
-    "möte",
-    "om",
-    "en",
-    "timme",
-    ".",
-    "nu",
-    "bli",
-    "det",
-    "kaffe",
-    ".",
-    "stor",
-    "kopp",
-    "."
-   ],
-   "tal": "Trött? Det förstår jag. Men du har ett möte om en timme, så nu blir det kaffe. Ett stort.",
-   "next": "katt2",
+   "tal": "Du har alltid fem minuter. Sätt dig ner och ta mat.",
+   "next": "ludde1",
    "mood": {
     "sam": 1
    }
   },
-  "katt2": {
-   "who": "katt",
-   "place": "dörr",
-   "say": [
-    "du",
-    "gå",
-    "ut",
-    "?",
-    "utan",
-    "jag",
-    "?",
-    "jag",
-    "sitta",
-    "stanna",
-    "i",
-    "tom",
-    "hus",
-    ".",
-    "i",
-    "mörker",
-    ".",
-    "ensam",
-    "."
-   ],
-   "tal": "Ska du gå ut? Utan mig? Jag blir kvar i det tomma huset, i det mörka mörkret, alldeles ensam med mina tankar.",
+  "ludde1": {
+   "who": "ludde",
+   "tal": "Ut! Ut! Ut! Jag måste kissa. Jag har väntat tålmodigt hela morgonen!",
    "choices": [
     {
-     "say": [
-      "jag",
-      "komma",
-      "hem",
-      "snart"
-     ],
+     "tal": "Jag tar dig ut nu.",
+     "go": "promenad"
+    },
+    {
+     "tal": "Sam, kan du ta Ludde?",
+     "go": "samludde"
+    },
+    {
+     "tal": "Vänta lite, Ludde.",
+     "go": "luddevanta"
+    }
+   ]
+  },
+  "luddevanta": {
+   "who": "ludde",
+   "tal": "Jag kan inte vänta! Jag spricker snart! Det är bråttom!",
+   "next": "promenad"
+  },
+  "promenad": {
+   "place": "gata",
+   "tal": "Du tar Ludde ut på gatan. Luften är frisk och kall. Ludde nosar på varje träd, som om han tänkte köpa det. Det tar lång tid.",
+   "next": "nycklar",
+   "set": [
+    "sen"
+   ]
+  },
+  "samludde": {
+   "who": "sam",
+   "tal": "Visst, jag tar honom. Men då diskar du i kväll.",
+   "next": "nycklar",
+   "set": [
+    "skuld"
+   ],
+   "mood": {
+    "sam": 0
+   }
+  },
+  "nycklar": {
+   "place": "dörr",
+   "tal": "Du ska gå, men du hittar inte nycklarna. Du hade dem i jackan igår, eller på hyllan, eller så är de borta.",
+   "choices": [
+    {
+     "tal": "Leta på hyllan.",
+     "go": "hylla"
+    },
+    {
+     "tal": "Fråga Sam.",
+     "go": "fragasam",
+     "if": [
+      "!fragat"
+     ]
+    },
+    {
+     "tal": "Fråga Misse.",
+     "go": "fragamisse",
+     "if": [
+      "!fragat2"
+     ]
+    },
+    {
+     "tal": "Leta under soffan.",
+     "go": "soffan",
+     "if": [
+      "ledtrad"
+     ]
+    },
+    {
+     "tal": "Gå utan nycklar.",
+     "go": "utan"
+    }
+   ]
+  },
+  "hylla": {
+   "tal": "Du letar på hyllan. Där ligger en bok, en kopp och ett gammalt hårband. Men inga nycklar.",
+   "next": "nycklar"
+  },
+  "fragasam": {
+   "who": "sam",
+   "tal": "Nycklarna? Jag såg att Misse lekte med något blankt i hallen kvällen före.",
+   "next": "nycklar",
+   "set": [
+    "fragat",
+    "ledtrad"
+   ]
+  },
+  "fragamisse": {
+   "who": "katt",
+   "tal": "Nycklar? Jag vet ingenting. Jag är bara en liten oskyldig katt.",
+   "next": [
+    {
+     "to": "misse_vet",
+     "if": [
+      "humör:katt>=1"
+     ]
+    },
+    {
+     "to": "misse_nej",
+     "if": [
+      "humör:katt<=0"
+     ]
+    }
+   ],
+   "set": [
+    "fragat2"
+   ]
+  },
+  "misse_vet": {
+   "who": "katt",
+   "tal": "De ligger under soffan. Men jag har inte rört dem.",
+   "next": "nycklar",
+   "set": [
+    "ledtrad"
+   ]
+  },
+  "misse_nej": {
+   "who": "katt",
+   "tal": "Jag säger ingenting. Du var{vara} inte vänlig mot mig tidigt i dag.",
+   "next": "nycklar"
+  },
+  "soffan": {
+   "tal": "Under soffan hittar du nycklarna, en mus av tyg och mycket damm. Misse tittar bort, helt oskyldigt.",
+   "next": "jobb",
+   "give": "nycklar"
+  },
+  "utan": {
+   "tal": "Du bestämmer dig för att gå utan nycklar. Sam kan släppa in dig i kväll, tänker du.",
+   "next": "jobb",
+   "set": [
+    "utanny"
+   ]
+  },
+  "jobb": {
+   "place": "dörr",
+   "tal": "Du tar din jacka och går mot dörren. Det är dags att åka till mötet.",
+   "next": "katt2"
+  },
+  "katt2": {
+   "who": "katt",
+   "tal": "Ska du gå? Utan mig? Jag blir ensam här i det stora huset.",
+   "choices": [
+    {
      "tal": "Jag kommer snart hem.",
      "go": "bra",
      "mood": {
@@ -398,9 +313,6 @@
      }
     },
     {
-     "say": [
-      "förlåt"
-     ],
      "tal": "Förlåt för förut.",
      "go": "bra",
      "if": [
@@ -408,17 +320,10 @@
      ]
     },
     {
-     "say": [
-      "hej"
-     ],
      "tal": "Hej då, Misse.",
      "go": "vanlig"
     },
     {
-     "say": [
-      "du",
-      "komma"
-     ],
      "tal": "Vill du följa med?",
      "go": "knasig"
     }
@@ -426,77 +331,17 @@
   },
   "bra": {
    "who": "katt",
-   "say": [
-    "jag",
-    "sitta",
-    "i",
-    "fönster",
-    ".",
-    "jag",
-    "titta",
-    "på",
-    "fågel",
-    ".",
-    "jag",
-    "inte",
-    "vänta",
-    "på",
-    "du",
-    ".",
-    "komma",
-    "snart",
-    "."
-   ],
-   "tal": "Jag sätter mig i fönstret och tittar på fåglarna. Jag väntar absolut inte på dig. Kom snart.",
+   "tal": "Jag sitter i fönstret och väntar på dig. Kom hem snart. Jag väntar inte, jag tittar bara på fåglarna.",
    "end": "bra"
   },
   "vanlig": {
    "who": "katt",
-   "say": [
-    "jag",
-    "inte",
-    "sur",
-    ".",
-    "jag",
-    "sitta",
-    "här",
-    ".",
-    "jag",
-    "titta",
-    "bort",
-    ".",
-    "det",
-    "betyda",
-    "ingenting",
-    "."
-   ],
-   "tal": "Jag är inte sur. Jag sitter bara här och tittar åt andra hållet, helt neutralt. Det betyder ingenting.",
+   "tal": "Jag är inte arg. Jag sitter här och tittar åt andra hållet. Det betyder ingenting alls.",
    "end": "vanlig"
   },
   "knasig": {
    "who": "katt",
-   "say": [
-    "ja",
-    "!",
-    "jag",
-    "komma",
-    "!",
-    "jag",
-    "åka",
-    "i",
-    "väska",
-    ".",
-    "ingen",
-    "få",
-    "veta",
-    ".",
-    "möte",
-    "få",
-    "veta",
-    "snart",
-    "."
-   ],
-   "tal": "Ja! Jag följer med! Jag åker i väskan och ingen kommer någonsin att få veta det. Förutom mötet, som kommer att få veta det väldigt snabbt.",
+   "tal": "Ja! Jag följer med! Jag åker i väskan, och ingen får veta något. Men mötet får veta det.",
    "end": "knasig"
   }
  }

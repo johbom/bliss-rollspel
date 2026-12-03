@@ -6,21 +6,29 @@
   "regn"
  ],
  "level": 2,
- "intro": "Det öser ner, bussen kommer runt hörnet och biljetten är borta.",
+ "intro": "Det regnar, bussen kommer snart och din biljett är borta.",
+ "bakgrund": [
+  "Du ska till en viktig träff i dag. Du gick från hemmet i god tid, men det regnar mycket.",
+  "Du står vid en busshållplats. Bussen kommer om en liten stund. Du behöver en biljett, men den är inte i fickan.",
+  "Vid hållplatsen finns en kiosk och en bänk. På bänken sitter en man som du inte känner."
+ ],
  "chars": {
   "forare": {
    "name": "Föraren",
    "sym": "man",
+   "roll": "mannen som kör bussen",
    "typ": "trygg"
   },
   "kiosk": {
    "name": "Kioskvärden",
    "sym": "kvinna",
+   "roll": "hon som säljer biljetter i kiosken",
    "typ": "trygg"
   },
   "fram": {
    "name": "Främlingen",
    "sym": "främling",
+   "roll": "en man på bänken, ingen vet vem han är",
    "typ": "oberäknelig"
   }
  },
@@ -28,76 +36,27 @@
  "nodes": {
   "start": {
    "place": "gata",
-   "say": [
-    "regn",
-    "falla",
-    "tung",
-    ".",
-    "gata",
-    "blank",
-    ".",
-    "buss",
-    "komma",
-    ".",
-    "jag",
-    "leta",
-    "biljett",
-    ".",
-    "ingen",
-    "!"
-   ],
-   "tal": "Regnet vräker ner och gatan glänser som en svart spegel. Långt borta lyser bussens strålkastare mellan husen. Du rotar i fickorna, men din biljett är borta.",
+   "tal": "Regnet faller tungt på gatan. Långt borta kommer bussen. Du letar i fickorna efter biljetten, men den är inte där.",
    "next": "val"
   },
   "val": {
    "place": "gata",
-   "say": [
-    "buss",
-    "nära",
-    ".",
-    "jag",
-    "våt",
-    "och",
-    "kall",
-    ".",
-    "jag",
-    "göra",
-    "vad",
-    "?"
-   ],
-   "tal": "Bussen närmar sig. Du är genomblöt och kall, och du har ungefär en minut på dig att lösa det här.",
+   "tal": "Bussen är nära. Du är kall och våt. Du har inte mycket tid. Vad gör du?",
    "choices": [
     {
-     "say": [
-      "fråga",
-      "man",
-      "buss"
-     ],
-     "tal": "Fråga föraren.",
+     "tal": "Fråga Föraren.",
      "go": "forare1"
     },
     {
-     "say": [
-      "fråga",
-      "främling"
-     ],
      "tal": "Fråga mannen på bänken.",
      "go": "fram1"
     },
     {
-     "say": [
-      "gå",
-      "kiosk"
-     ],
-     "tal": "Spring till kiosken.",
+     "tal": "Gå snabbt till kiosken.",
      "go": "kiosk1"
     },
     {
-     "say": [
-      "leta",
-      "väska"
-     ],
-     "tal": "Leta en gång till i väskan.",
+     "tal": "Leta i väskan.",
      "go": [
       {
        "to": "leta",
@@ -112,95 +71,25 @@
    ]
   },
   "leta": {
-   "say": [
-    "jag",
-    "hitta",
-    "!",
-    "biljett",
-    "under",
-    "paraply",
-    "!",
-    "jag",
-    "glad",
-    "!"
-   ],
-   "tal": "Där! Biljetten har gömt sig under paraplyet, vikt till en liten liten fyrkant. Du blåser ut av lättnad.",
+   "tal": "Där är den! Biljetten ligger under paraplyet. Du är mycket glad.",
    "next": "bussen",
    "give": "biljett"
   },
   "letanej": {
-   "say": [
-    "väska",
-    ".",
-    "paraply",
-    ".",
-    "nyckel",
-    ".",
-    "gammal",
-    "kaka",
-    ".",
-    "ingen",
-    "biljett",
-    "."
-   ],
-   "tal": "Du tömmer väskan på bänken: ett paraply, en nyckel och en mycket gammal kaka. Ingen biljett.",
+   "tal": "Du tar upp allt ur väskan: ett paraply, en nyckel och en gammal kaka. Där finns ingen biljett.",
    "next": "val"
   },
   "forare1": {
    "who": "forare",
-   "say": [
-    "biljett",
-    "?",
-    "nej",
-    "?",
-    "då",
-    "du",
-    "inte",
-    "få",
-    "åka",
-    ".",
-    "regel",
-    "vara",
-    "regel",
-    ".",
-    "jag",
-    "förstå",
-    "du",
-    "våt",
-    "."
-   ],
-   "tal": "Ingen biljett? Då får jag tyvärr inte släppa på dig. Regler är regler. Jag ser att du är blöt, men så fungerar det.",
+   "tal": "Har du ingen biljett? Då får jag inte släppa på dig. Regler är regler. Jag ser att du är våt, men så fungerar det.",
    "next": "val"
   },
   "fram1": {
    "who": "fram",
    "place": "bänk",
-   "say": [
-    "ha",
-    "ha",
-    "!",
-    "hej",
-    "!",
-    "jag",
-    "se",
-    "regn",
-    "!",
-    "det",
-    "vara",
-    "sol",
-    "!",
-    "du",
-    "se",
-    "fel",
-    "!"
-   ],
-   "tal": "Haha! Hej! Du tror att det regnar? Se dig om! Det är strålande sol! Du ser helt fel, min vän.",
+   "tal": "Hej, hej! Du tror att det regnar? Se dig om! Det är sol! Du ser helt fel, min vän!",
    "choices": [
     {
-     "say": [
-      "pengar",
-      "?"
-     ],
      "tal": "Kan jag låna pengar?",
      "go": [
       {
@@ -218,104 +107,32 @@
      ]
     },
     {
-     "say": [
-      "hej"
-     ],
-     "tal": "Hej. Mycket regn.",
+     "tal": "Hej. Det regnar mycket.",
      "go": "snack"
     }
    ]
   },
   "snack": {
    "who": "fram",
-   "say": [
-    "regn",
-    "?",
-    "nej",
-    "nej",
-    ".",
-    "det",
-    "vara",
-    "sol",
-    ".",
-    "jag",
-    "se",
-    "!",
-    "jag",
-    "alltid",
-    "se",
-    "rätt",
-    "."
-   ],
-   "tal": "Regn? Nej, nej, nej. Det är sol. Jag ser det tydligt. Jag ser alltid rätt.",
+   "tal": "Regn? Nej, nej. Det är sol. Jag ser det. Jag ser alltid rätt.",
    "next": "val"
   },
   "ger": {
    "who": "fram",
-   "say": [
-    "ja",
-    "!",
-    "pengar",
-    "!",
-    "mycket",
-    "pengar",
-    "!",
-    "du",
-    "ta",
-    "!",
-    "jag",
-    "ha",
-    "alltid",
-    "pengar",
-    "!"
-   ],
-   "tal": "Javisst! Pengar! Massor av pengar! Ta, ta! Jag har alltid pengar på mig.",
+   "tal": "Ja! Pengar! Mycket pengar! Ta, ta! Jag har alltid pengar.",
    "next": "val",
    "give": "pengar"
   },
   "nej": {
    "who": "fram",
-   "say": [
-    "nej",
-    "!",
-    "mina",
-    "pengar",
-    "!",
-    "jag",
-    "spara",
-    "till",
-    "ett",
-    "skepp",
-    "!"
-   ],
-   "tal": "Nej! Det är mina pengar! Jag sparar till ett skepp, och det är en mycket seriös sak!",
+   "tal": "Nej! Det är mina pengar! Jag sparar till ett skepp. Det är en mycket viktig sak.",
    "next": "val"
   },
   "dans": {
    "who": "fram",
-   "say": [
-    "dansa",
-    "!",
-    "du",
-    "dansa",
-    "med",
-    "jag",
-    "!",
-    "då",
-    "du",
-    "få",
-    "pengar",
-    "!",
-    "alla",
-    "se",
-    "!"
-   ],
-   "tal": "Dansa med mig! Då får du pengar! Alla får titta, det är hela poängen!",
+   "tal": "Dansa med mig! Då får du pengar! Alla får titta. Det är hela poängen!",
    "choices": [
     {
-     "say": [
-      "dansa"
-     ],
      "tal": "Okej, vi dansar.",
      "go": "ger",
      "set": [
@@ -323,10 +140,6 @@
      ]
     },
     {
-     "say": [
-      "nej",
-      "tack"
-     ],
      "tal": "Nej tack.",
      "go": "val"
     }
@@ -335,29 +148,10 @@
   "kiosk1": {
    "who": "kiosk",
    "place": "kiosk",
-   "say": [
-    "hej",
-    "!",
-    "komma",
-    "in",
-    "från",
-    "regn",
-    ".",
-    "biljett",
-    "?",
-    "det",
-    "kosta",
-    "pengar",
-    "."
-   ],
-   "tal": "Kom in ur regnet! Det är varmt här, och det luktar nybakade bullar. Biljetter säljer jag också, om du har pengar.",
+   "tal": "Kom in ur regnet! Här är det varmt. Jag säljer biljetter också, om du har pengar.",
    "choices": [
     {
-     "say": [
-      "ja",
-      "pengar"
-     ],
-     "tal": "Ja, här är pengarna.",
+     "tal": "Här är pengarna.",
      "go": "kioskbilj",
      "if": [
       "har:pengar"
@@ -365,11 +159,6 @@
      "take": "pengar"
     },
     {
-     "say": [
-      "jag",
-      "inte",
-      "pengar"
-     ],
      "tal": "Jag har inga pengar.",
      "go": "kiosknej"
     }
@@ -377,109 +166,34 @@
   },
   "kiosknej": {
    "who": "kiosk",
-   "say": [
-    "ledsen",
-    ".",
-    "utan",
-    "pengar",
-    "bli",
-    "det",
-    "ingen",
-    "biljett",
-    ".",
-    "jag",
-    "inte",
-    "få",
-    "bestämma",
-    "."
-   ],
-   "tal": "Jag är ledsen, ska du veta. Utan pengar blir det ingen biljett. Det är inte jag som bestämmer reglerna.",
+   "tal": "Jag är ledsen. Utan pengar får du ingen biljett. Det är inte jag som bestämmer.",
    "next": "val"
   },
   "kioskbilj": {
    "who": "kiosk",
-   "say": [
-    "här",
-    ".",
-    "biljett",
-    "!",
-    "springa",
-    "nu",
-    "!",
-    "buss",
-    "gå",
-    "snart",
-    "!"
-   ],
-   "tal": "Varsågod, här är din biljett! Spring nu, bussen går om en minut!",
+   "tal": "Varsågod, här är din biljett! Gå snabbt nu. Bussen går snart!",
    "next": "bussen",
    "give": "biljett"
   },
   "bussen": {
    "who": "forare",
    "place": "buss",
-   "say": [
-    "biljett",
-    "?",
-    "ja",
-    "!",
-    "bra",
-    "!",
-    "stiga",
-    "på",
-    ".",
-    "där",
-    "vara",
-    "varm",
-    ".",
-    "sitta",
-    "ner",
-    "."
-   ],
-   "tal": "Biljett? Ja! Stig på. Där inne är det varmt, och ingen blir blöt längre. Sätt dig.",
+   "tal": "Biljett? Ja, bra! Stig på. Där inne är det varmt. Sätt dig.",
    "next": "inne"
   },
   "inne": {
-   "say": [
-    "buss",
-    "varm",
-    ".",
-    "fönster",
-    "dimma",
-    ".",
-    "regn",
-    "trumma",
-    "på",
-    "tak",
-    ".",
-    "alla",
-    "tyst",
-    "."
-   ],
-   "tal": "Bussen är varm och luktar blöta jackor. Fönstren immar igen, och regnet trummar på taket. Alla är tysta, som om de delade en hemlighet.",
+   "tal": "Det är varmt i bussen. Fönstren är kalla. Regnet slår mot taket. Alla är tysta, och du hör bara motorn.",
    "choices": [
     {
-     "say": [
-      "sitta",
-      "fönster"
-     ],
      "tal": "Sätt dig vid fönstret.",
      "go": "bra"
     },
     {
-     "say": [
-      "stå",
-      "dörr"
-     ],
      "tal": "Stå vid dörren.",
      "go": "vanlig"
     },
     {
-     "say": [
-      "hej",
-      "främling"
-     ],
-     "tal": "Säg hej till främlingen som kom efter.",
+     "tal": "Hälsa på Främlingen.",
      "go": "knasig",
      "if": [
       "dansade"
@@ -488,71 +202,133 @@
    ]
   },
   "bra": {
-   "say": [
-    "jag",
-    "sitta",
-    "vid",
-    "fönster",
-    ".",
-    "regn",
-    "sluta",
-    ".",
-    "sol",
-    "komma",
-    "fram",
-    ".",
-    "stad",
-    "skina",
-    ".",
-    "stad",
-    "ren",
-    "."
-   ],
-   "tal": "Du sitter vid fönstret. Regnet mojnar, molnen glesnar, och solen kommer fram över en stad som ser nytvättad ut. Det blir faktiskt en bra dag.",
-   "end": "bra"
+   "tal": "Du sitter vid fönstret. Regnet blir mindre och solen kommer fram. Du ser staden. Då stannar bussen mitt på vägen.",
+   "next": "stopp"
   },
   "vanlig": {
-   "say": [
-    "jag",
-    "stå",
-    "hel",
-    "väg",
-    ".",
-    "buss",
-    "gunga",
-    ".",
-    "jag",
-    "hålla",
-    ".",
-    "jag",
-    "komma",
-    "fram",
-    "."
-   ],
-   "tal": "Du står hela vägen och håller i en stång medan bussen gungar. Det är inte bekvämt, men du kommer fram, och det är det viktiga.",
-   "end": "vanlig"
+   "tal": "Du står hela vägen och håller i en stång. Bussen gungar. Det är inte skönt, men du kommer långt. Sedan stannar bussen mitt på vägen.",
+   "next": "stopp"
   },
   "knasig": {
    "who": "fram",
-   "say": [
-    "dansa",
-    "!",
-    "alla",
-    "dansa",
-    "!",
-    "hel",
-    "buss",
-    "dansa",
-    "!",
-    "man",
-    "dansa",
-    "!",
-    "buss",
-    "dansa",
-    "!"
-   ],
-   "tal": "Dansa! Alla dansar! Hela bussen dansar! Föraren dansar! Själva bussen dansar, och den svänger in på fel gata, men ingen bryr sig!",
+   "tal": "Dansa! Alla dansar! Hela bussen dansar! Föraren dansar också! Bussen kör fel väg, och ingen är arg!",
    "end": "knasig"
+  },
+  "stopp": {
+   "who": "forare",
+   "place": "buss",
+   "tal": "Hej alla, vi har ett litet problem. Det ligger ett stort träd på vägen. Vi måste vänta.",
+   "choices": [
+    {
+     "tal": "Vänta tålmodigt.",
+     "go": "vanta"
+    },
+    {
+     "tal": "Fråga om en annan väg.",
+     "go": "annanvag"
+    },
+    {
+     "tal": "Gå ut och se på trädet.",
+     "go": "trad"
+    }
+   ]
+  },
+  "vanta": {
+   "tal": "Du väntar. Regnet slår på taket. Efter en stund börjar en kvinna sjunga. Fler människor sjunger med. Du blir glad av det.",
+   "next": "sang"
+  },
+  "sang": {
+   "who": "forare",
+   "tal": "Nu kan jag köra igen! Lastbilen tog bort trädet. Men vi är sena, så jag tar en kortare väg.",
+   "next": "slut_sen"
+  },
+  "annanvag": {
+   "who": "forare",
+   "tal": "Det finns en gammal väg genom skogen. Men den är smal och mörk. Jag kör den inte gärna.",
+   "choices": [
+    {
+     "tal": "Kör den ändå.",
+     "go": "skog"
+    },
+    {
+     "tal": "Nej, vi väntar.",
+     "go": "vanta"
+    }
+   ]
+  },
+  "skog": {
+   "tal": "Bussen kör in i skogen. Träden är höga och vägen är smal. Plötsligt ser du ett ljus mellan träden. Det rör sig.",
+   "next": "ljus"
+  },
+  "ljus": {
+   "who": "fram",
+   "place": "skog",
+   "tal": "Hej! Du här också? Jag sa att det var{vara} sol! Titta, solen är här i skogen!",
+   "choices": [
+    {
+     "tal": "Det är en lykta.",
+     "go": "lykta"
+    },
+    {
+     "tal": "Vem är du egentligen?",
+     "go": "vem"
+    },
+    {
+     "tal": "Vi är var{var} nu?",
+     "go": "var_skog"
+    }
+   ]
+  },
+  "lykta": {
+   "who": "fram",
+   "tal": "En lykta? Nej, nej, det är en liten sol! Den följer efter mig. Titta, den är fin!",
+   "next": "slut_magi"
+  },
+  "vem": {
+   "who": "fram",
+   "tal": "Jag är mannen som alltid ser rätt. Och nu ser jag att du ska med mig. Det är ett bra val!",
+   "next": "slut_magi"
+  },
+  "var_skog": {
+   "who": "fram",
+   "tal": "Vi är i skogen, förstås. Den finns inte på någon karta. Det är därför den är så fin.",
+   "next": "slut_magi"
+  },
+  "slut_magi": {
+   "tal": "Bussen kör ut ur skogen, och solen skiner över en stor äng. Det är konstigt, men du är på rätt plats. Alla i bussen är glada.",
+   "end": "knasig"
+  },
+  "trad": {
+   "tal": "Du går ut i regnet. Trädet är mycket stort. Under det sitter en liten katt, och den är rädd. Den ser på dig.",
+   "choices": [
+    {
+     "tal": "Ta katten.",
+     "go": "katt"
+    },
+    {
+     "tal": "Gå tillbaka.",
+     "go": "vanta"
+    }
+   ]
+  },
+  "katt": {
+   "tal": "Du tar katten försiktigt i armarna. Den är varm och spinner. Föraren tittar på dig och ler. Han säger att du är en hjälte.",
+   "next": "slut_katt",
+   "set": [
+    "hjalte"
+   ]
+  },
+  "slut_katt": {
+   "who": "forare",
+   "tal": "Tack för hjälpen! Du får åka gratis nästa dag. Och katten får vara med, så länge den är tyst.",
+   "end": "bra",
+   "keep": [
+    "forare"
+   ]
+  },
+  "slut_sen": {
+   "tal": "Du kommer fram sent, men du kommer fram. Du är torr och trött. Det var{vara} inte som du tänkte, men det gick bra.",
+   "end": "vanlig"
   }
  }
 }

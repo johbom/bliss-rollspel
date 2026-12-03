@@ -65,9 +65,9 @@
   function view(story, state) {
     const n = story.nodes[state.node];
     return {
-      id: state.node, who: n.who || null, say: n.say || [], tal: n.tal || '', place: n.place || null,
+      id: state.node, who: n.who || null, say: n.say || null, tal: n.tal || '', place: n.place || null,
       end: n.end || null,
-      choices: (n.choices || []).map((c, i) => ({ i, say: c.say, tal: c.tal || '' })).filter((c) => allOk(state, n.choices[c.i].if)),
+      choices: (n.choices || []).map((c, i) => ({ i, say: c.say || null, tal: c.tal || '' })).filter((c) => allOk(state, n.choices[c.i].if)),
       next: n.next ? { say: n.nextSay || null } : null,
     };
   }

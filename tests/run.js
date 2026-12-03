@@ -33,16 +33,30 @@ for (const { id } of index) {
   const st = JSON.parse(fs.readFileSync(path.join(sdir, id + '.json'), 'utf8'));
   const nodes = st.nodes, ids = Object.keys(nodes), T = (s) => `${id}: ${s}`;
   check(T('id stämmer med filnamnet och har titel, nivå och titelsymboler'), st.id === id && st.title && st.level >= 1 && Array.isArray(st.titel) && st.start in nodes);
+  const NAMES = new Set(Object.values(st.chars || {}).map((c) => c.name)); NAMES.add('Du');
   const bad = [], words = [], badChars = [], badGo = [], noExit = [], badCond = [];
   const tok = (t, where) => { if (!lex.has(t)) bad.push(`${where}: "${t}"`); };
+  // en replik: antingen say (ord/id) eller vanlig svenska i tal som ritas ord för ord (src/lexikon.js, line())
+  const text = (o, where) => {
+    if (o.say) { o.say.forEach((t) => tok(t, where)); return; }
+    if (!o.tal) { bad.push(where + ': ingen text'); return; }
+    const r = lex.line(o.tal);
+    r.missing.forEach((w) => bad.push(`${where}: "${w}" saknar symbol (skriv om ordet eller ord{grundform})`));
+    r.skipped.filter((w) => !NAMES.has(w)).forEach((w) => bad.push(`${where}: "${w}" saknar symbol (ett namn måste vara en av personerna)`));
+    if (!r.items.length) bad.push(where + ': ingen symbol alls');
+    if (/(^|[^A-Za-zåäöÅÄÖ{])var([^A-Za-zåäöÅÄÖ{]|$)/i.test(o.tal)) bad.push(`${where}: skriv var{vara} (varit) eller var{var} (på vilken plats)`);
+    if (/ {2,}|\s[?!.,]/.test(o.tal)) bad.push(`${where}: konstig mellanrum i texten`);
+  };
   for (const t of st.titel || []) tok(t, 'titel');
+  for (const [i, t] of (st.bakgrund || []).entries()) text({ tal: t }, 'bakgrund ' + (i + 1));
+  for (const [k, ch] of Object.entries(st.chars || {})) if (ch.roll) text({ tal: ch.roll }, 'roll ' + k);
+  check(T('har bakgrund och roll för alla personer'), Array.isArray(st.bakgrund) && st.bakgrund.length >= 2 && Object.values(st.chars).every((c) => c.roll));
   for (const [k, ch] of Object.entries(st.chars || {})) tok(ch.sym, 'karaktär ' + k);
   for (const [nid, n] of Object.entries(nodes)) {
-    (n.say || []).forEach((t) => tok(t, nid)); if (n.place) tok(n.place, nid + ' place');
-    if (!(n.say || []).length) bad.push(nid + ': tom replik');
+    text(n, nid); if (n.place) tok(n.place, nid + ' place');
     if (n.who && !(n.who in (st.chars || {}))) badChars.push(`${nid}: ${n.who}`);
     for (const c of n.choices || []) {
-      (c.say || []).forEach((t) => tok(t, nid + ' val')); if (!(c.say || []).length) bad.push(nid + ': tomt val');
+      text(c, nid + ' val');
       for (const to of targets(c.go)) if (!(to in nodes)) badGo.push(`${nid} -> ${to}`);
       for (const k of Object.keys(c.mood || {})) if (!(k in st.chars)) badChars.push(`${nid} mood ${k}`);
       for (const q of c.if || []) if (/^!?humör:/.test(q) && !/^!?humör:(\w+)(>=|<=|>|<|=)-?\d+$/.test(q)) badCond.push(`${nid}: ${q}`);
@@ -52,6 +66,7 @@ for (const { id } of index) {
     if (n.end && (n.next || (n.choices && n.choices.length))) noExit.push(nid + ' (slut med utgång)');
     if ((n.choices || []).length === 1 && false) noExit.push(nid);
     if (!n.tal) words.push(nid);
+    for (const [i, c] of (n.choices || []).entries()) { if (!c.tal) words.push(nid + ' val ' + (i + 1)); if (c.tal && lex.line(c.tal).items.length > 9) bad.push(`${nid} val ${i + 1}: för långt val (högst 9 symboler)`); }
   }
   check(T('alla ord har en blissymbol'), !bad.length, bad);
   check(T('karaktärer finns'), !badChars.length, badChars);
