@@ -1,0 +1,410 @@
+{
+ "id": "bussen",
+ "title": "Bussen",
+ "titel": [
+  "buss",
+  "regn"
+ ],
+ "level": 2,
+ "intro": "Det regnar, bussen kommer och biljetten är borta.",
+ "chars": {
+  "forare": {
+   "name": "Föraren",
+   "sym": "man",
+   "typ": "trygg"
+  },
+  "kiosk": {
+   "name": "Kioskvärden",
+   "sym": "kvinna",
+   "typ": "trygg"
+  },
+  "fram": {
+   "name": "Främlingen",
+   "sym": "främling",
+   "typ": "oberäknelig"
+  }
+ },
+ "start": "start",
+ "nodes": {
+  "start": {
+   "place": "gata",
+   "say": [
+    "regn",
+    ".",
+    "buss",
+    "komma",
+    ".",
+    "jag",
+    "biljett",
+    "?",
+    "borta",
+    "!"
+   ],
+   "tal": "Det regnar. Bussen kommer. Din biljett är borta!",
+   "next": "val"
+  },
+  "val": {
+   "place": "gata",
+   "say": [
+    "jag",
+    "göra",
+    "vad",
+    "?"
+   ],
+   "tal": "Vad gör du?",
+   "choices": [
+    {
+     "say": [
+      "fråga",
+      "man",
+      "buss"
+     ],
+     "tal": "Fråga föraren.",
+     "go": "forare1"
+    },
+    {
+     "say": [
+      "fråga",
+      "främling"
+     ],
+     "tal": "Fråga mannen på bänken.",
+     "go": "fram1"
+    },
+    {
+     "say": [
+      "gå",
+      "kiosk"
+     ],
+     "tal": "Spring till kiosken.",
+     "go": "kiosk1"
+    },
+    {
+     "say": [
+      "leta",
+      "väska"
+     ],
+     "tal": "Leta en gång till i väskan.",
+     "go": [
+      {
+       "to": "leta",
+       "w": 1
+      },
+      {
+       "to": "letanej",
+       "w": 2
+      }
+     ]
+    }
+   ]
+  },
+  "leta": {
+   "say": [
+    "väska",
+    ".",
+    "paraply",
+    ".",
+    "nyckel",
+    ".",
+    "biljett",
+    "!"
+   ],
+   "tal": "I väskan: ett paraply, en nyckel – och biljetten!",
+   "next": "bussen",
+   "give": "biljett"
+  },
+  "letanej": {
+   "say": [
+    "väska",
+    ".",
+    "paraply",
+    ".",
+    "nyckel",
+    ".",
+    "ingen",
+    "biljett"
+   ],
+   "tal": "I väskan: ett paraply och en nyckel. Ingen biljett.",
+   "next": "val"
+  },
+  "forare1": {
+   "who": "forare",
+   "say": [
+    "biljett",
+    "?",
+    "nej",
+    "!",
+    "inte",
+    "åka",
+    "."
+   ],
+   "tal": "Ingen biljett? Då får du inte åka med. Regler är regler.",
+   "next": "val"
+  },
+  "fram1": {
+   "who": "fram",
+   "place": "bänk",
+   "say": [
+    "ha",
+    "ha",
+    "!",
+    "hej",
+    "!"
+   ],
+   "tal": "Haha! Hej!",
+   "choices": [
+    {
+     "say": [
+      "pengar",
+      "?"
+     ],
+     "tal": "Kan jag låna pengar?",
+     "go": [
+      {
+       "to": "ger",
+       "w": 2
+      },
+      {
+       "to": "nej",
+       "w": 2
+      },
+      {
+       "to": "dans",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "say": [
+      "hej"
+     ],
+     "tal": "Hej. Mycket regn.",
+     "go": "snack"
+    }
+   ]
+  },
+  "snack": {
+   "who": "fram",
+   "say": [
+    "regn",
+    "?",
+    "nej",
+    ".",
+    "sol",
+    "!"
+   ],
+   "tal": "Regn? Jag ser solen. Du ser fel.",
+   "next": "val"
+  },
+  "ger": {
+   "who": "fram",
+   "say": [
+    "ja",
+    "!",
+    "pengar",
+    "!",
+    "du",
+    "ta",
+    "!"
+   ],
+   "tal": "Javisst! Här! Ta mina pengar!",
+   "next": "val",
+   "give": "pengar"
+  },
+  "nej": {
+   "who": "fram",
+   "say": [
+    "nej",
+    "!",
+    "mina",
+    "pengar",
+    "!"
+   ],
+   "tal": "Nej! Det är mina pengar!",
+   "next": "val"
+  },
+  "dans": {
+   "who": "fram",
+   "say": [
+    "dansa",
+    "!",
+    "du",
+    "dansa",
+    "!",
+    "pengar",
+    "!"
+   ],
+   "tal": "Dansa med mig så får du pengar!",
+   "choices": [
+    {
+     "say": [
+      "dansa"
+     ],
+     "tal": "Okej, vi dansar.",
+     "go": "ger",
+     "set": [
+      "dansade"
+     ]
+    },
+    {
+     "say": [
+      "nej",
+      "tack"
+     ],
+     "tal": "Nej tack.",
+     "go": "val"
+    }
+   ]
+  },
+  "kiosk1": {
+   "who": "kiosk",
+   "place": "kiosk",
+   "say": [
+    "hej",
+    "!",
+    "biljett",
+    "?"
+   ],
+   "tal": "Hej! Vill du köpa en biljett?",
+   "choices": [
+    {
+     "say": [
+      "ja",
+      "pengar"
+     ],
+     "tal": "Ja, här är pengarna.",
+     "go": "kioskbilj",
+     "if": [
+      "har:pengar"
+     ],
+     "take": "pengar"
+    },
+    {
+     "say": [
+      "jag",
+      "inte",
+      "pengar"
+     ],
+     "tal": "Jag har inga pengar.",
+     "go": "kiosknej"
+    }
+   ]
+  },
+  "kiosknej": {
+   "who": "kiosk",
+   "say": [
+    "ledsen",
+    ".",
+    "nej",
+    ".",
+    "ingen",
+    "biljett",
+    "."
+   ],
+   "tal": "Tyvärr. Utan pengar blir det ingen biljett.",
+   "next": "val"
+  },
+  "kioskbilj": {
+   "who": "kiosk",
+   "say": [
+    "biljett",
+    "!",
+    "bra",
+    "!"
+   ],
+   "tal": "Varsågod, här är biljetten!",
+   "next": "bussen",
+   "give": "biljett"
+  },
+  "bussen": {
+   "who": "forare",
+   "place": "buss",
+   "say": [
+    "biljett",
+    "?",
+    "ja",
+    "!",
+    "stiga",
+    "på",
+    "!"
+   ],
+   "tal": "Biljett? Ja! Stig på!",
+   "next": "inne"
+  },
+  "inne": {
+   "say": [
+    "buss",
+    "varm",
+    ".",
+    "regn",
+    "utanför"
+   ],
+   "tal": "Det är varmt på bussen. Regnet är utanför.",
+   "choices": [
+    {
+     "say": [
+      "sitta",
+      "fönster"
+     ],
+     "tal": "Sätt dig vid fönstret.",
+     "go": "bra"
+    },
+    {
+     "say": [
+      "stå",
+      "dörr"
+     ],
+     "tal": "Stå vid dörren.",
+     "go": "vanlig"
+    },
+    {
+     "say": [
+      "hej",
+      "främling"
+     ],
+     "tal": "Säg hej till främlingen som kom efter.",
+     "go": "knasig",
+     "if": [
+      "dansade"
+     ]
+    }
+   ]
+  },
+  "bra": {
+   "say": [
+    "fönster",
+    ".",
+    "regn",
+    ".",
+    "sol",
+    "!",
+    "bra",
+    "dag"
+   ],
+   "tal": "Du sitter vid fönstret. Regnet slutar och solen kommer fram.",
+   "end": "bra"
+  },
+  "vanlig": {
+   "say": [
+    "jag",
+    "stå",
+    ".",
+    "jag",
+    "hem"
+   ],
+   "tal": "Du står hela vägen. Men du kommer fram.",
+   "end": "vanlig"
+  },
+  "knasig": {
+   "who": "fram",
+   "say": [
+    "dansa",
+    "!",
+    "alla",
+    "dansa",
+    "!"
+   ],
+   "tal": "Dansa! Alla dansar! Hela bussen dansar!",
+   "end": "knasig"
+  }
+ }
+}

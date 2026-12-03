@@ -1,0 +1,44 @@
+# Skriva ett äventyr
+
+Ett äventyr är en JSON-fil i den här mappen, och en rad i `index.json` (ordningen där är ordningen i menyn).
+`node tests/run.js` kontrollerar att alla ord har en blissymbol, att alla mål finns, att alla noder går att nå och att
+äventyret alltid tar slut.
+
+```json
+{
+ "id": "morgon", "title": "Morgon hemma", "titel": ["morgon", "hem"], "level": 1, "intro": "Kort text i menyn.",
+ "chars": { "katt": { "name": "Misse", "sym": "katt", "typ": "retfull" } },
+ "start": "start",
+ "nodes": { "start": { "who": "katt", "say": ["jag", "hungrig", "!"], "tal": "Jag är hungrig! Nu!",
+   "choices": [ { "say": ["ja", "mat"], "tal": "Ja, du får mat.", "go": "mat", "mood": {"katt": 1} } ] } }
+}
+```
+
+## Noden
+
+| Fält | Betyder |
+|---|---|
+| `who` | karaktär i `chars` (utelämnas för berättaren) |
+| `say` | repliken som symboler: svenska ord (grundform, gemener), `?` `!` `.` eller ett symbol-id (tal) |
+| `tal` | repliken som vanlig svenska – läses upp och används som skärmläsartext. **Krävs.** |
+| `place` | ett ord – platsen visas som symbol överst |
+| `choices` | spelarens val: `say`, `tal`, `go` (+ verkan och villkor, se nedan) |
+| `next` | om inga val finns: nod att gå till med knappen Fortsätt (kan vara viktad, se nedan) |
+| `end` | `"bra"`, `"vanlig"` eller `"knasig"` – slutet på äventyret (ingen `next`, inga `choices`) |
+
+## Verkan (på val och noder) och villkor (`if`, bara på val och utfall)
+
+- `set: ["flagga", "!flagga"]` – sätt/ta bort en flagga · `give: "nyckel"` / `take: "nyckel"` – saker man bär (visas som symbol)
+- `mood: {"katt": 1}` – karaktärens humör mot dig, −3…+3 (visas som glad/ledsen symbol)
+- `keep: ["nyckel"]` – sparas mellan äventyren; i ett senare äventyr finns flaggan `arv:nyckel`
+- `if: ["flagga", "!flagga", "har:nyckel", "humör:katt>=2"]` – alla måste gälla
+
+## De trygga och de oberäkneliga
+
+`go` (och `next`) kan vara ett namn **eller** en viktad slump: `[{"to": "a", "w": 3}, {"to": "b", "w": 1, "if": ["flagga"]}]`.
+Låt trygga karaktärer alltid svara på samma sätt (ett namn). Låt de oberäkneliga ha flera utfall.
+
+## Ord
+
+Bara ord som finns i BCI:s ordförråd med svensk glosa får användas. Testerna listar de som saknas. Skriv telegrafiskt
+(grundform) i `say` och naturligt i `tal`.

@@ -1,0 +1,15 @@
+{
+  "name": "Bliss-rollspel",
+  "short_name": "Bliss-rollspel",
+  "description": "Rollspel med blissymboler: läs dialogerna och välj vad du gör.",
+  "lang": "sv",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#2b2a4c",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

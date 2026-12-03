@@ -1,0 +1,4 @@
+#!/bin/sh
+# Kör testerna (bland annat att Blissmotorn är orörd) före varje commit.
+# Slå på en gång per klon:  git config core.hooksPath tools/hooks
+exec node "$(git rev-parse --show-toplevel)/tests/run.js"

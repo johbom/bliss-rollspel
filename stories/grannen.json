@@ -1,0 +1,395 @@
+{
+ "id": "grannen",
+ "title": "Grannarna",
+ "titel": [
+  "granne",
+  "hus"
+ ],
+ "level": 1,
+ "intro": "Hissen är trasig. I trappan bor en sur granne, en glad granne och en hund med åsikter.",
+ "chars": {
+  "berit": {
+   "name": "Berit",
+   "sym": "kvinna",
+   "typ": "sur"
+  },
+  "olle": {
+   "name": "Olle",
+   "sym": "man",
+   "typ": "glad"
+  },
+  "bamse": {
+   "name": "Bamse",
+   "sym": "hund",
+   "typ": "retfull"
+  }
+ },
+ "start": "start",
+ "nodes": {
+  "start": {
+   "place": "trappa",
+   "say": [
+    "hiss",
+    "stopp",
+    ".",
+    "jag",
+    "gå",
+    "trappa"
+   ],
+   "tal": "Hissen är sönder. Du går i trappan.",
+   "next": "berit1"
+  },
+  "berit1": {
+   "who": "berit",
+   "say": [
+    "du",
+    "!",
+    "hög",
+    "!",
+    "natt",
+    "!"
+   ],
+   "tal": "Du! Det var högt i natt!",
+   "choices": [
+    {
+     "say": [
+      "förlåt"
+     ],
+     "tal": "Förlåt. Det blir tyst nu.",
+     "go": "mjuk",
+     "mood": {
+      "berit": 1
+     }
+    },
+    {
+     "say": [
+      "inte",
+      "jag"
+     ],
+     "tal": "Det var inte jag.",
+     "go": "arg",
+     "mood": {
+      "berit": -1
+     }
+    },
+    {
+     "say": [
+      "vad",
+      "?",
+      "natt",
+      "?"
+     ],
+     "tal": "Vad hände i natt?",
+     "go": "forklar"
+    }
+   ]
+  },
+  "forklar": {
+   "who": "berit",
+   "say": [
+    "musik",
+    "!",
+    "natt",
+    "!",
+    "stopp",
+    "!"
+   ],
+   "tal": "Musik! Mitt i natten! Det måste sluta!",
+   "choices": [
+    {
+     "say": [
+      "jag",
+      "fråga"
+     ],
+     "tal": "Jag lovar att fråga vem det var.",
+     "go": "mjuk",
+     "mood": {
+      "berit": 1
+     }
+    },
+    {
+     "say": [
+      "inte",
+      "jag"
+     ],
+     "tal": "Det var inte jag.",
+     "go": "arg",
+     "mood": {
+      "berit": -1
+     }
+    }
+   ]
+  },
+  "mjuk": {
+   "who": "berit",
+   "say": [
+    "bra",
+    ".",
+    "tack",
+    "."
+   ],
+   "tal": "Bra. Tack.",
+   "next": "olle1",
+   "set": [
+    "beritok"
+   ]
+  },
+  "arg": {
+   "who": "berit",
+   "say": [
+    "nej",
+    "!",
+    "du",
+    "!",
+    "stopp",
+    "!"
+   ],
+   "tal": "Jo! Det var du! Sluta!",
+   "next": "olle1"
+  },
+  "olle1": {
+   "who": "olle",
+   "place": "dörr",
+   "say": [
+    "hej",
+    "hej",
+    "!",
+    "sol",
+    "!",
+    "jag",
+    "glad",
+    "!"
+   ],
+   "tal": "Hej hej! Vilken fin dag!",
+   "choices": [
+    {
+     "say": [
+      "hej"
+     ],
+     "tal": "Hej Olle!",
+     "go": "bamse1"
+    },
+    {
+     "say": [
+      "du",
+      "musik",
+      "natt",
+      "?"
+     ],
+     "tal": "Hade du musik i natt?",
+     "go": "musik"
+    }
+   ]
+  },
+  "musik": {
+   "who": "olle",
+   "say": [
+    "ja",
+    "!",
+    "fest",
+    "!",
+    "jag",
+    "år",
+    "!"
+   ],
+   "tal": "Ja! Jag fyllde år! Du skulle ha kommit!",
+   "choices": [
+    {
+     "say": [
+      "tyst",
+      "natt"
+     ],
+     "tal": "Kan du ha lägre ljud nästa gång?",
+     "go": "ollejo"
+    },
+    {
+     "say": [
+      "bra",
+      "fest"
+     ],
+     "tal": "Grattis då!",
+     "go": "tarta",
+     "mood": {
+      "olle": 1
+     }
+    }
+   ]
+  },
+  "ollejo": {
+   "who": "olle",
+   "say": [
+    "ja",
+    "!",
+    "förlåt",
+    "!"
+   ],
+   "tal": "Självklart! Förlåt, Berit också!",
+   "next": "bamse1",
+   "set": [
+    "tyst"
+   ]
+  },
+  "tarta": {
+   "who": "olle",
+   "say": [
+    "tårta",
+    "!",
+    "du",
+    "ta",
+    "!"
+   ],
+   "tal": "Här, ta en bit tårta!",
+   "next": "bamse1",
+   "give": "tårta"
+  },
+  "bamse1": {
+   "who": "bamse",
+   "say": [
+    "ha",
+    "ha",
+    "!",
+    "granne",
+    "sur",
+    "!",
+    "jag",
+    "älska",
+    "!"
+   ],
+   "tal": "Haha! Berit är sur! Det är det bästa jag vet!",
+   "choices": [
+    {
+     "say": [
+      "tyst",
+      "hund"
+     ],
+     "tal": "Sch, Bamse.",
+     "go": "berit2"
+    },
+    {
+     "say": [
+      "ha",
+      "ha"
+     ],
+     "tal": "Haha, ja.",
+     "go": "berit2",
+     "set": [
+      "skrattade"
+     ]
+    }
+   ]
+  },
+  "berit2": {
+   "who": "berit",
+   "place": "trappa",
+   "say": [
+    "du",
+    "!",
+    "vad",
+    "?"
+   ],
+   "tal": "Vad vill du nu?",
+   "choices": [
+    {
+     "say": [
+      "ge",
+      "tårta"
+     ],
+     "tal": "Vill du ha lite tårta?",
+     "go": "bra",
+     "if": [
+      "har:tårta"
+     ],
+     "mood": {
+      "berit": 2
+     },
+     "take": "tårta"
+    },
+    {
+     "say": [
+      "tyst",
+      "natt",
+      "lova"
+     ],
+     "tal": "Det blir tyst i natt. Jag lovar.",
+     "go": "vanlig",
+     "if": [
+      "tyst"
+     ]
+    },
+    {
+     "say": [
+      "hej"
+     ],
+     "tal": "Ha en fin dag.",
+     "go": "vanlig"
+    },
+    {
+     "say": [
+      "hund",
+      "ha",
+      "ha"
+     ],
+     "tal": "Bamse tycker att du är rolig.",
+     "go": [
+      {
+       "to": "knasig",
+       "w": 2
+      },
+      {
+       "to": "vanlig",
+       "w": 1
+      }
+     ],
+     "if": [
+      "skrattade"
+     ]
+    }
+   ]
+  },
+  "bra": {
+   "who": "berit",
+   "say": [
+    "tårta",
+    "?",
+    "ja",
+    ".",
+    "tack",
+    ".",
+    "du",
+    "bra",
+    "."
+   ],
+   "tal": "Tårta? Ja tack. Du är faktiskt riktigt bra.",
+   "end": "bra"
+  },
+  "vanlig": {
+   "who": "berit",
+   "say": [
+    "ja",
+    "ja",
+    ".",
+    "gå",
+    "!"
+   ],
+   "tal": "Ja ja. Gå nu.",
+   "end": "vanlig"
+  },
+  "knasig": {
+   "who": "bamse",
+   "say": [
+    "granne",
+    "!",
+    "ha",
+    "ha",
+    "ha",
+    "!",
+    "jag",
+    "ta",
+    "tårta",
+    "!"
+   ],
+   "tal": "Berit! Haha! Jag tar tårtan!",
+   "end": "knasig"
+  }
+ }
+}

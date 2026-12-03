@@ -1,0 +1,82 @@
+// Körs med: node tests/run.js  (inga beroenden). Slår larm om motorn ändrats och om något äventyr är trasigt.
+const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
+const root = path.join(__dirname, '..');
+let fails = 0, passes = 0;
+const check = (name, ok, detail) => { if (ok) passes++; else { fails++; console.log('FEL  ' + name + (detail ? '\n     ' + [].concat(detail).slice(0, 12).join('\n     ') : '')); } };
+
+// 1. Motorn är orörd: filerna i vendor/blissmotor stämmer med SHA256SUMS
+const mdir = path.join(root, 'vendor', 'blissmotor');
+const sums = Object.fromEntries(fs.readFileSync(path.join(mdir, 'SHA256SUMS'), 'utf8').trim().split('\n').map((l) => l.split(/\s+/).reverse()));
+const onDisk = fs.readdirSync(mdir).filter((f) => f.endsWith('.js'));
+check('Motorn: inga filer har tillkommit eller försvunnit', JSON.stringify(onDisk.sort()) === JSON.stringify(Object.keys(sums).sort()), onDisk);
+const changed = Object.keys(sums).filter((f) => !fs.existsSync(path.join(mdir, f)) || crypto.createHash('sha256').update(fs.readFileSync(path.join(mdir, f))).digest('hex') !== sums[f]);
+check('Motorn: inga filer i vendor/blissmotor är ändrade (se vendor/blissmotor/README.md)', !changed.length, changed);
+
+// 2. Lexikon och data
+const ctx = {}; vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(path.join(mdir, 'bliss-data.js'), 'utf8') + ';this.D=BLISS_DATA', ctx);
+vm.runInContext(fs.readFileSync(path.join(mdir, 'glosses-sv.js'), 'utf8') + ';this.G=BLISS_GLOSSES.sv', ctx);
+const { makeLexicon } = require('../src/lexikon.js');
+const lex = makeLexicon(ctx.D, ctx.G);
+const Story = require('../src/story.js');
+
+// 3. Äventyren
+const allStories = fs.readdirSync(path.join(root, 'stories')).filter((f) => f.endsWith('.json') && f !== 'index.json')
+  .map((f) => JSON.parse(fs.readFileSync(path.join(root, 'stories', f), 'utf8')));
+const allKeeps = {}; for (const st of allStories) for (const n of Object.values(st.nodes)) for (const o of [n, ...(n.choices || [])]) for (const k of [].concat(o.keep || [])) allKeeps[k] = true;
+const sdir = path.join(root, 'stories');
+const index = JSON.parse(fs.readFileSync(path.join(sdir, 'index.json'), 'utf8'));
+check('index.json: unika id och filer finns', new Set(index.map((x) => x.id)).size === index.length && index.every((x) => fs.existsSync(path.join(sdir, x.id + '.json'))));
+const targets = (go) => (typeof go === 'string' ? [go] : (go || []).map((o) => o.to));
+let seed = 12345; const rnd = () => ((seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296);
+for (const { id } of index) {
+  const st = JSON.parse(fs.readFileSync(path.join(sdir, id + '.json'), 'utf8'));
+  const nodes = st.nodes, ids = Object.keys(nodes), T = (s) => `${id}: ${s}`;
+  check(T('id stämmer med filnamnet och har titel, nivå och titelsymboler'), st.id === id && st.title && st.level >= 1 && Array.isArray(st.titel) && st.start in nodes);
+  const bad = [], words = [], badChars = [], badGo = [], noExit = [], badCond = [];
+  const tok = (t, where) => { if (!lex.has(t)) bad.push(`${where}: "${t}"`); };
+  for (const t of st.titel || []) tok(t, 'titel');
+  for (const [k, ch] of Object.entries(st.chars || {})) tok(ch.sym, 'karaktär ' + k);
+  for (const [nid, n] of Object.entries(nodes)) {
+    (n.say || []).forEach((t) => tok(t, nid)); if (n.place) tok(n.place, nid + ' place');
+    if (!(n.say || []).length) bad.push(nid + ': tom replik');
+    if (n.who && !(n.who in (st.chars || {}))) badChars.push(`${nid}: ${n.who}`);
+    for (const c of n.choices || []) {
+      (c.say || []).forEach((t) => tok(t, nid + ' val')); if (!(c.say || []).length) bad.push(nid + ': tomt val');
+      for (const to of targets(c.go)) if (!(to in nodes)) badGo.push(`${nid} -> ${to}`);
+      for (const k of Object.keys(c.mood || {})) if (!(k in st.chars)) badChars.push(`${nid} mood ${k}`);
+      for (const q of c.if || []) if (/^!?humör:/.test(q) && !/^!?humör:(\w+)(>=|<=|>|<|=)-?\d+$/.test(q)) badCond.push(`${nid}: ${q}`);
+    }
+    if (n.next) for (const to of targets(n.next)) if (!(to in nodes)) badGo.push(`${nid} -> ${to}`);
+    if (!n.end && !(n.choices && n.choices.length) && !n.next) noExit.push(nid);
+    if (n.end && (n.next || (n.choices && n.choices.length))) noExit.push(nid + ' (slut med utgång)');
+    if ((n.choices || []).length === 1 && false) noExit.push(nid);
+    if (!n.tal) words.push(nid);
+  }
+  check(T('alla ord har en blissymbol'), !bad.length, bad);
+  check(T('karaktärer finns'), !badChars.length, badChars);
+  check(T('alla mål finns'), !badGo.length, badGo);
+  check(T('varje nod har val, fortsätt eller slut'), !noExit.length, noExit);
+  check(T('villkor skrivna rätt'), !badCond.length, badCond);
+  check(T('varje replik har tal-text'), !words.length, words);
+  const reach = Story.reachable(st);
+  check(T('alla noder går att nå'), reach.size === ids.length, ids.filter((x) => !reach.has(x)));
+  const ends = ids.filter((x) => nodes[x].end);
+  check(T('minst två olika slut'), new Set(ends.map((x) => nodes[x].end + x)).size >= 2 && ends.length >= 2);
+  // slumpspelning: alltid ett slut, aldrig ett fel
+  const seen = new Set(); let err = null, stuck = 0;
+  for (let g = 0; g < 400 && !err; g++) {
+    try {
+      const s = Story.start(st, g < 200 ? allKeeps : {}); let v = Story.view(st, s), guard = 0;
+      while (!v.end && guard++ < 300) {
+        if (!v.choices.length && !v.next) { err = `fastnade i ${v.id}`; break; }
+        v = Story.choose(st, s, v.choices.length ? v.choices[Math.floor(rnd() * v.choices.length)].i : 0, rnd);
+      }
+      if (guard >= 300) stuck++; else seen.add(v.id);
+    } catch (e) { err = e.message; }
+  }
+  check(T('slumpspelning: alltid ett slut'), !err && !stuck, err || `${stuck} spel utan slut`);
+  check(T('slumpspelning: alla slut går att nå'), ends.every((e) => seen.has(e)), ends.filter((e) => !seen.has(e)));
+}
+console.log(`${passes} godkända, ${fails} fel`);
+process.exit(fails ? 1 : 0);

@@ -1,0 +1,675 @@
+{
+ "id": "hunden",
+ "title": "Hunden är borta",
+ "titel": [
+  "hund",
+  "borta"
+ ],
+ "level": 3,
+ "intro": "Kväll i parken. Ludde har sprungit iväg och det blir mörkt.",
+ "chars": {
+  "ludde": {
+   "name": "Ludde",
+   "sym": "hund",
+   "typ": "retfull"
+  },
+  "fagel": {
+   "name": "Fågeln",
+   "sym": "fågel",
+   "typ": "retfull"
+  },
+  "vakt": {
+   "name": "Parkvakten",
+   "sym": "vakt",
+   "typ": "trygg"
+  },
+  "tjuv": {
+   "name": "Främlingen",
+   "sym": "tjuv",
+   "typ": "oberäknelig"
+  },
+  "rav": {
+   "name": "Räven",
+   "sym": "räv",
+   "typ": "oberäknelig"
+  }
+ },
+ "start": "start",
+ "nodes": {
+  "start": {
+   "place": "park",
+   "say": [
+    "kväll",
+    ".",
+    "park",
+    ".",
+    "hund",
+    "borta",
+    "!"
+   ],
+   "tal": "Det är kväll i parken. Ludde är borta!",
+   "next": "sok"
+  },
+  "sok": {
+   "place": "park",
+   "say": [
+    "jag",
+    "leta",
+    "hund",
+    ".",
+    "var",
+    "?"
+   ],
+   "tal": "Var ska du leta?",
+   "choices": [
+    {
+     "say": [
+      "gå",
+      "bro"
+     ],
+     "tal": "Gå till bron.",
+     "go": "bro"
+    },
+    {
+     "say": [
+      "gå",
+      "skog"
+     ],
+     "tal": "Gå in i skogen.",
+     "go": "skog"
+    },
+    {
+     "say": [
+      "fråga",
+      "fågel"
+     ],
+     "tal": "Fråga fågeln i trädet.",
+     "go": "fagel1"
+    },
+    {
+     "say": [
+      "fråga",
+      "vakt"
+     ],
+     "tal": "Fråga parkvakten.",
+     "go": "vakt1",
+     "if": [
+      "!vakttalat"
+     ]
+    },
+    {
+     "say": [
+      "gå",
+      "spår"
+     ],
+     "tal": "Följ tassavtrycken.",
+     "go": "tunnel",
+     "if": [
+      "spar"
+     ]
+    },
+    {
+     "say": [
+      "gå",
+      "tunnel"
+     ],
+     "tal": "Gå till tunneln.",
+     "go": "tunnel",
+     "if": [
+      "tunnel"
+     ]
+    },
+    {
+     "say": [
+      "gå",
+      "hem"
+     ],
+     "tal": "Gå hem. Imorgon letar du igen.",
+     "go": "vanlig"
+    }
+   ]
+  },
+  "vakt1": {
+   "who": "vakt",
+   "say": [
+    "hej",
+    "!",
+    "hund",
+    "borta",
+    "?",
+    "ta",
+    "lykta",
+    "!"
+   ],
+   "tal": "Hej! Har du tappat bort en hund? Ta min ficklampa.",
+   "next": "sok",
+   "give": "lykta",
+   "set": [
+    "vakttalat"
+   ],
+   "mood": {
+    "vakt": 1
+   }
+  },
+  "fagel1": {
+   "who": "fagel",
+   "say": [
+    "ha",
+    "ha",
+    "!",
+    "hund",
+    "?",
+    "jag",
+    "se",
+    "!",
+    "jag",
+    "inte",
+    "säga",
+    "!"
+   ],
+   "tal": "Haha! En hund? Jag såg den. Men jag säger inget!",
+   "choices": [
+    {
+     "say": [
+      "hjälp"
+     ],
+     "tal": "Snälla, säg var den är.",
+     "go": [
+      {
+       "to": "fagelhjalp",
+       "w": 1
+      },
+      {
+       "to": "fagelfel",
+       "w": 2
+      }
+     ]
+    },
+    {
+     "say": [
+      "du",
+      "fågel",
+      "dum"
+     ],
+     "tal": "Du är en dum fågel.",
+     "go": "fagelsur",
+     "mood": {
+      "fagel": -1
+     }
+    },
+    {
+     "say": [
+      "du",
+      "fågel",
+      "rolig"
+     ],
+     "tal": "Du är rolig.",
+     "go": "fagelhjalp",
+     "mood": {
+      "fagel": 1
+     }
+    }
+   ]
+  },
+  "fagelhjalp": {
+   "who": "fagel",
+   "say": [
+    "tunnel",
+    "!",
+    "hund",
+    "tunnel",
+    "!",
+    "ha",
+    "ha",
+    "!"
+   ],
+   "tal": "Tunneln! Hunden är i tunneln! Fast jag kanske ljuger.",
+   "next": "sok",
+   "set": [
+    "tunnel"
+   ]
+  },
+  "fagelfel": {
+   "who": "fagel",
+   "say": [
+    "bro",
+    "!",
+    "nej",
+    "skog",
+    "!",
+    "nej",
+    "!",
+    "ha",
+    "ha",
+    "!"
+   ],
+   "tal": "Bron! Nej, skogen! Nej, jag vet inte alls!",
+   "next": "sok"
+  },
+  "fagelsur": {
+   "who": "fagel",
+   "say": [
+    "dum",
+    "!",
+    "du",
+    "dum",
+    "!"
+   ],
+   "tal": "Dum själv! Jag säger ingenting mer.",
+   "next": "sok"
+  },
+  "bro": {
+   "place": "bro",
+   "say": [
+    "bro",
+    ".",
+    "flod",
+    ".",
+    "mörk"
+   ],
+   "tal": "Bron går över en mörk flod.",
+   "choices": [
+    {
+     "say": [
+      "gå",
+      "över"
+     ],
+     "tal": "Gå över bron.",
+     "go": [
+      {
+       "to": "bro_ok",
+       "w": 2
+      },
+      {
+       "to": "tjuv1",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "say": [
+      "tillbaka"
+     ],
+     "tal": "Gå tillbaka.",
+     "go": "sok"
+    }
+   ]
+  },
+  "bro_ok": {
+   "say": [
+    "ingen",
+    "hund",
+    ".",
+    "spår",
+    "!"
+   ],
+   "tal": "Ingen hund här. Men tassavtryck i leran!",
+   "next": "sok",
+   "set": [
+    "spar"
+   ]
+  },
+  "tjuv1": {
+   "who": "tjuv",
+   "say": [
+    "hej",
+    "!",
+    "du",
+    "!",
+    "lykta",
+    "!"
+   ],
+   "tal": "Hej du! Fin ficklampa!",
+   "choices": [
+    {
+     "say": [
+      "ge",
+      "lykta"
+     ],
+     "tal": "Du får låna den.",
+     "go": "tjuv_glad",
+     "if": [
+      "har:lykta"
+     ],
+     "take": "lykta",
+     "mood": {
+      "tjuv": 1
+     }
+    },
+    {
+     "say": [
+      "nej"
+     ],
+     "tal": "Nej, den är min.",
+     "go": "tjuv_fly"
+    },
+    {
+     "say": [
+      "hund",
+      "?"
+     ],
+     "tal": "Har du sett en hund?",
+     "go": [
+      {
+       "to": "tjuv_vet",
+       "w": 1
+      },
+      {
+       "to": "tjuv_fly",
+       "w": 1
+      }
+     ]
+    }
+   ]
+  },
+  "tjuv_glad": {
+   "who": "tjuv",
+   "say": [
+    "bra",
+    "!",
+    "tack",
+    "!",
+    "hund",
+    "tunnel",
+    "!"
+   ],
+   "tal": "Tack! Jag såg en hund gå mot tunneln!",
+   "next": "sok",
+   "set": [
+    "tunnel"
+   ]
+  },
+  "tjuv_vet": {
+   "who": "tjuv",
+   "say": [
+    "hund",
+    "!",
+    "ja",
+    "!",
+    "tunnel",
+    "!"
+   ],
+   "tal": "En hund? Ja! Mot tunneln!",
+   "next": "sok",
+   "set": [
+    "tunnel"
+   ]
+  },
+  "tjuv_fly": {
+   "who": "tjuv",
+   "say": [
+    "ha",
+    "ha",
+    "!",
+    "springa",
+    "!"
+   ],
+   "tal": "Haha! Spring! Spring!",
+   "next": "sok"
+  },
+  "skog": {
+   "place": "skog",
+   "say": [
+    "skog",
+    ".",
+    "mörk",
+    ".",
+    "ljud",
+    "?"
+   ],
+   "tal": "Skogen är mörk. Något prasslar.",
+   "choices": [
+    {
+     "say": [
+      "lykta"
+     ],
+     "tal": "Lys med lyktan.",
+     "go": "skogljus",
+     "if": [
+      "har:lykta"
+     ]
+    },
+    {
+     "say": [
+      "ropa",
+      "hund"
+     ],
+     "tal": "Ropa på Ludde.",
+     "go": [
+      {
+       "to": "eko",
+       "w": 2
+      },
+      {
+       "to": "rav1",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "say": [
+      "tillbaka"
+     ],
+     "tal": "Gå tillbaka.",
+     "go": "sok"
+    }
+   ]
+  },
+  "skogljus": {
+   "say": [
+    "ljus",
+    ".",
+    "spår",
+    ".",
+    "tunnel"
+   ],
+   "tal": "Ljuset visar spår som går mot tunneln.",
+   "next": "sok",
+   "set": [
+    "spar"
+   ]
+  },
+  "eko": {
+   "say": [
+    "ingen",
+    "svar"
+   ],
+   "tal": "Inget svar. Bara tystnad.",
+   "next": "sok"
+  },
+  "rav1": {
+   "who": "rav",
+   "say": [
+    "ha",
+    "ha",
+    "!",
+    "jag",
+    "hund",
+    "!",
+    "nej",
+    "!",
+    "räv",
+    "!"
+   ],
+   "tal": "Jag är en hund! Nej. Jag är en räv.",
+   "choices": [
+    {
+     "say": [
+      "ha",
+      "ha"
+     ],
+     "tal": "Haha, du är rolig.",
+     "go": "sok",
+     "mood": {
+      "rav": 1
+     }
+    },
+    {
+     "say": [
+      "hund",
+      "?"
+     ],
+     "tal": "Har du sett en riktig hund?",
+     "go": "ravhund"
+    }
+   ]
+  },
+  "ravhund": {
+   "who": "rav",
+   "say": [
+    "ja",
+    "!",
+    "tunnel",
+    "!",
+    "du",
+    "ge",
+    "mat",
+    "?"
+   ],
+   "tal": "Ja, i tunneln! Har du mat åt mig?",
+   "next": "sok",
+   "set": [
+    "tunnel"
+   ]
+  },
+  "tunnel": {
+   "place": "tunnel",
+   "say": [
+    "tunnel",
+    ".",
+    "mörk",
+    ".",
+    "ljud",
+    ".",
+    "hund",
+    "?"
+   ],
+   "tal": "Det prasslar i tunneln. Är det en hund?",
+   "choices": [
+    {
+     "say": [
+      "ropa"
+     ],
+     "tal": "Ropa på Ludde.",
+     "go": "ludde"
+    },
+    {
+     "say": [
+      "lykta"
+     ],
+     "tal": "Lys med lyktan.",
+     "go": "ludde",
+     "if": [
+      "har:lykta"
+     ]
+    }
+   ]
+  },
+  "ludde": {
+   "who": "ludde",
+   "say": [
+    "jag",
+    "här",
+    "!",
+    "jag",
+    "skatt",
+    "!"
+   ],
+   "tal": "Jag är här! Jag hittade en skatt! Ett jättestort ben!",
+   "choices": [
+    {
+     "say": [
+      "hem"
+     ],
+     "tal": "Kom, vi går hem.",
+     "go": "bra",
+     "mood": {
+      "ludde": 1
+     }
+    },
+    {
+     "say": [
+      "skatt",
+      "?"
+     ],
+     "tal": "Vad är det du har?",
+     "go": "skatt"
+    }
+   ]
+  },
+  "skatt": {
+   "who": "ludde",
+   "say": [
+    "inte",
+    "ben",
+    "!",
+    "nyckel",
+    "!",
+    "guld",
+    "!"
+   ],
+   "tal": "Det är inget ben. Det är en gammal nyckel av guld!",
+   "choices": [
+    {
+     "say": [
+      "ta",
+      "nyckel"
+     ],
+     "tal": "Jag tar nyckeln.",
+     "go": "knasig",
+     "keep": [
+      "nyckel"
+     ]
+    },
+    {
+     "say": [
+      "hem"
+     ],
+     "tal": "Lämna den. Kom, vi går hem.",
+     "go": "bra"
+    }
+   ]
+  },
+  "bra": {
+   "who": "ludde",
+   "say": [
+    "hem",
+    "!",
+    "mat",
+    "!",
+    "bra",
+    "!"
+   ],
+   "tal": "Hem! Mat! Det här var den bästa kvällen någonsin!",
+   "end": "bra"
+  },
+  "knasig": {
+   "who": "ludde",
+   "say": [
+    "nyckel",
+    "!",
+    "magi",
+    "!",
+    "ha",
+    "ha",
+    "!"
+   ],
+   "tal": "Nyckeln lyser lite i mörkret. Den passar säkert i något stort. Ludde skäller glatt.",
+   "end": "knasig"
+  },
+  "vanlig": {
+   "say": [
+    "jag",
+    "hem",
+    ".",
+    "hund",
+    "borta",
+    ".",
+    "jag",
+    "ledsen"
+   ],
+   "tal": "Du går hem utan Ludde. Imorgon letar du igen.",
+   "end": "vanlig"
+  }
+ }
+}

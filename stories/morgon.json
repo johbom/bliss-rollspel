@@ -1,0 +1,322 @@
+{
+ "id": "morgon",
+ "title": "Morgon hemma",
+ "titel": [
+  "morgon",
+  "hem"
+ ],
+ "level": 1,
+ "intro": "En vanlig morgon. En hungrig katt och en kopp kaffe.",
+ "chars": {
+  "katt": {
+   "name": "Misse",
+   "sym": "katt",
+   "typ": "retfull"
+  },
+  "sam": {
+   "name": "Sam",
+   "sym": "vän",
+   "typ": "trygg"
+  }
+ },
+ "start": "start",
+ "nodes": {
+  "start": {
+   "place": "hem",
+   "say": [
+    "morgon",
+    "sol"
+   ],
+   "tal": "Det är morgon. Solen skiner in genom fönstret.",
+   "next": "kattmat"
+  },
+  "kattmat": {
+   "who": "katt",
+   "say": [
+    "jag",
+    "hungrig",
+    "!"
+   ],
+   "tal": "Jag är hungrig! Nu! Genast!",
+   "choices": [
+    {
+     "say": [
+      "ja",
+      "mat"
+     ],
+     "tal": "Ja, du får mat.",
+     "go": "mat",
+     "mood": {
+      "katt": 1
+     }
+    },
+    {
+     "say": [
+      "vänta"
+     ],
+     "tal": "Vänta lite.",
+     "go": "vanta",
+     "mood": {
+      "katt": -1
+     }
+    },
+    {
+     "say": [
+      "jag",
+      "hungrig"
+     ],
+     "tal": "Jag är också hungrig.",
+     "go": "ocksa"
+    }
+   ]
+  },
+  "vanta": {
+   "who": "katt",
+   "say": [
+    "vänta",
+    "?",
+    "jag",
+    "vänta",
+    "lång",
+    "tid",
+    "!"
+   ],
+   "tal": "Vänta? Jag har väntat i HELA mitt liv!",
+   "choices": [
+    {
+     "say": [
+      "förlåt"
+     ],
+     "tal": "Förlåt. Här kommer maten.",
+     "go": "mat",
+     "mood": {
+      "katt": 1
+     }
+    },
+    {
+     "say": [
+      "nej"
+     ],
+     "tal": "Nej, du får vänta.",
+     "go": "kattsur",
+     "mood": {
+      "katt": -1
+     }
+    }
+   ]
+  },
+  "kattsur": {
+   "who": "katt",
+   "say": [
+    "jag",
+    "sur"
+   ],
+   "tal": "Då blir jag sur. Jag sätter mig på din jacka.",
+   "next": "kok",
+   "set": [
+    "jacka"
+   ]
+  },
+  "ocksa": {
+   "who": "katt",
+   "say": [
+    "du",
+    "hungrig",
+    "?",
+    "ha",
+    "ha"
+   ],
+   "tal": "Du också? Gissa vem som äter först. Jag.",
+   "choices": [
+    {
+     "say": [
+      "ja",
+      "mat"
+     ],
+     "tal": "Okej, du först.",
+     "go": "mat",
+     "mood": {
+      "katt": 1
+     }
+    }
+   ]
+  },
+  "mat": {
+   "who": "katt",
+   "say": [
+    "bra",
+    "mat"
+   ],
+   "tal": "Mums. Det här är nästan bra nog.",
+   "next": "kok",
+   "set": [
+    "matad"
+   ]
+  },
+  "kok": {
+   "who": "sam",
+   "place": "kök",
+   "say": [
+    "god",
+    "morgon"
+   ],
+   "tal": "God morgon! Vill du ha kaffe?",
+   "choices": [
+    {
+     "say": [
+      "ja",
+      "tack"
+     ],
+     "tal": "Ja tack.",
+     "go": "kaffe",
+     "mood": {
+      "sam": 1
+     }
+    },
+    {
+     "say": [
+      "nej",
+      "tack",
+      "vatten"
+     ],
+     "tal": "Nej tack, jag tar vatten.",
+     "go": "vatten"
+    },
+    {
+     "say": [
+      "jag",
+      "trött"
+     ],
+     "tal": "Jag är så trött.",
+     "go": "trott"
+    }
+   ]
+  },
+  "kaffe": {
+   "who": "sam",
+   "say": [
+    "kaffe",
+    "bra"
+   ],
+   "tal": "Varsågod. Starkt, precis som du vill ha det.",
+   "next": "katt2"
+  },
+  "vatten": {
+   "who": "sam",
+   "say": [
+    "vatten",
+    "bra"
+   ],
+   "tal": "Okej. Vatten är också bra.",
+   "next": "katt2"
+  },
+  "trott": {
+   "who": "sam",
+   "say": [
+    "sova",
+    "?",
+    "nej",
+    "kaffe",
+    "!"
+   ],
+   "tal": "Sova lite till? Nej, du ska iväg. Här, ta kaffe.",
+   "next": "katt2",
+   "mood": {
+    "sam": 1
+   }
+  },
+  "katt2": {
+   "who": "katt",
+   "place": "dörr",
+   "say": [
+    "du",
+    "gå",
+    "ut",
+    "?",
+    "nej",
+    "!"
+   ],
+   "tal": "Ska du gå ut? Utan mig? Typiskt.",
+   "choices": [
+    {
+     "say": [
+      "jag",
+      "komma",
+      "hem",
+      "snart"
+     ],
+     "tal": "Jag kommer snart hem.",
+     "go": "bra",
+     "mood": {
+      "katt": 1
+     }
+    },
+    {
+     "say": [
+      "förlåt"
+     ],
+     "tal": "Förlåt för förut.",
+     "go": "bra",
+     "if": [
+      "humör:katt<=-1"
+     ]
+    },
+    {
+     "say": [
+      "hej"
+     ],
+     "tal": "Hej då, Misse.",
+     "go": "vanlig"
+    },
+    {
+     "say": [
+      "du",
+      "komma"
+     ],
+     "tal": "Vill du följa med?",
+     "go": "knasig"
+    }
+   ]
+  },
+  "bra": {
+   "who": "katt",
+   "say": [
+    "jag",
+    "sitta",
+    "fönster",
+    ".",
+    "du",
+    "komma",
+    "snart",
+    "."
+   ],
+   "tal": "Jag sitter i fönstret och väntar. Kom snart.",
+   "end": "bra"
+  },
+  "vanlig": {
+   "who": "katt",
+   "say": [
+    "jag",
+    "inte",
+    "sur",
+    "!"
+   ],
+   "tal": "Hmm. Jag låtsas att jag inte bryr mig.",
+   "end": "vanlig"
+  },
+  "knasig": {
+   "who": "katt",
+   "say": [
+    "ja",
+    "!",
+    "jag",
+    "komma",
+    "!",
+    "jag",
+    "väska"
+   ],
+   "tal": "Ja! Jag följer med! Fast jag åker i väskan.",
+   "end": "knasig"
+  }
+ }
+}

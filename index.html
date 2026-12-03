@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bliss-rollspel</title>
+<meta name="theme-color" content="#2b2a4c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="rollspel.css">
+</head>
+<body>
+<header id="top">
+  <button type="button" id="back" class="ghost" hidden aria-label="Till äventyren"><span aria-hidden="true">←</span> <span class="lbl">Äventyr</span></button>
+  <h1 id="title">Bliss-rollspel</h1>
+  <button type="button" id="open-settings" class="ghost" aria-haspopup="dialog">Inställningar</button>
+</header>
+<main id="app" tabindex="-1" aria-live="off"></main>
+<div id="sr" class="sr-only" aria-live="polite"></div>
+
+<dialog id="settings" aria-labelledby="set-h">
+  <form method="dialog">
+    <h2 id="set-h">Inställningar</h2>
+    <label class="row"><span>Visa ordet under symbolen<small>Stäng av för att träna på att läsa symbolerna.</small></span><input type="checkbox" class="switch" id="set-text"></label>
+    <label class="row"><span>Läs upp med tal<small>Texten läses upp med enhetens svenska röst.</small></span><input type="checkbox" class="switch" id="set-speak"></label>
+    <label class="row"><span>Storlek på symbolerna</span>
+      <select id="set-size"><option value="1">Liten</option><option value="2">Mellan</option><option value="3">Stor</option></select></label>
+    <label class="row"><span>Öppna alla äventyr<small>Annars öppnas nästa äventyr när du klarat det förra.</small></span><input type="checkbox" class="switch" id="set-open"></label>
+    <div class="row"><span>Börja om från början<small>Tar bort allt du klarat.</small></span><button type="button" id="reset" class="ghost">Nollställ</button></div>
+    <div class="actions"><button class="primary" value="close">Klar</button></div>
+  </form>
+</dialog>
+
+<footer>
+  <span>Bliss-rollspel · koden CC BY 4.0 · Blissymbolics © C.K. Bliss 1949, 1965 · symbolerna © Blissymbolics Communication International (BCI), CC BY-SA 4.0 · ritmotorn © AnyCom AB (WinBliss²)</span>
+</footer>
+
+<script src="vendor/blissmotor/bliss-data.js"></script>
+<script src="vendor/blissmotor/glosses-sv.js"></script>
+<script src="vendor/blissmotor/bliss-shapes.js"></script>
+<script src="vendor/blissmotor/bliss-engine.js"></script>
+<script src="src/lexikon.js"></script>
+<script src="src/mening.js"></script>
+<script src="src/story.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
