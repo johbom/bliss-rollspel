@@ -132,3 +132,10 @@ body.playing .bubble{padding:8px 12px 10px}
 body.playing .bar{min-height:0}
 body.playing .go{padding:6px 18px;min-height:0}
 #back .mening svg{height:26px;width:auto}
+
+/* persongalleri: rutor bredvid varandra */
+.cast-list{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.cast{flex-direction:column;text-align:center;justify-content:flex-start;padding:12px 8px}
+.cast-t{align-items:center}
+.cast-b{display:flex;justify-content:center}
+.cast-b{display:none}
