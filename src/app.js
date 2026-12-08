@@ -42,12 +42,12 @@ const sym1 = (t, scale = 1) => sentence([t], { scale, labels: false });
 /** En instruktion i bliss: symbolerna, och det skrivna under (eller för skärmläsare när ordet under symbolen är avstängt). */
 function instr(tokens, sv, { scale = 1, bare = false } = {}) {
   const t = typeof tokens === 'string' ? tokens.split(' ') : tokens;
-  return `<span class="instr">${sentence(t, { scale, labels: bare ? false : P.set.text })}${bare ? `<span class="sr-only">${esc(sv)}</span>` : P.set.text ? `<small class="sv">${esc(sv)}</small>` : `<span class="sr-only">${esc(sv)}</span>`}</span>`;
+  return `<span class="instr">${sentence(t, { scale, labels: bare ? false : P.set.text })}<span class="sr-only">${esc(sv)}</span></span>`;
 }
 /** Fyller alla element med data-b="ord ord" (symboler) och data-sv="text". Knappar får texten som etikett. */
 function fillBliss(root = document) {
   for (const el of root.querySelectorAll('[data-b]')) {
-    el.innerHTML = instr(el.dataset.b, el.dataset.sv, { scale: el.matches('h2') ? 0.8 : el.id === 'back' ? 0.55 : 0.6, bare: !!el.dataset.bare });
+    el.innerHTML = instr(el.dataset.b, el.dataset.sv, { scale: el.matches('h2') ? 0.6 : el.id === 'back' ? 0.55 : 0.42, bare: !!el.dataset.bare });
     if (el.tagName === 'BUTTON') el.setAttribute('aria-label', el.dataset.sv);
   }
 }
@@ -85,30 +85,45 @@ const unlocked = (i) => P.set.open || i === 0 || (!!P.done[INDEX[i - 1].id] && P
 const endsOf = (st) => Object.entries(st.nodes).filter(([, n]) => n.end).map(([id, n]) => ({ id, kind: n.end }));
 
 // ---------------------------------------------------------------- menyn
+const HUES = ['#e07a5f', '#3d8f8f', '#8a63c4', '#d9a21b', '#4c8bd6', '#c4577f'];
+const hueOf = (id) => HUES[Math.max(0, INDEX.findIndex((e) => e.id === id)) % HUES.length];
 function menu() {
-  story = state = view = null; FIT = 1; document.body.classList.remove('playing');
+  story = state = view = null; FIT = 1;
+  document.body.classList.remove('playing', 'is-intro'); document.body.classList.add('home');
+  app.style.removeProperty('--h');
   speechSynthesis?.cancel?.();
   $('title').textContent = 'Bliss-rollspel';
   $('back').hidden = true;
-  app.innerHTML = `<div class="lead">${instr('välja äventyr . läsa . välja .', 'Välj ett äventyr. Läs symbolerna och välj vad du gör.', { scale: 0.7 })}</div><ul class="stories">${INDEX.map((e, i) => {
-    const st = STORIES[e.id], open = unlocked(i), done = P.done[e.id], ends = endsOf(st), got = done ? Object.keys(done.ends || {}).length : 0;
-    return `<li><button type="button" class="story${open ? '' : ' locked'}" data-story="${e.id}" ${open ? '' : 'disabled'} aria-label="${esc(st.title)}${open ? '' : ' – låst'}">
-      <span class="story-sym">${open ? sentence(st.titel, { scale: 0.9 }) : sym1('lås', 1.4)}</span>
-      <span class="story-meta"><b>${esc(st.title)}</b><small>${esc(st.intro || '')}</small>
-        <span class="story-foot"><span class="level" title="Nivå ${st.level}" aria-label="Nivå ${st.level} av 5">${'●'.repeat(st.level)}<i>${'●'.repeat(5 - st.level)}</i></span>
-        ${done ? `<span class="got">${instr('slut', `${got} av ${ends.length} slut`, { scale: 0.6 })}<b>${got}/${ends.length}</b></span>` : open ? `<span class="got new">${instr('ny', 'Ny', { scale: 0.7 })}</span>` : `<span class="got">${instr('lås', 'Klara det förra först', { scale: 0.6 })}</span>`}</span></span></button></li>`;
-  }).join('')}</ul>`;
+  const wide = window.innerWidth >= 720, cols = wide ? 3 : 2, rows = Math.ceil(INDEX.length / cols);
+  let sc = Math.min(1.05, ((window.innerHeight - 56 - 88) / rows) / (wide ? 300 : 270));
+  const paint = () => {
+    app.innerHTML = `<h2 class="lead">${instr('välja äventyr', 'Välj ett äventyr', { scale: 0.62 })}</h2><ul class="stories" style="--cols:${cols}">${INDEX.map((e, i) => {
+      const st = STORIES[e.id], open = unlocked(i), done = P.done[e.id], ends = endsOf(st), got = done ? Object.keys(done.ends || {}).length : 0;
+      const prog = done ? `<span class="got" aria-label="${got} av ${ends.length} slut">${got}<i>/</i>${ends.length}</span>` : '';
+      return `<li><button type="button" class="story${open ? '' : ' locked'}" style="--h:${hueOf(e.id)}" data-story="${e.id}" ${open ? '' : 'disabled'} aria-label="${esc(st.title)}${open ? '' : ' – låst'}">
+        <span class="cover">${open ? sentence(st.titel, { scale: sc }) : sym1('lås', 1.5 * sc)}</span>
+        <span class="story-meta"><b>${esc(st.title)}</b>${wide ? `<small>${esc(st.intro || '')}</small>` : ''}
+          <span class="story-foot"><span class="level" aria-label="Nivå ${st.level} av 5">${'●'.repeat(st.level)}<i>${'●'.repeat(5 - st.level)}</i></span>${prog}</span></span></button></li>`;
+    }).join('')}</ul>`;
+  };
+  paint();
+  window.scrollTo(0, 0);
+  const tooBig = () => document.documentElement.scrollHeight > window.innerHeight + 1 || [...app.querySelectorAll('.cover')].some((c) => c.scrollWidth > c.clientWidth + 1);
+  for (let n = 0; n < 14 && sc > 0.3 && tooBig(); n++) { sc *= 0.92; paint(); }
 }
+let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!story && INDEX.length) menu(); }, 150); });
 
 // ---------------------------------------------------------------- spelet
 /** Först en presentation (bakgrund och personer), sedan spelet. */
 function begin(id) {
   story = STORIES[id];
+  app.style.setProperty('--h', hueOf(id));
+  document.body.classList.remove('home');
   if (story.bakgrund) return intro();
   play();
 }
 function intro() {
-  state = view = null; FIT = 1; document.body.classList.remove('playing');
+  state = view = null; FIT = 1; document.body.classList.remove('playing'); document.body.classList.add('is-intro');
   $('title').textContent = story.title;
   $('back').hidden = false;
   const paras = story.bakgrund.map((t) => `<div class="para">${sentence(t, { scale: 0.8 })}<p class="sr-only">${esc(clean(t))}</p></div>`).join('');
@@ -117,7 +132,7 @@ function intro() {
   app.innerHTML = `<div class="intro"><div class="intro-main"><div class="intro-title">${sentence(story.titel, { scale: 1.1 })}</div>${paras}
     <h2 class="cast-h">${instr('människa', 'Personerna', { scale: 0.7 })}</h2><ul class="cast-list">${cast}</ul></div>
     <div class="intro-go"><button type="button" class="primary" data-act="start" aria-label="Börja">${instr('börja', 'Börja', { scale: 0.85 })}</button></div></div>`;
-  app.focus();
+  window.scrollTo(0, 0); app.focus({ preventScroll: true });
 }
 function play() {
   state = RollspelStory.start(story, P.keep);
@@ -135,12 +150,12 @@ function paint() {
     return `<span class="mood" title="${esc(c.name)}">${sym1(c.sym, 0.55)}${m ? sym1(m > 0 ? 'glad' : 'ledsen', 0.55) : ''}<span class="sr-only">${esc(c.name)}: ${m > 0 ? 'glad' : m < 0 ? 'ledsen' : 'vanlig'}</span></span>`;
   }).join('');
   const inv = state.items.map((it) => `<span class="item" title="${esc(it)}">${sym1(it, 1)}</span>`).join('');
-  const place = v.place ? `<span class="place">${sym1(v.place, 1)}${P.set.text ? `<span>${esc(v.place)}</span>` : ''}</span>` : '';
+  const place = v.place ? `<span class="place">${sym1(v.place, 0.5)}${P.set.text ? `<span>${esc(v.place)}</span>` : ''}</span>` : '';
   const text = plain(v);
   let choices = '';
   if (v.end) {
     const [ks, kt, kv] = ['slut', 'slut', 'Slut'];
-    choices = `<div class="end"><div class="end-sym">${sym1(ks, 1.6)}</div><h2>${instr(kt, kv, { scale: 1.2 })}</h2>
+    choices = `<div class="end"><h2 class="end-t">${instr(kt, kv, { scale: 1.5 })}</h2>
       <p class="small">${endsFound()}</p>
       <div class="actions"><button type="button" class="primary" data-act="again" aria-label="Spela igen">${instr('spela igen', 'Spela igen', { scale: 0.85 })}</button><button type="button" class="ghost" data-act="menu" aria-label="Till äventyren">${instr('tillbaka äventyr', 'Till äventyren', { scale: 0.85 })}</button></div></div>`;
   } else if (v.choices.length) {
@@ -159,7 +174,7 @@ function paint() {
 }
 function render(first, quiet) {
   const v = view, ch = v.who ? story.chars[v.who] : null, text = plain(v);
-  document.body.classList.add('playing'); document.body.classList.remove('tight');
+  document.body.classList.add('playing'); document.body.classList.remove('tight', 'is-intro');
   FIT = 1; paint();
   const over = () => document.documentElement.scrollHeight > window.innerHeight + 1;
   while (FIT > 0.25 && over()) { FIT *= 0.92; document.body.classList.toggle('tight', FIT < 0.8); paint(); }
@@ -167,7 +182,7 @@ function render(first, quiet) {
   $('sr').textContent = (ch ? ch.name + ': ' : '') + text;
   if (!quiet) autoSpeak(text);
   if (!first) (app.querySelector('.choice, .go, .end .primary') || app).focus({ preventScroll: false });
-  else app.focus();
+  else { window.scrollTo(0, 0); app.focus({ preventScroll: true }); }
 }
 function endsFound() {
   const total = endsOf(story).length, got = Object.keys((P.done[story.id] || {}).ends || {}).length;

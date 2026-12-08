@@ -25,7 +25,7 @@
     const k = unit / 100, FS = font ? font / k : 300, pad = 40, textY = Math.max(maxY, 1600) + FS * 1.35;
     const vy = minY - pad, vh = (labels ? textY + FS * 0.3 : maxY) - vy + pad;
     const cells = items.map((it, i) => {
-      const b = bs[i], lw = labels ? it.word.length * FS * 0.56 : 0, w = Math.max(b.vw, lw) + 2 * pad;
+      const b = bs[i], lw = labels ? it.word.length * FS * 0.6 : 0, w = Math.max(b.vw, lw) + 2 * pad;
       const vx = b.vx - (w - b.vw) / 2;
       const text = labels ? `<text x="${(b.vx + b.vw / 2).toFixed(1)}" y="${textY}" text-anchor="middle" font-size="${FS}" ` +
         `font-family="Atkinson Hyperlegible Next,Atkinson Hyperlegible,Helvetica,Arial,sans-serif" stroke="none" class="bfill">${esc(it.word)}</text>` : '';
