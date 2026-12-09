@@ -199,9 +199,6 @@
   "promenad": {
    "place": "gata",
    "tal": "Du tar Ludde ut på gatan. Luften är frisk och kall. Ludde nosar på varje träd, som om han tänkte köpa det. Det tar lång tid. Kasta tärningen för att se om du kan hålla i Ludde.",
-   "set": [
-    "sen"
-   ],
    "tarning": 6,
    "next": [
     {
@@ -739,7 +736,7 @@
    ]
   },
   "egen_bra": {
-   "tal": "Du har tänkt på allt under promenaden. Orden kommer lätt, och planen är klar. Chefen ställer en fråga, och du har ett svar.",
+   "tal": "Du har din plan i huvudet. Orden kommer lätt, och planen är klar. Chefen ställer en fråga, och du har ett svar.",
    "next": "lunch",
    "set": [
     "bramote"
@@ -980,7 +977,7 @@
    }
   },
   "prom_drag": {
-   "tal": "Ludde ser en annan hund och drar så hårt att du tappar Ludde. Du springer efter honom över halva gatan. Till sist fångar du honom, men du är trött och sen.",
+   "tal": "Ludde ser en annan hund och drar så hårt att du släpper Ludde. Du springer efter honom över halva gatan. Till sist fångar du honom, men du är trött och sen.",
    "next": "nycklar",
    "set": [
     "sen"

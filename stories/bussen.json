@@ -315,7 +315,7 @@
   },
   "slut_katt": {
    "who": "forare",
-   "tal": "Tack för hjälpen! Du får åka gratis nästa dag. Och katten får vara med, så länge den är tyst.",
+   "tal": "Tack för hjälpen! Du får åka gratis nästa dag. Och katten får vara med, så länge den är tyst. Du lägger den i väskan.",
    "next": "stad0",
    "set": [
     "katt"

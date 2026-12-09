@@ -1951,7 +1951,7 @@
    ]
   },
   "bullklapp": {
-   "tal": "Du slår in bullar i fint papper. Det är inte mycket, men den är varm och den kommer från dig.",
+   "tal": "Du slår in bullar i fint papper. Det är inte mycket, men de är varma, och de kommer från dig.",
    "next": [
     {
      "to": "kvall0",
@@ -2341,7 +2341,7 @@
      ]
     },
     {
-     "to": "tomte_ja",
+     "to": "tomte1b",
      "if": [
       "humör:_snall>-2"
      ]
@@ -2855,12 +2855,12 @@
   },
   "slut_hjalper": {
    "who": "tomte",
-   "tal": "Tack för hjälpen. Det här blev den bästa julafton på länge. Tomten släpper av dig vid huset och ger dig ett litet paket, i fint papper. I den ligger ett par varma handskar och en lapp: Hjälpt av dig, i natt. Du ler hela vägen in.",
+   "tal": "Tack för hjälpen. Det här blev den bästa julafton på länge. Tomten släpper av dig vid huset och ger dig ett litet paket, i fint papper. I det ligger ett par varma handskar och en lapp: Hjälpt av dig, i natt. Du ler hela vägen in.",
    "end": "bra"
   },
   "slut_onskan": {
    "who": "tomte",
-   "tal": "Tomten tittar på dig med varma ögon. Du har varit bra i dag, mycket. Jag hörde din önskan, förstår du. Jag hör alla önskningar. Sedan lyfter han ett paket ur säcken.",
+   "tal": "Tomten tittar på dig med varma ögon. Du har varit mycket bra i dag. Jag hörde din önskan, förstår du. Jag hör alla önskningar. Sedan lyfter han ett paket ur säcken.",
    "next": [
     {
      "to": "onskan_skridskor",

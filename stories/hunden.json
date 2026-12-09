@@ -157,7 +157,7 @@
   },
   "bro": {
    "place": "bro",
-   "tal": "Den gamla bron är gammal och mörk. Floden är svart och snabb. Det luktar vatten. Något rör sig under bron.",
+   "tal": "Bron är gammal och mörk. Floden är svart och snabb. Det luktar vatten. Något rör sig under bron.",
    "choices": [
     {
      "tal": "Gå över bron.",

@@ -341,7 +341,7 @@
    ]
   },
   "fyren": {
-   "tal": "Fyren står på en klippa vit och hög. Ljuset blinkar som en stjärna mitt på dagen. Dörren är stängd, med en gammal dörr för nyckel.",
+   "tal": "Fyren står på en klippa vit och hög. Ljuset blinkar som en stjärna mitt på dagen. Dörren är stängd och har ett gammalt lås.",
    "end": "knasig",
    "keep": [
     "fyr"

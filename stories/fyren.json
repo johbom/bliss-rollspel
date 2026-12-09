@@ -111,7 +111,7 @@
    ]
   },
   "ramla": {
-   "tal": "Du faller! Det gör ont, och du ser stjärnor. Men du är inne. Det är något.",
+   "tal": "Du faller! Det gör ont, och du ser stjärnor. Men du är inne.",
    "next": "trappa",
    "set": [
     "fonster"
@@ -759,7 +759,7 @@
    "place": "kök"
   },
   "kittel_tom": {
-   "tal": "Kitteln är tom och lite sot. Du blir svart om handen.",
+   "tal": "Kitteln är tom, men det finns lite sot. Du blir svart om handen.",
    "next": "v2"
   },
   "kittel_fynd": {

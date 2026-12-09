@@ -209,7 +209,7 @@
   },
   "berit1": {
    "who": "berit",
-   "tal": "Vad är det här? Varför är det ett paket utanför min dörr? Och varför är det trasigt?",
+   "tal": "Vad är det här? Varför är det ett paket utanför min dörr? Och varför är hunden här?",
    "choices": [
     {
      "tal": "Det är ditt paket.",
@@ -737,7 +737,7 @@
    ]
   },
   "gräl_stopp": {
-   "tal": "Ni tittar på dig. Det blir tyst. Berit sätter sig, och Olle sätter sig. Ingen vill säga något först.",
+   "tal": "De tittar på dig. Det blir tyst. Berit sätter sig, och Olle sätter sig. Ingen vill säga något först.",
    "next": "desserten"
   },
   "gräl_ut": {
@@ -938,7 +938,7 @@
    ]
   },
   "gryta_spill": {
-   "tal": "Du tappar nästan grytan. Soppan går över bordet och ner på golvet. Berit blir tyst, men sedan hjälper hon dig att torka. Det blev en bra del soppa mindre.",
+   "tal": "Du tappar nästan grytan. Soppan går över bordet och ner på golvet. Berit blir tyst, men sedan hjälper hon dig att torka. Det blev mycket mindre soppa.",
    "next": "paket",
    "mood": {
     "berit": -1
@@ -1022,7 +1022,7 @@
    }
   },
   "bullar_super": {
-   "tal": "Det är de godaste bullarna någonsin! De är mjuka, varma och perfekta. Olle skrattar och har mjöl i håret. Berit kommer bli glad.",
+   "tal": "Det är de godaste bullarna någonsin! De är mjuka, varma och perfekta. Olle skrattar och har mjöl i håret. Berit blir glad.",
    "next": "trappan_ner",
    "set": [
     "bullar",
