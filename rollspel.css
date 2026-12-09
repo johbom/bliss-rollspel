@@ -159,3 +159,7 @@ select{padding:9px 12px;border-radius:12px;border:2px solid var(--rule);backgrou
 .kast{display:inline-flex;align-items:center;gap:4px;padding:3px 10px 3px 6px;border-radius:12px;background:var(--panel);box-shadow:var(--shadow);color:var(--ink)}
 .kast b{font-size:15px}.die{display:block}
 body.playing .dice-btn{padding:6px 22px;min-height:0}
+
+.kast.ok{background:#dff3e3;color:#1c5a2b;box-shadow:0 0 0 2px #3a9d52}
+.kast.nok{background:#fbe1e1;color:#8a1f1f;box-shadow:0 0 0 2px #c94545}
+.kast .res{font-size:14px;font-weight:800;padding-left:4px}

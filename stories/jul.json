@@ -300,17 +300,20 @@
     {
      "to": "bak_bran",
      "min": 1,
-     "max": 2
+     "max": 2,
+     "ok": false
     },
     {
      "to": "bak_bra",
      "min": 3,
-     "max": 5
+     "max": 5,
+     "ok": true
     },
     {
      "to": "bak_perfekt",
      "min": 6,
-     "max": 9
+     "max": 9,
+     "ok": true
     }
    ],
    "place": "kök",
@@ -607,12 +610,14 @@
     {
      "to": "gran_trassel",
      "min": 1,
-     "max": 2
+     "max": 2,
+     "ok": false
     },
     {
      "to": "gran_klar",
      "min": 3,
-     "max": 9
+     "max": 9,
+     "ok": true
     }
    ],
    "place": "hem",
@@ -731,12 +736,14 @@
     {
      "to": "tid_sen",
      "min": 1,
-     "max": 2
+     "max": 2,
+     "ok": false
     },
     {
      "to": "tid_ok",
      "min": 3,
-     "max": 9
+     "max": 9,
+     "ok": true
     }
    ],
    "place": "kiosk",
@@ -939,17 +946,20 @@
     {
      "to": "affar_dalig",
      "min": 1,
-     "max": 2
+     "max": 2,
+     "ok": false
     },
     {
      "to": "affar_bra",
      "min": 3,
-     "max": 5
+     "max": 5,
+     "ok": true
     },
     {
      "to": "affar_perfekt",
      "min": 6,
-     "max": 9
+     "max": 9,
+     "ok": true
     }
    ],
    "place": "affär",
@@ -1305,12 +1315,14 @@
     {
      "to": "sno_nej",
      "min": 1,
-     "max": 3
+     "max": 3,
+     "ok": false
     },
     {
      "to": "sno_ja",
      "min": 4,
-     "max": 9
+     "max": 9,
+     "ok": true
     }
    ],
    "place": "hem",
@@ -1557,17 +1569,20 @@
     {
      "to": "fri_fail",
      "min": 1,
-     "max": 2
+     "max": 2,
+     "ok": false
     },
     {
      "to": "fri_slit",
      "min": 3,
-     "max": 5
+     "max": 5,
+     "ok": true
     },
     {
      "to": "fri_latt",
      "min": 6,
-     "max": 9
+     "max": 9,
+     "ok": true
     }
    ],
    "place": "gata",
@@ -1718,12 +1733,14 @@
     {
      "to": "s1_fel",
      "min": 1,
-     "max": 2
+     "max": 2,
+     "ok": false
     },
     {
      "to": "s1_ok",
      "min": 3,
-     "max": 9
+     "max": 9,
+     "ok": true
     }
    ],
    "place": "släde",
@@ -1778,12 +1795,14 @@
     {
      "to": "s2_fel",
      "min": 1,
-     "max": 2
+     "max": 2,
+     "ok": false
     },
     {
      "to": "s2_ok",
      "min": 3,
-     "max": 9
+     "max": 9,
+     "ok": true
     }
    ],
    "place": "släde",
@@ -1850,12 +1869,14 @@
     {
      "to": "s3_fel",
      "min": 1,
-     "max": 2
+     "max": 2,
+     "ok": false
     },
     {
      "to": "s3_ok",
      "min": 3,
-     "max": 9
+     "max": 9,
+     "ok": true
     }
    ],
    "place": "dörr",

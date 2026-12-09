@@ -179,7 +179,7 @@ function paint() {
     choices = `<div class="actions"><button type="button" class="primary go" data-act="next" aria-label="Fortsätt">${instr('fortsätta', 'Fortsätt', { scale: 0.75 * Math.max(FIT, 0.65), bare: true })}</button></div>`;
   }
   app.innerHTML = `<div class="scene${v.who ? '' : ' narr'}" style="--c:${ch ? colorOf(v.who) : 'var(--dim)'}">
-    <div class="bar">${place}${v.kast ? `<span class="kast" aria-label="Tärningen visade ${v.kast.roll}${v.kast.bonus ? ' plus ' + v.kast.bonus : ''}">${dieSVG(v.kast.roll, 34)}${v.kast.bonus ? `<b>+${v.kast.bonus}</b>` : ''}</span>` : ''}<span class="grow"></span>${inv ? `<span class="items" aria-label="Du har">${inv}</span>` : ''}<span class="moods">${moods}</span></div>
+    <div class="bar">${place}${v.kast ? `<span class="kast${v.kast.ok === true ? ' ok' : v.kast.ok === false ? ' nok' : ''}" aria-label="Tärningen visade ${v.kast.roll}${v.kast.bonus ? ' plus ' + v.kast.bonus : ''}${v.kast.ok === true ? '. Det lyckades' : v.kast.ok === false ? '. Det misslyckades' : ''}">${dieSVG(v.kast.roll, 34)}${v.kast.bonus ? `<b>+${v.kast.bonus}</b>` : ''}${v.kast.ok === null ? '' : `<b class="res">${v.kast.ok ? '✓ Lyckades' : '✕ Misslyckades'}</b>`}</span>` : ''}<span class="grow"></span>${inv ? `<span class="items" aria-label="Du har">${inv}</span>` : ''}<span class="moods">${moods}</span></div>
     <div class="speaker">${ch ? `<div class="avatar" aria-hidden="true">${sym1(ch.sym, 2.6)}</div>` : ''}
       <div class="bubble"><div class="who">${ch ? esc(ch.name) + (ch.roll && !document.body.classList.contains('tight') ? ' · ' + esc(ch.roll) : '') : 'Berättare'}</div>
         <div class="line" role="group" aria-label="${esc(text)}">${sentence(v, { scale: 0.9 })}</div>

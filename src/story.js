@@ -86,7 +86,7 @@
       const hit = (n.next || []).find((o) => allOk(state, o.if) && total >= (o.min ?? 1) && total <= (o.max ?? 99)) || (n.next || [])[n.next.length - 1];
       state.steps++;
       enter(story, state, hit.to);
-      state.kast = { roll, bonus, total, sides: n.tarning };
+      state.kast = { roll, bonus, total, sides: n.tarning, ok: hit.ok === undefined ? null : !!hit.ok };
       return view(story, state);
     }
     if (n.choices && n.choices.length) {
