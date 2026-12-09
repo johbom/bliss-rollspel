@@ -332,8 +332,8 @@
    ]
   },
   "smyg": {
-   "tal": "Du går snabbt på bussen utan biljett. Föraren ser dig, och en man som tittar på biljetter stiger på vid nästa hållplats. Du får betala mycket pengar, och du kommer inte till din träff.",
-   "end": "miss"
+   "tal": "Du går fram till bussen utan biljett. Föraren ser dig och stoppar dig vid dörren. Du får inte åka utan biljett. Du går tillbaka till hållplatsen.",
+   "next": "val"
   },
   "fastnar": {
    "tal": "Bussen kör in i skogen, men vägen är full av lera. Bussen stannar och kommer inte vidare. Ni väntar till morgonen, och du kommer inte till träffen.",
@@ -470,7 +470,16 @@
   },
   "vera_borta": {
    "tal": "Du ser dig om, men Vera är inte där. Servitören säger att en kvinna gick för en kvart sedan. Hon lämnade en lapp.",
-   "next": "lapp"
+   "choices": [
+    {
+     "tal": "Gå ut och leta efter henne.",
+     "go": "spring_kast"
+    },
+    {
+     "tal": "Läs lappen.",
+     "go": "lapp"
+    }
+   ]
   },
   "lapp": {
    "tal": "På lappen står: Jag väntade. Jag hade något viktigt att säga. Ring mig. Du står där med blommor eller tomma händer. Ingen svarar på din telefon.",
@@ -683,10 +692,7 @@
     },
     {
      "tal": "Gör som du vill.",
-     "go": "slut_fri",
-     "if": [
-      "fragade"
-     ]
+     "go": "slut_fri"
     },
     {
      "tal": "Jag vet inte.",
@@ -879,7 +885,38 @@
    "set": [
     "hjalte"
    ]
+  },
+  "spring_kast": {
+   "tal": "Du går ut på torget och tittar överallt. Kasta tärningen för att se om du hittar Vera.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "lapp",
+     "min": 1,
+     "max": 3,
+     "ok": 0
+    },
+    {
+     "to": "vera_hamtar",
+     "min": 4,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "plus": [
+    {
+     "if": [
+      "sen3"
+     ],
+     "v": -1
+    }
+   ]
+  },
+  "vera_hamtar": {
+   "tal": "Du ser Vera vid fontänen och ropar. Hon vänder sig om. Hon skrattar och kommer tillbaka med dig till huset.",
+   "next": "vera1"
   }
  },
- "tarningar": true
+ "tarningar": true,
+ "vagar": true
 }

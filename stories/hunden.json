@@ -92,6 +92,16 @@
     {
      "tal": "Gå hem och vänta.",
      "go": "vanlig"
+    },
+    {
+     "tal": "Vissla på Ludde.",
+     "go": "vissla_kast",
+     "if": [
+      "!visslat"
+     ],
+     "set": [
+      "visslat"
+     ]
     }
    ]
   },
@@ -239,7 +249,7 @@
     },
     {
      "tal": "Gå längre in.",
-     "go": "vilse",
+     "go": "vilse_kast",
      "if": [
       "!har:lykta"
      ]
@@ -821,7 +831,65 @@
      "ok": 1
     }
    ]
+  },
+  "vissla_kast": {
+   "tal": "Du sätter fingrarna i munnen och visslar så högt du kan. Allt är tyst. Kasta tärningen för att se om Ludde svarar.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "vissla_nej",
+     "min": 1,
+     "max": 4,
+     "ok": 0
+    },
+    {
+     "to": "tunnel",
+     "min": 5,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "place": "park",
+   "plus": [
+    {
+     "if": [
+      "har:lykta"
+     ],
+     "v": 1
+    }
+   ]
+  },
+  "vissla_nej": {
+   "tal": "Det kommer inget svar. Bara vinden i träden och en uggla långt borta.",
+   "next": "sok"
+  },
+  "vilse_kast": {
+   "tal": "Du går längre in bland träden. Det blir mörkare, och stigen försvinner. Kasta tärningen för att se om du hittar tillbaka.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "vilse",
+     "min": 1,
+     "max": 3,
+     "ok": 0
+    },
+    {
+     "to": "vilse_hitta",
+     "min": 4,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "place": "skog"
+  },
+  "vilse_hitta": {
+   "tal": "Långt borta hör du ett skall. Det är Ludde! Du följer ljudet, och snart ser du stigen igen. Skallet kom från tunneln.",
+   "next": "sok",
+   "set": [
+    "tunnel"
+   ]
   }
  },
- "tarningar": true
+ "tarningar": true,
+ "vagar": true
 }

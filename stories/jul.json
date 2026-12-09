@@ -2212,10 +2212,19 @@
   },
   "stang": {
    "tal": "Du drar för gardinen. Det är säkert bara en katt. Du går tillbaka till soffan och tar en kaka.",
-   "next": "slut_ingen",
    "mood": {
     "_snall": -1
-   }
+   },
+   "choices": [
+    {
+     "tal": "Titta ut igen.",
+     "go": "ljud"
+    },
+    {
+     "tal": "Gå och sov.",
+     "go": "slut_ingen"
+    }
+   ]
   },
   "ute_siri": {
    "tal": "Siri tittar på dig, skakar på huvudet, tar jackan och går ut själv. Du känner dig lite liten.",
@@ -2834,9 +2843,17 @@
      ]
     },
     {
+     "to": "slut_ovantad",
+     "if": [
+      "humör:_snall>=1",
+      "humör:_klar<=-2"
+     ]
+    },
+    {
      "to": "slut_sen",
      "if": [
       "humör:_snall>=-1",
+      "humör:_snall<=0",
       "humör:_klar<=-2"
      ]
     },

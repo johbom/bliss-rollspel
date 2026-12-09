@@ -226,7 +226,7 @@
     },
     {
      "tal": "Gå ner och sov.",
-     "go": "slut_sov"
+     "go": "sov_fraga"
     }
    ]
   },
@@ -305,7 +305,7 @@
    "tal": "Trolla, trolla, trolla! Kasta tärningen för att se vad som händer.",
    "next": [
     {
-     "to": "lagafel",
+     "to": "laga_igen",
      "min": 1,
      "max": 1,
      "ok": 0
@@ -531,10 +531,22 @@
   "sk_arg": {
    "who": "kapten",
    "tal": "Vad säger du? Jag har kört många skepp vid den här klippan! Jag behöver inte lyssna på dig!",
-   "next": "sk_arg2",
    "mood": {
     "kapten": -2
-   }
+   },
+   "choices": [
+    {
+     "tal": "Förlåt. Jag menade inte det.",
+     "go": "sk2",
+     "mood": {
+      "kapten": 1
+     }
+    },
+    {
+     "tal": "Då går jag.",
+     "go": "sk_arg2"
+    }
+   ]
   },
   "sk_arg2": {
    "tal": "Kaptenen tar sin lampa och går ner för trappan. Ugglan tittar på dig och är tyst. Skeppet seglar bort i mörkret, och ingen säger tack.",
@@ -656,7 +668,16 @@
   "tk_behall": {
    "who": "troll",
    "tal": "Får jag behålla den? Verkligen? Men Kaptenen blir ju arg! Eller... han ser inte arg ut. Han ser ledsen ut. Nej, nej.",
-   "next": "tk_ledsen"
+   "choices": [
+    {
+     "tal": "Nej, vänta. Ge tillbaka den.",
+     "go": "tk_tillbaka"
+    },
+    {
+     "tal": "Ja, ta den.",
+     "go": "tk_ledsen"
+    }
+   ]
   },
   "tk_ledsen": {
    "tal": "Kaptenen sätter sig på golvet. Han tittar på sina händer. Utan kompassen kommer han aldrig hem. Ugglan och Misse står tysta.",
@@ -798,7 +819,7 @@
    "tarning": 6,
    "next": [
     {
-     "to": "lagafel",
+     "to": "laga_igen",
      "min": 1,
      "max": 3,
      "ok": 0
@@ -837,7 +858,85 @@
      "v": 1
     }
    ]
+  },
+  "laga_igen": {
+   "who": "uggla",
+   "tal": "Kristallen är inte hel. Sprickan är lika lång. Ugglan tittar på dig och väntar.",
+   "choices": [
+    {
+     "tal": "Prova igen.",
+     "go": "laga_kast2"
+    },
+    {
+     "tal": "Fråga Ugglan om hjälp.",
+     "go": "ugglahjalp"
+    },
+    {
+     "tal": "Ge upp.",
+     "go": "lagafel"
+    }
+   ]
+  },
+  "laga_kast2": {
+   "tal": "Du försöker igen, mer försiktigt nu. Kasta tärningen för att se om du kan laga den.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "lagafel",
+     "min": 1,
+     "max": 2,
+     "ok": 0
+    },
+    {
+     "to": "lagaok",
+     "min": 3,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "place": "ljus",
+   "plus": [
+    {
+     "if": [
+      "bok"
+     ],
+     "v": 1
+    },
+    {
+     "if": [
+      "har:olja"
+     ],
+     "v": 1
+    },
+    {
+     "if": [
+      "har:tändstickor"
+     ],
+     "v": 1
+    },
+    {
+     "if": [
+      "stark"
+     ],
+     "v": 1
+    }
+   ]
+  },
+  "sov_fraga": {
+   "who": "uggla",
+   "tal": "Du är trött. Men kristallen är inte hel, och skeppet är nära. Går du verkligen och lägger dig?",
+   "choices": [
+    {
+     "tal": "Nej, jag provar igen.",
+     "go": "krist"
+    },
+    {
+     "tal": "Ja, jag sover.",
+     "go": "slut_sov"
+    }
+   ]
   }
  },
- "tarningar": true
+ "tarningar": true,
+ "vagar": true
 }

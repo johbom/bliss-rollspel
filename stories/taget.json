@@ -225,7 +225,7 @@
     },
     {
      "tal": "Sätt dig och vänta.",
-     "go": "vilse_slut"
+     "go": "vilse_vanta"
     }
    ]
   },
@@ -304,6 +304,10 @@
     {
      "tal": "Ta tåget hem igen.",
      "go": "vanlig"
+    },
+    {
+     "tal": "Gå till kaféet.",
+     "go": "kafe0"
     }
    ]
   },
@@ -770,7 +774,74 @@
     "lugn",
     "fyr"
    ]
+  },
+  "kafe0": {
+   "who": "pelle",
+   "tal": "Det är ett litet kafé vid hamnen. Där sitter Pelle och ser dig. Jag visste att du skulle komma! Sitt, jag köper kaffe. Vill du höra om natten?",
+   "place": "kafé",
+   "choices": [
+    {
+     "tal": "Ja, jag vill höra.",
+     "go": "kafe_kast"
+    },
+    {
+     "tal": "Jag vill vila.",
+     "go": "hav"
+    }
+   ]
+  },
+  "kafe_kast": {
+   "who": "pelle",
+   "tal": "Pelle pratar och pratar. Han pratar om tåget, om främlingen och om alla som sover på tåg. Kasta tärningen för att se om du hänger med.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "kafe_trott",
+     "min": 1,
+     "max": 2,
+     "ok": 0
+    },
+    {
+     "to": "kafe_bra",
+     "min": 3,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "place": "kafé"
+  },
+  "kafe_trott": {
+   "tal": "Du blir trött av alla ord. Pelle pratar vidare, och du lyssnar. Du äter din smörgås, tar tåget hem och drömmer om havet.",
+   "end": "vanlig"
+  },
+  "kafe_bra": {
+   "tal": "Det är en rolig natt att höra om. Pelle skrattar, du skrattar, och kaffet blir kallt. Ni sitter länge vid fönstret och tittar på havet. Det här blev en bra resa.",
+   "end": "bra"
+  },
+  "vilse_vanta": {
+   "tal": "Du sätter dig under ett träd och väntar. Det är kallt och tyst. Kasta tärningen för att se om någon kommer.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "vilse_slut",
+     "min": 1,
+     "max": 3,
+     "ok": 0
+    },
+    {
+     "to": "vilse_hittad",
+     "min": 4,
+     "max": 9,
+     "ok": 1
+    }
+   ]
+  },
+  "vilse_hittad": {
+   "who": "kond",
+   "tal": "Efter en stund ser du en lampa mellan träden. Det är Konduktören! Han har letat efter dig och leder dig tillbaka till tåget.",
+   "next": "vanta"
   }
  },
- "tarningar": true
+ "tarningar": true,
+ "vagar": true
 }

@@ -846,7 +846,7 @@
    "place": "gata",
    "next": [
     {
-     "to": "slut_last",
+     "to": "last1",
      "if": [
       "utanny"
      ]
@@ -903,6 +903,23 @@
      "if": [
       "foljde"
      ]
+    },
+    {
+     "tal": "Jag kramar dig, Misse.",
+     "go": [
+      {
+       "to": "bra",
+       "if": [
+        "matad"
+       ]
+      },
+      {
+       "to": "vanlig",
+       "if": [
+        "!matad"
+       ]
+      }
+     ]
     }
    ]
   },
@@ -917,9 +934,17 @@
      ]
     },
     {
+     "to": "bra",
+     "if": [
+      "!bramote",
+      "humör:chef>=1"
+     ]
+    },
+    {
      "to": "vanlig",
      "if": [
-      "!bramote"
+      "!bramote",
+      "humör:chef<1"
      ]
     }
    ]
@@ -989,7 +1014,32 @@
   "prom_ok": {
    "tal": "Ludde går lugnt bredvid dig. Du pratar med en granne. Ludde blir glad, och du är i bra tid.",
    "next": "nycklar"
+  },
+  "last1": {
+   "tal": "Du kommer hem sent. Dörren är låst, och du har inga nycklar. Du knackar på dörren och hoppas att någon hör. Kasta tärningen för att se om Sam öppnar.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "slut_last",
+     "min": 1,
+     "max": 3,
+     "ok": 0
+    },
+    {
+     "to": "last_ok",
+     "min": 4,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "place": "dörr"
+  },
+  "last_ok": {
+   "who": "sam",
+   "tal": "Sam hör dig och öppnar. Sam skrattar åt dig och släpper in dig. Det luktar mat i hallen.",
+   "next": "hem1"
   }
  },
- "tarningar": true
+ "tarningar": true,
+ "vagar": true
 }

@@ -322,8 +322,22 @@
    "next": "paket"
   },
   "soppa_fonster": {
-   "tal": "Du öppnar fönstret. Ångan går ut, men soppan kokar över ännu mer. Larmet låter, och alla i huset kommer ut i trappan.",
-   "next": "slut_larm"
+   "tal": "Du öppnar fönstret. Ångan går ut, men soppan kokar över ännu mer. Larmet låter, och alla i huset kommer ut i trappan. Kasta tärningen för att se om ni lugnar ner Berit.",
+   "next": [
+    {
+     "to": "slut_larm",
+     "min": 1,
+     "max": 3,
+     "ok": 0
+    },
+    {
+     "to": "fonster_ok",
+     "min": 4,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "tarning": 6
   },
   "paket": {
    "who": "berit",
@@ -409,20 +423,7 @@
    "choices": [
     {
      "tal": "Vi går.",
-     "go": [
-      {
-       "to": "slut_paket",
-       "if": [
-        "!bamsesnall"
-       ]
-      },
-      {
-       "to": "slut_gar",
-       "if": [
-        "bamsesnall"
-       ]
-      }
-     ]
+     "go": "gar_kast"
     },
     {
      "tal": "Vi provar igen.",
@@ -741,12 +742,54 @@
    "next": "desserten"
   },
   "gräl_ut": {
-   "tal": "Du går ut i trappan och väntar. Du hör röster. Sedan blir det tyst. Dörren öppnas, och Berit står där med armarna i kors.",
-   "next": "slut_gral"
+   "tal": "Du går ut i trappan och väntar. Du hör röster. Sedan blir det tyst. Dörren öppnas, och Berit står där med armarna i kors. Kasta tärningen för att se hur det går.",
+   "next": [
+    {
+     "to": "slut_gral",
+     "min": 1,
+     "max": 3,
+     "ok": 0
+    },
+    {
+     "to": "desserten",
+     "min": 4,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "tarning": 6
   },
   "gräl_tyst": {
-   "tal": "Du säger ingenting. Berit och Olle skriker på varandra, och Bamse börjar skälla. Ljudet hörs i hela huset.",
-   "next": "slut_gral"
+   "tal": "Du säger ingenting. Berit och Olle skriker på varandra, och Bamse börjar skälla. Ljudet hörs i hela huset. Kasta tärningen för att se om någon slutar.",
+   "next": [
+    {
+     "to": "slut_gral",
+     "min": 1,
+     "max": 4,
+     "ok": 0
+    },
+    {
+     "to": "desserten",
+     "min": 5,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "tarning": 6,
+   "plus": [
+    {
+     "if": [
+      "olleursakt"
+     ],
+     "v": 1
+    },
+    {
+     "if": [
+      "lena"
+     ],
+     "v": 1
+    }
+   ]
   },
   "slut_gral": {
    "tal": "Berit säger att ni ska gå. Dörren stängs hårt. Du står i trappan med Olle och Bamse, och ingen säger något. Kvällen är slut.",
@@ -828,6 +871,15 @@
     {
      "to": "slut_bra",
      "if": [
+      "!ringt",
+      "humör:berit>=2"
+     ]
+    },
+    {
+     "to": "slut_bra",
+     "if": [
+      "!ringt",
+      "humör:berit<2",
       "lena",
       "skratt"
      ]
@@ -835,16 +887,18 @@
     {
      "to": "slut_knas",
      "if": [
+      "!ringt",
+      "humör:berit<2",
       "skratt",
-      "!lena",
-      "!ringt"
+      "!lena"
      ]
     },
     {
      "to": "slut_vanlig2",
      "if": [
-      "!skratt",
-      "!ringt"
+      "!ringt",
+      "humör:berit<2",
+      "!skratt"
      ]
     }
    ]
@@ -1032,7 +1086,38 @@
    "mood": {
     "olle": 2
    }
+  },
+  "fonster_ok": {
+   "tal": "Larmet slutar efter en stund. Berit skakar på huvudet, men hon ler lite. Alla i huset går hem igen.",
+   "next": "paket"
+  },
+  "gar_kast": {
+   "tal": "Ni ställer paketet utanför dörren och går sakta bort. Kasta tärningen för att se om Bamse låter paketet vara.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "slut_paket",
+     "min": 1,
+     "max": 2,
+     "ok": 0
+    },
+    {
+     "to": "slut_gar",
+     "min": 3,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "plus": [
+    {
+     "if": [
+      "bamsesnall"
+     ],
+     "v": 2
+    }
+   ]
   }
  },
- "tarningar": true
+ "tarningar": true,
+ "vagar": true
 }
