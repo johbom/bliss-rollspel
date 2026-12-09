@@ -76,6 +76,27 @@
      "set": [
       "w_resa"
      ]
+    },
+    {
+     "tal": "En ny cykel.",
+     "go": "onskat",
+     "set": [
+      "w_cykel"
+     ]
+    },
+    {
+     "tal": "En bok.",
+     "go": "onskat",
+     "set": [
+      "w_bok"
+     ]
+    },
+    {
+     "tal": "En hund.",
+     "go": "onskat",
+     "set": [
+      "w_hund"
+     ]
     }
    ]
   },
@@ -1952,6 +1973,24 @@
      "if": [
       "w_resa"
      ]
+    },
+    {
+     "to": "onskan_cykel",
+     "if": [
+      "w_cykel"
+     ]
+    },
+    {
+     "to": "onskan_bok",
+     "if": [
+      "w_bok"
+     ]
+    },
+    {
+     "to": "onskan_hund",
+     "if": [
+      "w_hund"
+     ]
     }
    ]
   },
@@ -1965,6 +2004,18 @@
   },
   "onskan_resa": {
    "tal": "I paketet ligger en biljett och en liten karta. Du ska åka långt bort, precis som du önskade. Du håller den hårt i handen.",
+   "end": "bra"
+  },
+  "onskan_cykel": {
+   "tal": "I paketet ligger en ny cykel med ett stort band, precis som du önskade. Du åker ut på den första dagen det inte regnar, och du ler hela vägen.",
+   "end": "bra"
+  },
+  "onskan_bok": {
+   "tal": "I paketet ligger en tjock bok, precis som du önskade. Du sätter dig i soffan med en kopp kaffe och läser hela natten.",
+   "end": "bra"
+  },
+  "onskan_hund": {
+   "tal": "I paketet ligger ett halsband och en lapp: Din hund väntar hos mig. Du får hämta den i morgon. Du håller lappen hårt i handen, och du kan inte sova.",
    "end": "bra"
   },
   "slut_ovantad": {
