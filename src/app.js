@@ -238,9 +238,15 @@ function hoverSpeak(e) {
   else if (b.dataset.story) { const st = STORIES[b.dataset.story]; speak(`${st.title}. ${st.intro || ''}`); }
 }
 app.addEventListener('mouseover', hoverSpeak);
+new MutationObserver(() => app.classList.toggle('tap', app.querySelectorAll('button:not(.ear)').length === 1)).observe(app, { childList: true, subtree: true });
 app.addEventListener('focusin', hoverSpeak);
 app.addEventListener('click', (e) => {
-  const b = e.target.closest('button'); if (!b) return;
+  const b = e.target.closest('button');
+  if (!b) {   // en sida med bara en knapp: man kan klicka var som helst
+    const bs = [...app.querySelectorAll('button:not(.ear)')];
+    if (bs.length === 1 && !bs[0].disabled && !e.target.closest('.ear, a, input, label, summary')) bs[0].click();
+    return;
+  }
   if (b.dataset.story) return begin(b.dataset.story);
   if (b.dataset.act === 'menu') return menu();
   if (b.dataset.act === 'again') return play();

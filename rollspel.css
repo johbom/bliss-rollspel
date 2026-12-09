@@ -165,3 +165,4 @@ body.playing .dice-btn{padding:6px 22px;min-height:0}
 .kast .res{font-size:14px;font-weight:800;padding-left:4px}
 .kast.stor{box-shadow:0 0 0 3px currentColor}.kast.stor .res{font-size:15px}
 .rolled{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 18px;margin-bottom:10px;border-radius:16px;font-size:18px}.rolled .res{font-size:16px}.actions:has(.rolled){flex-wrap:nowrap;align-items:center}.rolled{margin:0;padding:4px 12px}body.playing .actions:has(.rolled) .go{padding:6px 18px;min-height:0}
+#app.tap{cursor:pointer}
