@@ -156,20 +156,7 @@
    "choices": [
     {
      "tal": "Ja, jag följer med.",
-     "go": [
-      {
-       "to": "genvag",
-       "w": 2
-      },
-      {
-       "to": "genvag_dum",
-       "w": 1
-      },
-      {
-       "to": "genvag_fyr",
-       "w": 1
-      }
-     ],
+     "go": "genvag_kast",
      "mood": {
       "fram": 1
      },
@@ -193,20 +180,7 @@
    "choices": [
     {
      "tal": "Okej, jag följer med.",
-     "go": [
-      {
-       "to": "genvag",
-       "w": 2
-      },
-      {
-       "to": "genvag_dum",
-       "w": 1
-      },
-      {
-       "to": "genvag_fyr",
-       "w": 1
-      }
-     ],
+     "go": "genvag_kast",
      "set": [
       "foljde"
      ]
@@ -223,11 +197,11 @@
    "choices": [
     {
      "tal": "Gå åt vänster.",
-     "go": "vilse"
+     "go": "ut_kast"
     },
     {
      "tal": "Gå åt höger.",
-     "go": "vilse"
+     "go": "ut_kast"
     },
     {
      "tal": "Använd kompassen.",
@@ -238,16 +212,7 @@
     },
     {
      "tal": "Gå tillbaka till tåget.",
-     "go": [
-      {
-       "to": "natt",
-       "w": 2
-      },
-      {
-       "to": "slut_missat",
-       "w": 1
-      }
-     ]
+     "go": "tillbaka_kast"
     }
    ]
   },
@@ -447,7 +412,7 @@
    "choices": [
     {
      "tal": "Ta flaskan.",
-     "go": "flaska"
+     "go": "flaska_kast"
     },
     {
      "tal": "Titta på sälarna.",
@@ -508,15 +473,28 @@
    "next": "bat_hem"
   },
   "bat_mer": {
-   "tal": "Fiskaren tittar på dig, men han vänder inte. Ni åker längre ut. Vågorna blir högre, och ni blir våta.",
+   "tal": "Fiskaren tittar på dig, men han vänder inte. Ni åker längre ut. Vågorna blir högre, och ni blir våta. Kasta tärningen för att se hur vädret blir.",
    "next": [
     {
      "to": "storm",
-     "w": 2
+     "min": 1,
+     "max": 4,
+     "ok": 0
     },
     {
      "to": "lugnare",
-     "w": 1
+     "min": 5,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "tarning": 6,
+   "plus": [
+    {
+     "if": [
+      "sang"
+     ],
+     "v": 1
     }
    ]
   },
@@ -612,17 +590,27 @@
    ]
   },
   "borg": {
-   "tal": "Du gör en stor borg av sand med torn. Ett litet djur kryper fram vid ett torn. Det är en krabba!",
+   "tal": "Du gör en stor borg av sand med torn. Ett litet djur kryper fram vid ett torn. Det är en krabba! Kasta tärningen för att se hur det går.",
    "next": [
     {
-     "to": "borg_sten",
-     "w": 1
+     "to": "borg_nyp",
+     "min": 1,
+     "max": 3,
+     "ok": 0
     },
     {
-     "to": "borg_nyp",
-     "w": 1
+     "to": "borg_sten",
+     "min": 4,
+     "max": 9,
+     "ok": 1
+    },
+    {
+     "to": "borg_super",
+     "nat": 6,
+     "ok": 2
     }
-   ]
+   ],
+   "tarning": 6
   },
   "borg_sten": {
    "tal": "Krabban ger dig en liten vit sten. Den glänser som en måne. Du lägger den i fickan.",
@@ -663,6 +651,126 @@
    "set": [
     "lugn"
    ]
+  },
+  "genvag_kast": {
+   "who": "fram",
+   "tal": "Främlingen går före in i skogen och skrattar. Du följer efter i mörkret. Kasta tärningen för att se vart vägen leder.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "genvag_dum",
+     "min": 1,
+     "max": 2,
+     "ok": 0
+    },
+    {
+     "to": "genvag",
+     "min": 3,
+     "max": 4,
+     "ok": 1
+    },
+    {
+     "to": "genvag_fyr",
+     "min": 5,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "place": "skog"
+  },
+  "tillbaka_kast": {
+   "tal": "Du vänder och springer tillbaka genom skogen. Du hör att tåget börjar gå. Kasta tärningen för att se om du kommer fram.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "slut_missat",
+     "min": 1,
+     "max": 2,
+     "ok": 0
+    },
+    {
+     "to": "natt",
+     "min": 3,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "place": "skog",
+   "plus": [
+    {
+     "if": [
+      "har:kompass"
+     ],
+     "v": 1
+    }
+   ]
+  },
+  "ut_kast": {
+   "tal": "Du väljer en riktning och går. Stjärnorna visar lite av vägen, men träden är tätt intill varandra. Kasta tärningen för att se om du hittar något.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "vilse",
+     "min": 1,
+     "max": 3,
+     "ok": 0
+    },
+    {
+     "to": "ut_hitta",
+     "min": 4,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "place": "skog",
+   "plus": [
+    {
+     "if": [
+      "har:kompass"
+     ],
+     "v": 1
+    }
+   ]
+  },
+  "ut_hitta": {
+   "tal": "Du hittar en gammal stig i natten. Den leder rakt genom skogen, och snart ser du havet blänka. Du går ner mot stranden.",
+   "next": "hav",
+   "set": [
+    "framme"
+   ]
+  },
+  "flaska_kast": {
+   "tal": "Flaskan flyter på vågorna. Fiskaren sträcker ut en lång hake. Kasta tärningen för att se om ni får flaskan.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "flaska_miss",
+     "min": 1,
+     "max": 2,
+     "ok": 0
+    },
+    {
+     "to": "flaska",
+     "min": 3,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "place": "båt"
+  },
+  "flaska_miss": {
+   "tal": "Flaskan glider bort och försvinner i vågorna. Fiskaren skakar på huvudet. Det var{vara} synd, men sälarna är fina att titta på.",
+   "next": "bat3"
+  },
+  "borg_super": {
+   "tal": "Krabban ger dig en liten vit sten och visar dig en liten stig bland klipporna. Där ser du hela havet och fyren långt borta. Du står där länge.",
+   "next": "strand0",
+   "give": "sten",
+   "set": [
+    "lugn",
+    "fyr"
+   ]
   }
- }
+ },
+ "tarningar": true
 }

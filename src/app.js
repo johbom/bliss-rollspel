@@ -113,7 +113,7 @@ function menu() {
   const wide = window.innerWidth >= 720, cols = wide ? 3 : 2, rows = Math.ceil(INDEX.length / cols);
   let sc = Math.min(1.05, ((window.innerHeight - 56 - 88) / rows) / (wide ? 300 : 270));
   const paint = () => {
-    app.innerHTML = `<h2 class="lead">${instr('välja äventyr', 'Välj ett äventyr', { scale: rows > 3 ? 0.42 : 0.62 })}</h2><ul class="stories" style="--cols:${cols}">${INDEX.map((e, i) => {
+    app.innerHTML = `<h2 class="lead">${instr('välja äventyr', 'Välj ett äventyr', { scale: rows > 3 ? 0.42 : 0.62 })}${CAN_SPEAK && P.set.speak ? '<button type="button" class="ear" data-ear="menu" aria-label="Lyssna">🔊</button>' : ''}</h2><ul class="stories" style="--cols:${cols}">${INDEX.map((e, i) => {
       const st = STORIES[e.id], open = unlocked(i), done = P.done[e.id], ends = endsOf(st), got = done ? Object.keys(done.ends || {}).length : 0;
       const prog = "";
       return `<li><button type="button" class="story${open ? '' : ' locked'}" style="--h:${hueOf(e.id)}" data-story="${e.id}" ${open ? '' : 'disabled'} aria-label="${esc(st.title)}${open ? '' : ' – låst'}">
@@ -230,6 +230,15 @@ function showRoll() {
 }
 
 // ---------------------------------------------------------------- händelser
+/** Uppläsning när man pekar på (eller tabbar till) ett val eller ett äventyr, om uppläsning är på. */
+function hoverSpeak(e) {
+  if (!P.set.speak || !CAN_SPEAK) return;
+  const b = e.target.closest('.choice, .story:not(.locked)'); if (!b || (e.relatedTarget && b.contains(e.relatedTarget))) return;
+  if (b.dataset.choice != null) { const c = view && view.choices.find((x) => x.i === +b.dataset.choice); if (c) speak(plain(c)); }
+  else if (b.dataset.story) { const st = STORIES[b.dataset.story]; speak(`${st.title}. ${st.intro || ''}`); }
+}
+app.addEventListener('mouseover', hoverSpeak);
+app.addEventListener('focusin', hoverSpeak);
 app.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.story) return begin(b.dataset.story);
@@ -243,6 +252,7 @@ app.addEventListener('click', (e) => {
   }
   if (b.dataset.choice != null) return choose(+b.dataset.choice);
   if (b.dataset.ear != null) {
+    if (b.dataset.ear === 'menu') return speak('Välj ett äventyr. ' + INDEX.map((x) => STORIES[x.id].title).join('. '));
     if (b.dataset.ear === 'line') return speak(plain(view));
     const c = view.choices.find((x) => x.i === +b.dataset.ear); return speak(plain(c));
   }

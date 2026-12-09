@@ -110,15 +110,28 @@
   },
   "bamse_sitt": {
    "who": "bamse",
-   "tal": "Sitta? Jag? Nej tack.",
+   "tal": "Sitta? Jag? Nej tack. Kasta tärningen för att se om han lyder.",
    "next": [
     {
      "to": "bamse_ta",
-     "w": 2
+     "min": 1,
+     "max": 3,
+     "ok": 0
     },
     {
      "to": "bamse_sitter",
-     "w": 1
+     "min": 4,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "tarning": 6,
+   "plus": [
+    {
+     "if": [
+      "har:tårta"
+     ],
+     "v": 1
     }
    ]
   },
@@ -161,7 +174,7 @@
     },
     {
      "tal": "Gå försiktigt.",
-     "go": "jakt_smyg"
+     "go": "smyg_kast"
     },
     {
      "tal": "Knacka på hos Berit.",
@@ -282,7 +295,7 @@
    "choices": [
     {
      "tal": "Ta bort grytan.",
-     "go": "soppa_gryta",
+     "go": "gryta_kast",
      "mood": {
       "berit": 1
      }
@@ -511,7 +524,7 @@
     },
     {
      "tal": "Gör något annat.",
-     "go": "bullar"
+     "go": "bullar_kast"
     }
    ]
   },
@@ -711,7 +724,7 @@
    "choices": [
     {
      "tal": "Sluta, båda två.",
-     "go": "gräl_stopp"
+     "go": "gral_kast"
     },
     {
      "tal": "Gå ut en stund.",
@@ -725,16 +738,7 @@
   },
   "gräl_stopp": {
    "tal": "Ni tittar på dig. Det blir tyst. Berit sätter sig, och Olle sätter sig. Ingen vill säga något först.",
-   "next": [
-    {
-     "to": "desserten",
-     "w": 1
-    },
-    {
-     "to": "slut_gral",
-     "w": 1
-    }
-   ]
+   "next": "desserten"
   },
   "gräl_ut": {
    "tal": "Du går ut i trappan och väntar. Du hör röster. Sedan blir det tyst. Dörren öppnas, och Berit står där med armarna i kors.",
@@ -865,6 +869,170 @@
    "who": "berit",
    "tal": "Tack för i kväll. Det var{vara} trevligt. Nu ska jag diska. Ni hittar ut själva.",
    "end": "vanlig"
+  },
+  "smyg_kast": {
+   "tal": "Du går långsamt fram till Bamse och sträcker ut handen. Bamse tittar på dig. Kasta tärningen för att se om du får paketet.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "smyg_miss",
+     "min": 1,
+     "max": 2,
+     "ok": 0
+    },
+    {
+     "to": "jakt_smyg",
+     "min": 3,
+     "max": 9,
+     "ok": 1
+    },
+    {
+     "to": "smyg_super",
+     "nat": 6,
+     "ok": 2
+    }
+   ]
+  },
+  "smyg_miss": {
+   "tal": "Bamse tror att det är en lek och springer iväg. Du jagar honom i trappan. Till sist fångar Olle honom, men paketet är trasigt.",
+   "next": "berit_dorr",
+   "set": [
+    "blottpaket"
+   ],
+   "mood": {
+    "berit": -1
+   }
+  },
+  "smyg_super": {
+   "tal": "Bamse tittar på dig och lägger paketet i din hand, helt själv. Han är glad. Det här är en riktigt bra hund.",
+   "next": "berit_dorr",
+   "set": [
+    "harpaket",
+    "bamsesnall"
+   ],
+   "mood": {
+    "bamse": 1
+   }
+  },
+  "gryta_kast": {
+   "tal": "Grytan är mycket het och tung, och Berit står tätt bredvid. Kasta tärningen för att se om du klarar den.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "gryta_spill",
+     "min": 1,
+     "max": 2,
+     "ok": 0
+    },
+    {
+     "to": "soppa_gryta",
+     "min": 3,
+     "max": 9,
+     "ok": 1
+    },
+    {
+     "to": "gryta_spill",
+     "nat": 1,
+     "ok": -1
+    }
+   ]
+  },
+  "gryta_spill": {
+   "tal": "Du tappar nästan grytan. Soppan går över bordet och ner på golvet. Berit blir tyst, men sedan hjälper hon dig att torka. Det blev en bra del soppa mindre.",
+   "next": "paket",
+   "mood": {
+    "berit": -1
+   }
+  },
+  "gral_kast": {
+   "tal": "Du reser dig och ropar att båda ska sluta. Rösterna är höga. Kasta tärningen för att se om de lyssnar.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "gral_fail",
+     "min": 1,
+     "max": 3,
+     "ok": 0
+    },
+    {
+     "to": "gräl_stopp",
+     "min": 4,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "plus": [
+    {
+     "if": [
+      "olleursakt"
+     ],
+     "v": 1
+    },
+    {
+     "if": [
+      "lena"
+     ],
+     "v": 1
+    },
+    {
+     "if": [
+      "bullar"
+     ],
+     "v": 1
+    }
+   ]
+  },
+  "gral_fail": {
+   "tal": "Ingen lyssnar. Rösterna blir ännu högre, och Bamse börjar skälla. Berit pekar på dörren.",
+   "next": "slut_gral"
+  },
+  "bullar_kast": {
+   "tal": "Ni bakar bullar i ditt kök. Olle spiller mjöl överallt och vill hjälpa till. Kasta tärningen för att se hur bullarna blir.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "bullar_dalig",
+     "min": 1,
+     "max": 2,
+     "ok": 0
+    },
+    {
+     "to": "bullar",
+     "min": 3,
+     "max": 9,
+     "ok": 1
+    },
+    {
+     "to": "bullar_super",
+     "nat": 6,
+     "ok": 2
+    }
+   ],
+   "place": "kök"
+  },
+  "bullar_dalig": {
+   "tal": "Olle glömmer bullarna i ugnen, och de blir hårda som stenar. Ni tar med dem ändå. Det är bättre med något.",
+   "next": "trappan_ner",
+   "set": [
+    "bullar"
+   ],
+   "give": "bullar",
+   "mood": {
+    "olle": -1
+   }
+  },
+  "bullar_super": {
+   "tal": "Det är de godaste bullarna någonsin! De är mjuka, varma och perfekta. Olle skrattar och har mjöl i håret. Berit kommer bli glad.",
+   "next": "trappan_ner",
+   "set": [
+    "bullar",
+    "bullar_super"
+   ],
+   "give": "bullar",
+   "mood": {
+    "olle": 2
+   }
   }
- }
+ },
+ "tarningar": true
 }

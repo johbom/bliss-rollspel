@@ -198,10 +198,24 @@
   },
   "promenad": {
    "place": "gata",
-   "tal": "Du tar Ludde ut på gatan. Luften är frisk och kall. Ludde nosar på varje träd, som om han tänkte köpa det. Det tar lång tid.",
-   "next": "nycklar",
+   "tal": "Du tar Ludde ut på gatan. Luften är frisk och kall. Ludde nosar på varje träd, som om han tänkte köpa det. Det tar lång tid. Kasta tärningen för att se om du kan hålla i Ludde.",
    "set": [
     "sen"
+   ],
+   "tarning": 6,
+   "next": [
+    {
+     "to": "prom_drag",
+     "min": 1,
+     "max": 2,
+     "ok": 0
+    },
+    {
+     "to": "prom_ok",
+     "min": 3,
+     "max": 9,
+     "ok": 1
+    }
    ]
   },
   "samludde": {
@@ -481,16 +495,7 @@
     },
     {
      "tal": "Hämta cykeln.",
-     "go": [
-      {
-       "to": "cykel_ok",
-       "w": 2
-      },
-      {
-       "to": "cykel_punka",
-       "w": 1
-      }
-     ]
+     "go": "cykel_kast"
     },
     {
      "tal": "Gå.",
@@ -641,14 +646,19 @@
    "tal": "Du ställer roboten från Kim på bordet. Den surrar, blinkar och börjar hälla kaffe. Alla tittar på den.",
    "next": [
     {
-     "to": "robot_ok",
-     "w": 1
+     "to": "robot_fel",
+     "min": 1,
+     "max": 3,
+     "ok": 0
     },
     {
-     "to": "robot_fel",
-     "w": 1
+     "to": "robot_ok",
+     "min": 4,
+     "max": 9,
+     "ok": 1
     }
-   ]
+   ],
+   "tarning": 6
   },
   "robot_ok": {
    "tal": "Roboten häller kaffe i varje kopp, utan att spilla. Alla klappar händerna. Chefen smakar, och hon ler.",
@@ -684,16 +694,47 @@
    "tal": "Du reser dig och börjar prata. Du är lite nervös, men du har din plan.",
    "next": [
     {
-     "to": "egen_bra",
-     "if": [
-      "tankt"
-     ]
+     "to": "egen_osaker",
+     "min": 1,
+     "max": 2,
+     "ok": 0
     },
     {
-     "to": "egen_osaker",
+     "to": "egen_bra",
+     "min": 3,
+     "max": 9,
+     "ok": 1
+    },
+    {
+     "to": "egen_katastrof",
+     "nat": 1,
+     "ok": -1
+    },
+    {
+     "to": "egen_super",
+     "nat": 6,
+     "ok": 2
+    }
+   ],
+   "tarning": 6,
+   "plus": [
+    {
      "if": [
-      "!tankt"
-     ]
+      "tankt"
+     ],
+     "v": 1
+    },
+    {
+     "if": [
+      "redo"
+     ],
+     "v": 1
+    },
+    {
+     "if": [
+      "ide"
+     ],
+     "v": 1
     }
    ]
   },
@@ -763,19 +804,28 @@
   },
   "lunch_chef": {
    "who": "chef",
-   "tal": "Chefen är tyst i början. Sedan säger hon att hon gillar människor som är modiga. Hon frågar vad du vill göra nu.",
+   "tal": "Chefen är tyst i början. Sedan säger hon att hon gillar människor som är modiga. Hon frågar vad du vill göra nu. Kasta tärningen för att se hur modig du är.",
    "next": [
     {
-     "to": "lunch_chef_bra",
-     "if": [
-      "bramote"
-     ]
+     "to": "lunch_chef_dal",
+     "min": 1,
+     "max": 2,
+     "ok": 0
     },
     {
-     "to": "lunch_chef_dal",
+     "to": "lunch_chef_bra",
+     "min": 3,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "tarning": 6,
+   "plus": [
+    {
      "if": [
-      "!bramote"
-     ]
+      "bramote"
+     ],
+     "v": 1
     }
    ]
   },
@@ -876,6 +926,73 @@
      ]
     }
    ]
+  },
+  "cykel_kast": {
+   "tal": "Du hämtar cykeln och åker iväg. Gatorna är hala, och det är bråttom. Kasta tärningen för att se hur det går.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "cykel_punka",
+     "min": 1,
+     "max": 2,
+     "ok": 0
+    },
+    {
+     "to": "cykel_ok",
+     "min": 3,
+     "max": 9,
+     "ok": 1
+    },
+    {
+     "to": "cykel_super",
+     "nat": 6,
+     "ok": 2
+    }
+   ],
+   "place": "gata"
+  },
+  "cykel_super": {
+   "tal": "Du flyger fram på cykeln! Du är först av alla och kan köpa kaffe åt Kim. Kim blir mycket glad.",
+   "next": "jobbet",
+   "mood": {
+    "kim": 1
+   }
+  },
+  "egen_super": {
+   "tal": "Alla lyssnar tyst. När du är klar klappar hela rummet. Chefen vill ha din plan till alla på jobbet. Det här blir din dag.",
+   "next": "lunch",
+   "set": [
+    "bramote",
+    "ansvar"
+   ],
+   "mood": {
+    "chef": 3
+   }
+  },
+  "egen_katastrof": {
+   "tal": "Du tappar alla papper på golvet, och orden försvinner. Det blir mycket tyst. Chefen tittar på klockan. Du vill sjunka ner i golvet.",
+   "next": "lunch",
+   "set": [
+    "dalig"
+   ],
+   "mood": {
+    "chef": -2
+   }
+  },
+  "prom_drag": {
+   "tal": "Ludde ser en annan hund och drar så hårt att du tappar Ludde. Du springer efter honom över halva gatan. Till sist fångar du honom, men du är trött och sen.",
+   "next": "nycklar",
+   "set": [
+    "sen"
+   ],
+   "mood": {
+    "sam": 0
+   }
+  },
+  "prom_ok": {
+   "tal": "Ludde går lugnt bredvid dig. Du pratar med en granne. Ludde blir glad, och du är i bra tid.",
+   "next": "nycklar"
   }
- }
+ },
+ "tarningar": true
 }

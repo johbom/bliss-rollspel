@@ -62,16 +62,7 @@
     },
     {
      "tal": "Klättra in genom fönstret.",
-     "go": [
-      {
-       "to": "infonster",
-       "w": 1
-      },
-      {
-       "to": "ramla",
-       "w": 1
-      }
-     ]
+     "go": "fonster_kast"
     }
    ]
   },
@@ -231,34 +222,7 @@
     },
     {
      "tal": "Försök laga den själv.",
-     "go": [
-      {
-       "to": "lagaok",
-       "if": [
-        "bok"
-       ]
-      },
-      {
-       "to": "lagaok",
-       "if": [
-        "har:olja"
-       ]
-      },
-      {
-       "to": "lagaok",
-       "if": [
-        "har:tändstickor"
-       ]
-      },
-      {
-       "to": "lagafel",
-       "if": [
-        "!bok",
-        "!har:olja",
-        "!har:tändstickor"
-       ]
-      }
-     ]
+     "go": "laga_kast"
     },
     {
      "tal": "Gå ner och sov.",
@@ -338,21 +302,28 @@
   },
   "trollresultat": {
    "who": "troll",
-   "tal": "Trolla, trolla, trolla!",
+   "tal": "Trolla, trolla, trolla! Kasta tärningen för att se vad som händer.",
    "next": [
     {
-     "to": "lagaok",
-     "w": 2
+     "to": "lagafel",
+     "min": 1,
+     "max": 1,
+     "ok": 0
     },
     {
      "to": "lagakatt",
-     "w": 2
+     "min": 2,
+     "max": 3,
+     "ok": 1
     },
     {
-     "to": "lagafel",
-     "w": 1
+     "to": "lagaok",
+     "min": 4,
+     "max": 9,
+     "ok": 1
     }
-   ]
+   ],
+   "tarning": 6
   },
   "lagaok": {
    "tal": "Kristallen sluter sig med ett litet ljud. Ljuset tänds, vitt och starkt, och går över havet. Långt ute vänder skeppet bort från klippan.",
@@ -427,13 +398,11 @@
    "choices": [
     {
      "tal": "Leta i skåpen.",
-     "go": "v2",
-     "give": "olja"
+     "go": "skap_kast"
     },
     {
      "tal": "Titta i kitteln.",
-     "go": "v2",
-     "give": "tändstickor"
+     "go": "kittel_kast"
     },
     {
      "tal": "Gå upp.",
@@ -483,7 +452,7 @@
    "choices": [
     {
      "tal": "Dra upp klockan.",
-     "go": "klocka_ok"
+     "go": "klocka_kast"
     },
     {
      "tal": "Slå på klockan.",
@@ -722,6 +691,153 @@
   "slut_stanna": {
    "tal": "Du stannar i fyren med Ugglan och Misse. Du ser skeppet segla bort mot horisonten, och du vet att det kommer tillbaka. Ljuset lyser hela dagen.",
    "end": "bra"
+  },
+  "fonster_kast": {
+   "tal": "Du klättrar upp längs den kalla stenen. Det blåser mycket, och stenen är våt. Kasta tärningen för att se om du kommer in.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "ramla",
+     "min": 1,
+     "max": 3,
+     "ok": 0
+    },
+    {
+     "to": "infonster",
+     "min": 4,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "place": "fyr"
+  },
+  "skap_kast": {
+   "tal": "Du öppnar skåp efter skåp. Det är mycket damm och många burkar. Kasta tärningen för att se vad du hittar.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "skap_tom",
+     "min": 1,
+     "max": 3,
+     "ok": 0
+    },
+    {
+     "to": "skap_fynd",
+     "min": 4,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "place": "kök"
+  },
+  "skap_tom": {
+   "tal": "Skåpen är fulla av damm, gamla burkar och en trasig sked. Du hittar inget som du kan använda.",
+   "next": "v2"
+  },
+  "skap_fynd": {
+   "tal": "Längst in bakom burkarna står en liten flaska med olja. Den kan nog vara bra till något.",
+   "next": "v2",
+   "give": "olja"
+  },
+  "kittel_kast": {
+   "tal": "Kitteln är stor och mörk. Du sticker ner handen och känner efter. Kasta tärningen för att se om där finns något.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "kittel_tom",
+     "min": 1,
+     "max": 3,
+     "ok": 0
+    },
+    {
+     "to": "kittel_fynd",
+     "min": 4,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "place": "kök"
+  },
+  "kittel_tom": {
+   "tal": "Kitteln är tom och lite sot. Du blir svart om handen.",
+   "next": "v2"
+  },
+  "kittel_fynd": {
+   "tal": "Längst ner ligger en liten ask med tändstickor. De är torra och fina.",
+   "next": "v2",
+   "give": "tändstickor"
+  },
+  "klocka_kast": {
+   "tal": "Du tar den stora vevan och börjar vrida. Det är tungt. Kasta tärningen för att se om du klarar det.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "klocka_stopp",
+     "min": 1,
+     "max": 2,
+     "ok": 0
+    },
+    {
+     "to": "klocka_ok",
+     "min": 3,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "place": "klocka"
+  },
+  "klocka_stopp": {
+   "tal": "Du vrider för hårt, och klockan stannar. Ett högt ljud fyller hela fyren. Du hör något röra sig i rummet ovanför.",
+   "next": "misse1",
+   "mood": {
+    "misse": -1
+   }
+  },
+  "laga_kast": {
+   "tal": "Du tar fram det du har och sätter dig vid kristallen. Sprickan är tunn, men lång. Kasta tärningen för att se om du kan laga den.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "lagafel",
+     "min": 1,
+     "max": 3,
+     "ok": 0
+    },
+    {
+     "to": "lagaok",
+     "min": 4,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "place": "fyr",
+   "plus": [
+    {
+     "if": [
+      "bok"
+     ],
+     "v": 1
+    },
+    {
+     "if": [
+      "har:olja"
+     ],
+     "v": 1
+    },
+    {
+     "if": [
+      "har:tändstickor"
+     ],
+     "v": 1
+    },
+    {
+     "if": [
+      "stark"
+     ],
+     "v": 1
+    }
+   ]
   }
- }
+ },
+ "tarningar": true
 }

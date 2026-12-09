@@ -59,13 +59,15 @@
     const n = story.nodes[id];
     if (!n) throw new Error(`Noden "${id}" finns inte i ${story.id}`);
     state.node = id;
+    // slump: [[alternativ],[alternativ]] – ett alternativ ur varje grupp väljs när noden nås och läggs efter texten
+    state.slump = n.slump ? n.slump.map((g) => g[Math.floor(Math.random() * g.length)]) : null;
     apply(state, n);
   }
   /** Det som visas just nu: noden med bara de val som går att välja. */
   function view(story, state) {
     const n = story.nodes[state.node];
     return {
-      id: state.node, who: n.who || null, say: n.say || null, tal: n.tal || '', place: n.place || null,
+      id: state.node, who: n.who || null, say: n.say || null, tal: [n.tal || ''].concat(n.slump && state.slump ? state.slump : []).join(' ').trim(), place: n.place || null,
       end: n.end || null,
       choices: (n.choices || []).map((c, i) => ({ i, say: c.say || null, tal: c.tal || '' })).filter((c) => allOk(state, n.choices[c.i].if)),
       next: n.next ? { say: n.nextSay || null } : null,

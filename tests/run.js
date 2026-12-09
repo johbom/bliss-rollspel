@@ -53,7 +53,7 @@ for (const { id } of index) {
   check(T('har bakgrund och roll för alla personer'), Array.isArray(st.bakgrund) && st.bakgrund.length >= 2 && Object.values(st.chars).every((c) => c.roll));
   for (const [k, ch] of Object.entries(st.chars || {})) tok(ch.sym, 'karaktär ' + k);
   for (const [nid, n] of Object.entries(nodes)) {
-    text(n, nid); if (n.place) tok(n.place, nid + ' place');
+    text(n, nid); for (const g of n.slump || []) for (const x of g) text({ tal: x }, nid + ' slump'); if (n.place) tok(n.place, nid + ' place');
     if (n.who && !(n.who in (st.chars || {}))) badChars.push(`${nid}: ${n.who}`);
     for (const c of n.choices || []) {
       text(c, nid + ' val');
@@ -83,9 +83,9 @@ for (const { id } of index) {
   check(T('minst två olika slut'), new Set(ends.map((x) => nodes[x].end + x)).size >= 2 && ends.length >= 2);
   // slumpspelning: alltid ett slut, aldrig ett fel
   const seen = new Set(); let err = null, stuck = 0;
-  for (let g = 0; g < 1500 && !err; g++) {
+  for (let g = 0; g < 8000 && !err; g++) {
     try {
-      const s = Story.start(st, g < 750 ? allKeeps : {}); let v = Story.view(st, s), guard = 0;
+      const s = Story.start(st, g < 4000 ? allKeeps : {}); let v = Story.view(st, s), guard = 0;
       while (!v.end && guard++ < 300) {
         if (!v.choices.length && !v.next) { err = `fastnade i ${v.id}`; break; }
         v = Story.choose(st, s, v.choices.length ? v.choices[Math.floor(rnd() * v.choices.length)].i : 0, rnd);

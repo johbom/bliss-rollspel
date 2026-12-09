@@ -70,20 +70,11 @@
     },
     {
      "tal": "Leta i väskan.",
-     "go": [
-      {
-       "to": "leta",
-       "w": 1
-      },
-      {
-       "to": "letanej",
-       "w": 2
-      }
-     ]
+     "go": "leta_kast"
     },
     {
      "tal": "Gå på utan biljett.",
-     "go": "smyg"
+     "go": "smyg_kast"
     }
    ]
   },
@@ -108,20 +99,7 @@
    "choices": [
     {
      "tal": "Kan jag låna pengar?",
-     "go": [
-      {
-       "to": "ger",
-       "w": 2
-      },
-      {
-       "to": "nej",
-       "w": 2
-      },
-      {
-       "to": "dans",
-       "w": 1
-      }
-     ]
+     "go": "pengar_kast"
     },
     {
      "tal": "Hej. Det regnar mycket.",
@@ -265,16 +243,7 @@
    "choices": [
     {
      "tal": "Kör den ändå.",
-     "go": [
-      {
-       "to": "skog",
-       "w": 1
-      },
-      {
-       "to": "fastnar",
-       "w": 1
-      }
-     ]
+     "go": "skog_kast"
     },
     {
      "tal": "Nej, vi väntar.",
@@ -329,7 +298,7 @@
    "choices": [
     {
      "tal": "Ta katten.",
-     "go": "katt"
+     "go": "katt_kast"
     },
     {
      "tal": "Gå tillbaka.",
@@ -731,26 +700,40 @@
   },
   "slut_hav": {
    "who": "vera",
-   "tal": "Du följer med? Menar du det? Då åker vi! Servitören, vi vill betala.",
+   "tal": "Du följer med? Menar du det? Då åker vi! Servitören, vi vill betala. Kasta tärningen för att se om resan blir så bra som ni hoppas.",
    "next": [
     {
+     "to": "slut_vanlig2",
+     "min": 1,
+     "max": 2,
+     "ok": 0
+    },
+    {
      "to": "slut_bra",
+     "min": 3,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "tarning": 6,
+   "plus": [
+    {
      "if": [
       "skepp"
-     ]
+     ],
+     "v": 1
     },
     {
-     "to": "slut_bra",
      "if": [
       "fragade"
-     ]
+     ],
+     "v": 1
     },
     {
-     "to": "slut_vanlig2",
      "if": [
-      "!skepp",
-      "!fragade"
-     ]
+      "har:blommor"
+     ],
+     "v": 1
     }
    ]
   },
@@ -776,6 +759,127 @@
   "slut_bra": {
    "tal": "Vera betalar och reser sig. Hon tar din arm. Ni går ut i solen, och bussen väntar vid hållplatsen. Ni åker den tillsammans mot havet.",
    "end": "bra"
+  },
+  "leta_kast": {
+   "tal": "Du rotar i väskan med kalla fingrar. Det är mycket saker där. Kasta tärningen för att se om du hittar biljetten.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "letanej",
+     "min": 1,
+     "max": 4,
+     "ok": 0
+    },
+    {
+     "to": "leta",
+     "min": 5,
+     "max": 9,
+     "ok": 1
+    }
+   ]
+  },
+  "pengar_kast": {
+   "tal": "Du frågar Främlingen om pengar. Han tittar på dig länge och räknar på fingrarna. Kasta tärningen för att se vad han svarar.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "nej",
+     "min": 1,
+     "max": 2,
+     "ok": 0
+    },
+    {
+     "to": "dans",
+     "min": 3,
+     "max": 4,
+     "ok": 1
+    },
+    {
+     "to": "ger",
+     "min": 5,
+     "max": 9,
+     "ok": 1
+    }
+   ]
+  },
+  "skog_kast": {
+   "tal": "Föraren kör in på den smala vägen. Det är mörkt, och vägen är våt. Kasta tärningen för att se om bussen kommer fram.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "fastnar",
+     "min": 1,
+     "max": 2,
+     "ok": 0
+    },
+    {
+     "to": "skog",
+     "min": 3,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "place": "skog"
+  },
+  "smyg_kast": {
+   "tal": "Föraren tittar bort. Du går sakta mot dörren. Kasta tärningen för att se om han ser dig.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "smyg",
+     "min": 1,
+     "max": 5,
+     "ok": 0
+    },
+    {
+     "to": "smyg_ok",
+     "min": 6,
+     "max": 9,
+     "ok": 1
+    }
+   ]
+  },
+  "smyg_ok": {
+   "tal": "Föraren pratar med en kvinna, och ingen ser dig. Du glider in i bussen och sätter dig längst in. Det går bra, men du känner dig lite dålig.",
+   "next": "inne",
+   "set": [
+    "svart"
+   ]
+  },
+  "katt_kast": {
+   "tal": "Katten sitter djupt under grenarna och är mycket rädd. Du sträcker ut handen. Kasta tärningen för att se om den kommer till dig.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "katt_flyr",
+     "min": 1,
+     "max": 3,
+     "ok": 0
+    },
+    {
+     "to": "katt",
+     "min": 4,
+     "max": 9,
+     "ok": 1
+    },
+    {
+     "to": "katt_super",
+     "nat": 6,
+     "ok": 2
+    }
+   ]
+  },
+  "katt_flyr": {
+   "tal": "Katten blir rädd och springer in i skogen. Du är våt och kall och får gå tillbaka till bussen.",
+   "next": "vanta"
+  },
+  "katt_super": {
+   "tal": "Katten kommer själv och hoppar upp i dina armar. Alla på bussen klappar händerna. Föraren ler stort.",
+   "next": "slut_katt",
+   "set": [
+    "hjalte"
+   ]
   }
- }
+ },
+ "tarningar": true
 }

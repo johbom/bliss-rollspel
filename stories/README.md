@@ -52,3 +52,8 @@ Bara ord som finns i BCI:s ordförråd med svensk glosa får användas. Testerna
 - **Tärning:** en nod med `"tarning": 6` och utan val visar en tärning. Slaget går till den `next`-post där `min <= summa <= max`. `"plus": [{"if": ["flagga"], "v": 1}]` lägger till bonus när villkoret stämmer. Posterna måste täcka 1..sidor (testas).
 - **Dolda poäng:** humörnycklar som börjar med `_` (t.ex. `_snall`) behöver inte vara en person. De syns inte, men kan användas i villkor som `"humör:_snall>=2"`.
 - **`"fri": true`** i `stories/index.json` gör att äventyret alltid är öppet, även före de andra.
+
+## Slumpad text och tärning i alla äventyr
+
+- **`slump`:** `"slump": [[...alternativ], [...alternativ]]` på en nod väljer ett alternativ ur varje grupp när noden nås och lägger dem efter `tal`. Två grupper om tio ger 100 varianter på samma sida (Morfars tal i Julafton).
+- **Tröskel eller skala:** en tärningsnod med två utfall (`min/max`) är klara/inte klara, där tröskeln sätts av var gränsen går (lätt: 3+, svårt: 4–5+). Med tre eller fler utfall blir det en skala. `nat: 1` eller `nat: 6` på ett utfall gäller själva tärningen (katastrof/perfekt).

@@ -119,16 +119,7 @@
    "choices": [
     {
      "tal": "På vilken plats är han?",
-     "go": [
-      {
-       "to": "fagelhjalp",
-       "w": 1
-      },
-      {
-       "to": "fagelfel",
-       "w": 2
-      }
-     ]
+     "go": "fagel_kast"
     },
     {
      "tal": "Du är en dum fågel.",
@@ -170,16 +161,7 @@
    "choices": [
     {
      "tal": "Gå över bron.",
-     "go": [
-      {
-       "to": "bro_ok",
-       "w": 2
-      },
-      {
-       "to": "tjuv1",
-       "w": 1
-      }
-     ]
+     "go": "bro_kast"
     },
     {
      "tal": "Gå tillbaka.",
@@ -215,16 +197,7 @@
     },
     {
      "tal": "Har du sett en hund?",
-     "go": [
-      {
-       "to": "tjuv_vet",
-       "w": 1
-      },
-      {
-       "to": "tjuv_fly",
-       "w": 1
-      }
-     ]
+     "go": "tjuv_kast"
     }
    ]
   },
@@ -262,16 +235,7 @@
     },
     {
      "tal": "Ropa på Ludde.",
-     "go": [
-      {
-       "to": "eko",
-       "w": 2
-      },
-      {
-       "to": "rav1",
-       "w": 1
-      }
-     ]
+     "go": "ropa_skog_kast"
     },
     {
      "tal": "Gå längre in.",
@@ -466,15 +430,34 @@
    ]
   },
   "ropa": {
-   "tal": "Du ropar så högt du kan. Ludde skäller också. Ni lyssnar.",
+   "tal": "Du ropar så högt du kan. Ludde skäller också. Ni lyssnar. Kasta tärningen för att se om någon hör er.",
    "next": [
     {
-     "to": "vakt_hor",
-     "w": 1
+     "to": "ropa_ingen",
+     "min": 1,
+     "max": 4,
+     "ok": 0
     },
     {
-     "to": "ropa_ingen",
-     "w": 2
+     "to": "vakt_hor",
+     "min": 5,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "tarning": 6,
+   "plus": [
+    {
+     "if": [
+      "har:lykta"
+     ],
+     "v": 1
+    },
+    {
+     "if": [
+      "vakttalat"
+     ],
+     "v": 1
     }
    ]
   },
@@ -487,17 +470,22 @@
    "next": "vakt_slut"
   },
   "klattra": {
-   "tal": "Du tar grinden med händerna och klättrar. Den är kall.",
+   "tal": "Du tar grinden med händerna och klättrar. Den är kall. Kasta tärningen för att se hur det går.",
    "next": [
     {
-     "to": "klattra_ok",
-     "w": 1
+     "to": "klattra_fall",
+     "min": 1,
+     "max": 2,
+     "ok": 0
     },
     {
-     "to": "klattra_fall",
-     "w": 1
+     "to": "klattra_ok",
+     "min": 3,
+     "max": 9,
+     "ok": 1
     }
-   ]
+   ],
+   "tarning": 6
   },
   "klattra_ok": {
    "tal": "Du kommer över, men Ludde står där och skäller. Han kan inte klättra. Du måste klättra tillbaka.",
@@ -654,11 +642,11 @@
    "choices": [
     {
      "tal": "Gå åt vänster.",
-     "go": "vilse2"
+     "go": "vag_kast"
     },
     {
      "tal": "Gå åt höger.",
-     "go": "vilse2"
+     "go": "vag_kast"
     },
     {
      "tal": "Gå efter Ludde.",
@@ -687,18 +675,23 @@
    "end": "knasig"
   },
   "vanta_natt": {
-   "tal": "Ni sätter er vid grinden. Det blir kallare. Ludde lägger sig mot dig, och du sitter tyst. Månen går upp över träden.",
+   "tal": "Ni sätter er vid grinden. Det blir kallare. Ludde lägger sig mot dig, och du sitter tyst. Månen går upp över träden. Kasta tärningen för att se vem som kommer först.",
    "place": "grind",
    "next": [
     {
-     "to": "vakt_morgon",
-     "w": 1
+     "to": "rav_natt",
+     "min": 1,
+     "max": 3,
+     "ok": 0
     },
     {
-     "to": "rav_natt",
-     "w": 1
+     "to": "vakt_morgon",
+     "min": 4,
+     "max": 9,
+     "ok": 1
     }
-   ]
+   ],
+   "tarning": 6
   },
   "vakt_morgon": {
    "tal": "När det blir ljust kommer Parkvakten med nycklar. Han tittar på er och skakar på huvudet. Sedan öppnar han grinden. Ni är kalla och trötta, men ni är hemma.",
@@ -734,6 +727,101 @@
    "tal": "Räven tar nyckeln och leder er genom ett hål. Det är en lång väg, men ni kommer hem. Du saknar nyckeln lite, men Ludde är hemma.",
    "end": "vanlig",
    "take": "nyckel"
+  },
+  "fagel_kast": {
+   "who": "fagel",
+   "tal": "Fågeln tänker länge på grenen. Han vill gärna hjälpa, men han glömmer mycket. Kasta tärningen för att se om han minns.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "fagelfel",
+     "min": 1,
+     "max": 3,
+     "ok": 0
+    },
+    {
+     "to": "fagelhjalp",
+     "min": 4,
+     "max": 9,
+     "ok": 1
+    }
+   ]
+  },
+  "bro_kast": {
+   "tal": "Bron är gammal och våt. Den gungar under dina fötter. Kasta tärningen för att se om du kommer över.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "tjuv1",
+     "min": 1,
+     "max": 2,
+     "ok": 0
+    },
+    {
+     "to": "bro_ok",
+     "min": 3,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "place": "bro"
+  },
+  "tjuv_kast": {
+   "who": "tjuv",
+   "tal": "Främlingen tänker och tittar i mörkret. Kasta tärningen för att se om han minns.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "tjuv_fly",
+     "min": 1,
+     "max": 3,
+     "ok": 0
+    },
+    {
+     "to": "tjuv_vet",
+     "min": 4,
+     "max": 9,
+     "ok": 1
+    }
+   ]
+  },
+  "ropa_skog_kast": {
+   "tal": "Du ropar högt i skogen. Allt är tyst en stund. Kasta tärningen för att se vem som svarar.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "eko",
+     "min": 1,
+     "max": 4,
+     "ok": 0
+    },
+    {
+     "to": "rav1",
+     "min": 5,
+     "max": 9,
+     "ok": 1
+    }
+   ],
+   "place": "skog"
+  },
+  "vag_kast": {
+   "tal": "Ni väljer en väg och går. Träden lyser, men alla träd ser lika ut. Kasta tärningen för att se om ni hittar ut.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "vilse2",
+     "min": 1,
+     "max": 3,
+     "ok": 0
+    },
+    {
+     "to": "slut_tradgard",
+     "min": 4,
+     "max": 9,
+     "ok": 1
+    }
+   ]
   }
- }
+ },
+ "tarningar": true
 }
