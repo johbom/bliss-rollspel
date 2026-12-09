@@ -66,16 +66,22 @@ const dieSVG = (n, px = 44) => `<svg class="die" viewBox="0 0 10 10" width="${px
 
 // ---------------------------------------------------------------- tal
 const CAN_SPEAK = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-function speak(text) {
+// Uttal: talsyntesen läser en del namn fel (Sam blir "sem"), så de skrivs om för uppläsning
+const PRON = [[/\bSam\b/g, 'Samm']];
+const pron = (t) => PRON.reduce((s, [re, to]) => s.replace(re, to), t);
+let holdHover = false, speakId = 0;   // medan huvudmeningen läses upp ska pekning på val inte avbryta den
+function speak(text, main = false) {
   if (!CAN_SPEAK || !text) return;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
+  const id = ++speakId; holdHover = main;
+  const u = new SpeechSynthesisUtterance(pron(text));
   u.lang = 'sv-SE'; u.rate = 0.95;
   const v = speechSynthesis.getVoices().find((x) => /^sv/i.test(x.lang));
   if (v) u.voice = v;
+  if (main) { const done = () => { if (id === speakId) holdHover = false; }; u.onend = done; u.onerror = done; setTimeout(done, 25000); }
   speechSynthesis.speak(u);
 }
-const autoSpeak = (text) => { if (P.set.speak) speak(text); };
+const autoSpeak = (text) => { if (P.set.speak) speak(text, true); };
 
 // ---------------------------------------------------------------- äventyren
 let INDEX = [], STORIES = {}, story = null, state = null, view = null;
@@ -232,9 +238,10 @@ function showRoll() {
 // ---------------------------------------------------------------- händelser
 /** Uppläsning när man pekar på (eller tabbar till) ett val eller ett äventyr, om uppläsning är på. */
 function hoverSpeak(e) {
-  if (!P.set.speak || !CAN_SPEAK) return;
-  const b = e.target.closest('.choice, .story:not(.locked)'); if (!b || (e.relatedTarget && b.contains(e.relatedTarget))) return;
-  if (b.dataset.choice != null) { const c = view && view.choices.find((x) => x.i === +b.dataset.choice); if (c) speak(plain(c)); }
+  if (!P.set.speak || !CAN_SPEAK || holdHover) return;
+  const b = e.target.closest('.choice, .story:not(.locked), .bubble'); if (!b || (e.relatedTarget && b.contains(e.relatedTarget))) return;
+  if (b.classList.contains('bubble')) { if (view) speak(plain(view)); }
+  else if (b.dataset.choice != null) { const c = view && view.choices.find((x) => x.i === +b.dataset.choice); if (c) speak(plain(c)); }
   else if (b.dataset.story) { const st = STORIES[b.dataset.story]; speak(`${st.title}. ${st.intro || ''}`); }
 }
 app.addEventListener('mouseover', hoverSpeak);
