@@ -85,7 +85,7 @@
       const total = roll + bonus;
       const opts = (n.next || []).filter((o) => allOk(state, o.if));
       // "nat" = slaget på själva tärningen (ofta 1 eller högsta): går före summan
-      const hit = opts.find((o) => o.nat === roll) || opts.find((o) => o.nat === undefined && total >= (o.min ?? 1) && total <= (o.max ?? 99)) || (n.next || []).filter((o) => o.nat === undefined).slice(-1)[0];
+      const hit = opts.find((o) => o.nat === roll) || opts.find((o) => o.nat === undefined && total >= (o.min ?? 1) && total <= (o.max ?? 99)) || (() => { const r = (n.next || []).filter((o) => o.nat === undefined); return total < (r[0].min ?? 1) ? r[0] : r[r.length - 1]; })();
       state.steps++;
       enter(story, state, hit.to);
       state.kast = { roll, bonus, total, sides: n.tarning, ok: hit.ok === undefined ? null : +hit.ok };   // ok: 2 perfekt, 1 lyckat, 0 misslyckat, -1 totalt misslyckat

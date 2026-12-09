@@ -201,8 +201,11 @@ function render(first, quiet) {
   if (!first) (app.querySelector('.choice, .go, .end .primary') || app).focus({ preventScroll: false });
   else { window.scrollTo(0, 0); app.focus({ preventScroll: true }); }
 }
-function choose(i) {
-  view = RollspelStory.choose(story, state, i);
+let pending = null;   // nästa sida efter ett tärningsslag, visas när spelaren trycker Fortsätt
+function choose(i) { settle(RollspelStory.choose(story, state, i)); }
+function settle(nv) {
+  pending = null;
+  view = nv;
   for (const k of Object.keys(state.keep)) P.keep[k] = true;
   if (view.end) {
     const d = P.done[story.id] || (P.done[story.id] = { ends: {} });
@@ -213,6 +216,18 @@ function choose(i) {
   render();
 }
 function next() { choose(0); }
+/** Slaget är gjort: stanna kvar på sidan och visa vad det blev. Nästa sida visas först efter Fortsätt. */
+function showRoll() {
+  const nv = RollspelStory.choose(story, state, 0), k = nv.kast;
+  pending = nv;
+  const cls = k.ok === null ? '' : k.ok > 0 ? ' ok' : ' nok', big = k.ok !== null && (k.ok > 1 || k.ok < 0) ? ' stor' : '';
+  const lab = k.ok === null ? `Du slog ${k.total}` : KAST[k.ok][0];
+  const box = app.querySelector('.actions'); if (!box) return settle(nv);
+  box.innerHTML = `<div class="rolled kast${cls}${big}" role="status">${dieSVG(k.roll, 44)}${k.bonus ? `<b>+${k.bonus}</b><b>= ${k.total}</b>` : ''}<b class="res">${lab}</b></div>
+    <button type="button" class="primary go" data-act="next" aria-label="Fortsätt">${instr('fortsätta', 'Fortsätt', { scale: 0.75, bare: true })}</button>`;
+  $('sr').textContent = `Tärningen visade ${k.roll}${k.bonus ? ' plus ' + k.bonus + ' är ' + k.total : ''}. ${k.ok === null ? '' : KAST[k.ok][1]}`;
+  box.querySelector('.go').focus({ preventScroll: true });
+}
 
 // ---------------------------------------------------------------- händelser
 app.addEventListener('click', (e) => {
@@ -222,7 +237,8 @@ app.addEventListener('click', (e) => {
   if (b.dataset.act === 'again') return play();
   if (b.dataset.act === 'start') return play();
   if (b.dataset.act === 'next') {
-    if (view && view.tarning) { const d = b.querySelector('.die-wrap'); b.disabled = true; let n = 0; const t = setInterval(() => { d.innerHTML = dieSVG(1 + Math.floor(Math.random() * 6), 46); if (++n > 7) { clearInterval(t); next(); } }, 80); return; }
+    if (pending) return settle(pending);
+    if (view && view.tarning) { const d = b.querySelector('.die-wrap'); b.disabled = true; let n = 0; const t = setInterval(() => { d.innerHTML = dieSVG(1 + Math.floor(Math.random() * 6), 46); if (++n > 7) { clearInterval(t); showRoll(); } }, 80); return; }
     return next();
   }
   if (b.dataset.choice != null) return choose(+b.dataset.choice);

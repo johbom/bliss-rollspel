@@ -677,23 +677,64 @@
    "choices": [
     {
      "tal": "Gul krydda.",
-     "go": "bak2",
+     "go": "bak1b",
      "set": [
       "saffran"
      ]
     },
     {
      "tal": "Russin och socker.",
-     "go": "bak2",
+     "go": "bak1b",
      "set": [
       "klassisk"
      ]
     },
     {
      "tal": "Choklad och socker.",
-     "go": "bak2",
+     "go": "bak1b",
      "set": [
       "choklad"
+     ]
+    },
+    {
+     "tal": "Mycket mer socker.",
+     "go": "bak1b",
+     "set": [
+      "sockerchock"
+     ]
+    },
+    {
+     "tal": "Salt, för smaken.",
+     "go": "bak1b",
+     "set": [
+      "salt"
+     ]
+    }
+   ]
+  },
+  "bak1b": {
+   "who": "morfar",
+   "tal": "Degen ska vila och bli stor. Hur länge får den vila?",
+   "choices": [
+    {
+     "tal": "Två timmar, som Morfar säger.",
+     "go": "bak2",
+     "set": [
+      "jast_bra"
+     ]
+    },
+    {
+     "tal": "Bara en kvart.",
+     "go": "bak2",
+     "set": [
+      "kort_jasning"
+     ]
+    },
+    {
+     "tal": "Ingen vila alls.",
+     "go": "bak2",
+     "set": [
+      "ingen_jast"
      ]
     }
    ]
@@ -704,32 +745,67 @@
    "choices": [
     {
      "tal": "Katter, som alltid.",
-     "go": "bak3",
+     "go": "bak2c",
      "set": [
       "katt_form"
      ]
     },
     {
      "tal": "Små hjärtan.",
-     "go": "bak3",
+     "go": "bak2c",
      "set": [
       "hjarta_form"
      ]
     },
     {
      "tal": "Hjälp Morfar.",
-     "go": "bak3",
+     "go": "bak2c",
      "set": [
       "hjalpte"
      ],
      "mood": {
       "morfar": 1
      }
+    },
+    {
+     "tal": "Stora som tallrikar.",
+     "go": "bak2c",
+     "set": [
+      "stor_form"
+     ]
+    }
+   ]
+  },
+  "bak2c": {
+   "who": "morfar",
+   "tal": "Nu ska bullarna in i ugnen. Hur varm ska den vara?",
+   "place": "kök",
+   "choices": [
+    {
+     "tal": "Mycket het, så går det fort.",
+     "go": "bak3",
+     "set": [
+      "het_ugn"
+     ]
+    },
+    {
+     "tal": "Lagom varm.",
+     "go": "bak3",
+     "set": [
+      "lagom_ugn"
+     ]
+    },
+    {
+     "tal": "Vänta med ugnen en stund.",
+     "go": "bak3",
+     "set": [
+      "torr"
+     ]
     }
    ]
   },
   "bak3": {
-   "tal": "Bullarna ligger i ugnen. Ugnen är varm. Nu gäller det. Kasta tärningen för att se hur det går.",
+   "tal": "Bullarna ligger i ugnen. Nu gäller det. Kasta tärningen för att se hur det går.",
    "tarning": 6,
    "next": [
     {
@@ -774,6 +850,60 @@
       "hjalpte"
      ],
      "v": 1
+    },
+    {
+     "if": [
+      "jast_bra"
+     ],
+     "v": 1
+    },
+    {
+     "if": [
+      "lagom_ugn"
+     ],
+     "v": 1
+    },
+    {
+     "if": [
+      "salt"
+     ],
+     "v": -3
+    },
+    {
+     "if": [
+      "ingen_jast"
+     ],
+     "v": -2
+    },
+    {
+     "if": [
+      "kort_jasning"
+     ],
+     "v": -1
+    },
+    {
+     "if": [
+      "het_ugn"
+     ],
+     "v": -1
+    },
+    {
+     "if": [
+      "sockerchock"
+     ],
+     "v": -1
+    },
+    {
+     "if": [
+      "stor_form"
+     ],
+     "v": -1
+    },
+    {
+     "if": [
+      "torr"
+     ],
+     "v": -1
     }
    ]
   },
@@ -1989,29 +2119,795 @@
   },
   "middag_mork": {
    "tal": "Granen står mörk i hörnet, för lamporna fungerar inte. Siri säger inget. Morfar försöker prata om bullarna, men alla tittar på granen. Det blir en tyst middag.",
-   "next": "middag2",
+   "next": [
+    {
+     "to": "tal_a0",
+     "w": 1
+    },
+    {
+     "to": "tal_a1",
+     "w": 1
+    },
+    {
+     "to": "tal_a2",
+     "w": 1
+    },
+    {
+     "to": "tal_a3",
+     "w": 1
+    },
+    {
+     "to": "tal_a4",
+     "w": 1
+    },
+    {
+     "to": "tal_a5",
+     "w": 1
+    },
+    {
+     "to": "tal_a6",
+     "w": 1
+    },
+    {
+     "to": "tal_a7",
+     "w": 1
+    },
+    {
+     "to": "tal_a8",
+     "w": 1
+    },
+    {
+     "to": "tal_a9",
+     "w": 1
+    }
+   ],
    "mood": {
     "siri": -1
    }
   },
   "middag_super": {
    "tal": "Alla vill ha fler av bullarna. Morfar tar fyra, Siri tar tre. Till och med Rolf ringer och frågar efter receptet. Det blir en glad och högljudd middag.",
-   "next": "middag2"
+   "next": [
+    {
+     "to": "tal_a0",
+     "w": 1
+    },
+    {
+     "to": "tal_a1",
+     "w": 1
+    },
+    {
+     "to": "tal_a2",
+     "w": 1
+    },
+    {
+     "to": "tal_a3",
+     "w": 1
+    },
+    {
+     "to": "tal_a4",
+     "w": 1
+    },
+    {
+     "to": "tal_a5",
+     "w": 1
+    },
+    {
+     "to": "tal_a6",
+     "w": 1
+    },
+    {
+     "to": "tal_a7",
+     "w": 1
+    },
+    {
+     "to": "tal_a8",
+     "w": 1
+    },
+    {
+     "to": "tal_a9",
+     "w": 1
+    }
+   ]
   },
   "middag_oatbar": {
    "tal": "Ingen vill ha bullar i år. Morfar äter en bit och säger att den är bra. Hans ansikte säger något annat. Alla skrattar ändå.",
-   "next": "middag2"
+   "next": [
+    {
+     "to": "tal_a0",
+     "w": 1
+    },
+    {
+     "to": "tal_a1",
+     "w": 1
+    },
+    {
+     "to": "tal_a2",
+     "w": 1
+    },
+    {
+     "to": "tal_a3",
+     "w": 1
+    },
+    {
+     "to": "tal_a4",
+     "w": 1
+    },
+    {
+     "to": "tal_a5",
+     "w": 1
+    },
+    {
+     "to": "tal_a6",
+     "w": 1
+    },
+    {
+     "to": "tal_a7",
+     "w": 1
+    },
+    {
+     "to": "tal_a8",
+     "w": 1
+    },
+    {
+     "to": "tal_a9",
+     "w": 1
+    }
+   ]
   },
   "middag_bullar": {
    "tal": "Morfar tackar för bullarna. Han säger att de är de bästa han någonsin har ätit. Alla tittar på dig. Du blir röd.",
-   "next": "middag2"
+   "next": [
+    {
+     "to": "tal_a0",
+     "w": 1
+    },
+    {
+     "to": "tal_a1",
+     "w": 1
+    },
+    {
+     "to": "tal_a2",
+     "w": 1
+    },
+    {
+     "to": "tal_a3",
+     "w": 1
+    },
+    {
+     "to": "tal_a4",
+     "w": 1
+    },
+    {
+     "to": "tal_a5",
+     "w": 1
+    },
+    {
+     "to": "tal_a6",
+     "w": 1
+    },
+    {
+     "to": "tal_a7",
+     "w": 1
+    },
+    {
+     "to": "tal_a8",
+     "w": 1
+    },
+    {
+     "to": "tal_a9",
+     "w": 1
+    }
+   ]
   },
   "middag_bran": {
    "tal": "Morfar tackar för bullarna, men han säger att de var{vara} bruna. Alla skrattar. Det är fint ändå.",
-   "next": "middag2"
+   "next": [
+    {
+     "to": "tal_a0",
+     "w": 1
+    },
+    {
+     "to": "tal_a1",
+     "w": 1
+    },
+    {
+     "to": "tal_a2",
+     "w": 1
+    },
+    {
+     "to": "tal_a3",
+     "w": 1
+    },
+    {
+     "to": "tal_a4",
+     "w": 1
+    },
+    {
+     "to": "tal_a5",
+     "w": 1
+    },
+    {
+     "to": "tal_a6",
+     "w": 1
+    },
+    {
+     "to": "tal_a7",
+     "w": 1
+    },
+    {
+     "to": "tal_a8",
+     "w": 1
+    },
+    {
+     "to": "tal_a9",
+     "w": 1
+    }
+   ]
   },
   "middag_vanlig": {
    "tal": "Morfar tackar för bullarna, granen och tidningen. Han ler. Det är en fin kväll.",
+   "next": [
+    {
+     "to": "tal_a0",
+     "w": 1
+    },
+    {
+     "to": "tal_a1",
+     "w": 1
+    },
+    {
+     "to": "tal_a2",
+     "w": 1
+    },
+    {
+     "to": "tal_a3",
+     "w": 1
+    },
+    {
+     "to": "tal_a4",
+     "w": 1
+    },
+    {
+     "to": "tal_a5",
+     "w": 1
+    },
+    {
+     "to": "tal_a6",
+     "w": 1
+    },
+    {
+     "to": "tal_a7",
+     "w": 1
+    },
+    {
+     "to": "tal_a8",
+     "w": 1
+    },
+    {
+     "to": "tal_a9",
+     "w": 1
+    }
+   ]
+  },
+  "tal_a0": {
+   "who": "morfar",
+   "tal": "Kära alla! Jag vill tacka för i år.",
+   "place": "kök",
+   "next": [
+    {
+     "to": "tal_b0",
+     "w": 1
+    },
+    {
+     "to": "tal_b1",
+     "w": 1
+    },
+    {
+     "to": "tal_b2",
+     "w": 1
+    },
+    {
+     "to": "tal_b3",
+     "w": 1
+    },
+    {
+     "to": "tal_b4",
+     "w": 1
+    },
+    {
+     "to": "tal_b5",
+     "w": 1
+    },
+    {
+     "to": "tal_b6",
+     "w": 1
+    },
+    {
+     "to": "tal_b7",
+     "w": 1
+    },
+    {
+     "to": "tal_b8",
+     "w": 1
+    },
+    {
+     "to": "tal_b9",
+     "w": 1
+    }
+   ]
+  },
+  "tal_a1": {
+   "who": "morfar",
+   "tal": "Tystnad, tack! Jag har något att säga.",
+   "place": "kök",
+   "next": [
+    {
+     "to": "tal_b0",
+     "w": 1
+    },
+    {
+     "to": "tal_b1",
+     "w": 1
+    },
+    {
+     "to": "tal_b2",
+     "w": 1
+    },
+    {
+     "to": "tal_b3",
+     "w": 1
+    },
+    {
+     "to": "tal_b4",
+     "w": 1
+    },
+    {
+     "to": "tal_b5",
+     "w": 1
+    },
+    {
+     "to": "tal_b6",
+     "w": 1
+    },
+    {
+     "to": "tal_b7",
+     "w": 1
+    },
+    {
+     "to": "tal_b8",
+     "w": 1
+    },
+    {
+     "to": "tal_b9",
+     "w": 1
+    }
+   ]
+  },
+  "tal_a2": {
+   "who": "morfar",
+   "tal": "Jag har tänkt länge på vad jag ska säga.",
+   "place": "kök",
+   "next": [
+    {
+     "to": "tal_b0",
+     "w": 1
+    },
+    {
+     "to": "tal_b1",
+     "w": 1
+    },
+    {
+     "to": "tal_b2",
+     "w": 1
+    },
+    {
+     "to": "tal_b3",
+     "w": 1
+    },
+    {
+     "to": "tal_b4",
+     "w": 1
+    },
+    {
+     "to": "tal_b5",
+     "w": 1
+    },
+    {
+     "to": "tal_b6",
+     "w": 1
+    },
+    {
+     "to": "tal_b7",
+     "w": 1
+    },
+    {
+     "to": "tal_b8",
+     "w": 1
+    },
+    {
+     "to": "tal_b9",
+     "w": 1
+    }
+   ]
+  },
+  "tal_a3": {
+   "who": "morfar",
+   "tal": "Mina kära! Det är en fin kväll.",
+   "place": "kök",
+   "next": [
+    {
+     "to": "tal_b0",
+     "w": 1
+    },
+    {
+     "to": "tal_b1",
+     "w": 1
+    },
+    {
+     "to": "tal_b2",
+     "w": 1
+    },
+    {
+     "to": "tal_b3",
+     "w": 1
+    },
+    {
+     "to": "tal_b4",
+     "w": 1
+    },
+    {
+     "to": "tal_b5",
+     "w": 1
+    },
+    {
+     "to": "tal_b6",
+     "w": 1
+    },
+    {
+     "to": "tal_b7",
+     "w": 1
+    },
+    {
+     "to": "tal_b8",
+     "w": 1
+    },
+    {
+     "to": "tal_b9",
+     "w": 1
+    }
+   ]
+  },
+  "tal_a4": {
+   "who": "morfar",
+   "tal": "Jag har skrivit ett långt tal. Jag hittar det inte.",
+   "place": "kök",
+   "next": [
+    {
+     "to": "tal_b0",
+     "w": 1
+    },
+    {
+     "to": "tal_b1",
+     "w": 1
+    },
+    {
+     "to": "tal_b2",
+     "w": 1
+    },
+    {
+     "to": "tal_b3",
+     "w": 1
+    },
+    {
+     "to": "tal_b4",
+     "w": 1
+    },
+    {
+     "to": "tal_b5",
+     "w": 1
+    },
+    {
+     "to": "tal_b6",
+     "w": 1
+    },
+    {
+     "to": "tal_b7",
+     "w": 1
+    },
+    {
+     "to": "tal_b8",
+     "w": 1
+    },
+    {
+     "to": "tal_b9",
+     "w": 1
+    }
+   ]
+  },
+  "tal_a5": {
+   "who": "morfar",
+   "tal": "Först vill jag tacka för maten.",
+   "place": "kök",
+   "next": [
+    {
+     "to": "tal_b0",
+     "w": 1
+    },
+    {
+     "to": "tal_b1",
+     "w": 1
+    },
+    {
+     "to": "tal_b2",
+     "w": 1
+    },
+    {
+     "to": "tal_b3",
+     "w": 1
+    },
+    {
+     "to": "tal_b4",
+     "w": 1
+    },
+    {
+     "to": "tal_b5",
+     "w": 1
+    },
+    {
+     "to": "tal_b6",
+     "w": 1
+    },
+    {
+     "to": "tal_b7",
+     "w": 1
+    },
+    {
+     "to": "tal_b8",
+     "w": 1
+    },
+    {
+     "to": "tal_b9",
+     "w": 1
+    }
+   ]
+  },
+  "tal_a6": {
+   "who": "morfar",
+   "tal": "Det här är den bästa julen på länge, tror jag.",
+   "place": "kök",
+   "next": [
+    {
+     "to": "tal_b0",
+     "w": 1
+    },
+    {
+     "to": "tal_b1",
+     "w": 1
+    },
+    {
+     "to": "tal_b2",
+     "w": 1
+    },
+    {
+     "to": "tal_b3",
+     "w": 1
+    },
+    {
+     "to": "tal_b4",
+     "w": 1
+    },
+    {
+     "to": "tal_b5",
+     "w": 1
+    },
+    {
+     "to": "tal_b6",
+     "w": 1
+    },
+    {
+     "to": "tal_b7",
+     "w": 1
+    },
+    {
+     "to": "tal_b8",
+     "w": 1
+    },
+    {
+     "to": "tal_b9",
+     "w": 1
+    }
+   ]
+  },
+  "tal_a7": {
+   "who": "morfar",
+   "tal": "Jag är gammal nu, men jag minns allt. Nästan.",
+   "place": "kök",
+   "next": [
+    {
+     "to": "tal_b0",
+     "w": 1
+    },
+    {
+     "to": "tal_b1",
+     "w": 1
+    },
+    {
+     "to": "tal_b2",
+     "w": 1
+    },
+    {
+     "to": "tal_b3",
+     "w": 1
+    },
+    {
+     "to": "tal_b4",
+     "w": 1
+    },
+    {
+     "to": "tal_b5",
+     "w": 1
+    },
+    {
+     "to": "tal_b6",
+     "w": 1
+    },
+    {
+     "to": "tal_b7",
+     "w": 1
+    },
+    {
+     "to": "tal_b8",
+     "w": 1
+    },
+    {
+     "to": "tal_b9",
+     "w": 1
+    }
+   ]
+  },
+  "tal_a8": {
+   "who": "morfar",
+   "tal": "Skål, mina vänner! Eller vänta, jag har inte börjat.",
+   "place": "kök",
+   "next": [
+    {
+     "to": "tal_b0",
+     "w": 1
+    },
+    {
+     "to": "tal_b1",
+     "w": 1
+    },
+    {
+     "to": "tal_b2",
+     "w": 1
+    },
+    {
+     "to": "tal_b3",
+     "w": 1
+    },
+    {
+     "to": "tal_b4",
+     "w": 1
+    },
+    {
+     "to": "tal_b5",
+     "w": 1
+    },
+    {
+     "to": "tal_b6",
+     "w": 1
+    },
+    {
+     "to": "tal_b7",
+     "w": 1
+    },
+    {
+     "to": "tal_b8",
+     "w": 1
+    },
+    {
+     "to": "tal_b9",
+     "w": 1
+    }
+   ]
+  },
+  "tal_a9": {
+   "who": "morfar",
+   "tal": "Jag står här med glaset och glömmer vad jag ska säga.",
+   "place": "kök",
+   "next": [
+    {
+     "to": "tal_b0",
+     "w": 1
+    },
+    {
+     "to": "tal_b1",
+     "w": 1
+    },
+    {
+     "to": "tal_b2",
+     "w": 1
+    },
+    {
+     "to": "tal_b3",
+     "w": 1
+    },
+    {
+     "to": "tal_b4",
+     "w": 1
+    },
+    {
+     "to": "tal_b5",
+     "w": 1
+    },
+    {
+     "to": "tal_b6",
+     "w": 1
+    },
+    {
+     "to": "tal_b7",
+     "w": 1
+    },
+    {
+     "to": "tal_b8",
+     "w": 1
+    },
+    {
+     "to": "tal_b9",
+     "w": 1
+    }
+   ]
+  },
+  "tal_b0": {
+   "who": "morfar",
+   "tal": "Och förresten, jag har köpt en kamel. Nej, jag skojar.",
+   "next": "middag2"
+  },
+  "tal_b1": {
+   "who": "morfar",
+   "tal": "Jag har aldrig sagt det förut, men jag kan inte simma.",
+   "next": "middag2"
+  },
+  "tal_b2": {
+   "who": "morfar",
+   "tal": "Jag tycker att alla ska dansa efter maten.",
+   "next": "middag2"
+  },
+  "tal_b3": {
+   "who": "morfar",
+   "tal": "Jag har ett paket i förrådet. Den som hittar det får det.",
+   "next": "middag2"
+  },
+  "tal_b4": {
+   "who": "morfar",
+   "tal": "När jag var{vara} ung åkte jag skidor till skolan. I juli.",
+   "next": "middag2"
+  },
+  "tal_b5": {
+   "who": "morfar",
+   "tal": "Nu ska vi alla sjunga en julsång, och jag börjar. Falskt.",
+   "next": "middag2"
+  },
+  "tal_b6": {
+   "who": "morfar",
+   "tal": "Jag har tappat mina glasögon. Ingen får skratta.",
+   "next": "middag2"
+  },
+  "tal_b7": {
+   "who": "morfar",
+   "tal": "Jag har en hemlighet: jag tycker inte om maten i dag. Nej, jag skojar.",
+   "next": "middag2"
+  },
+  "tal_b8": {
+   "who": "morfar",
+   "tal": "Nästa år ska jag slå Rolf i schack.",
+   "next": "middag2"
+  },
+  "tal_b9": {
+   "who": "morfar",
+   "tal": "Nästa år vill jag att alla har mössa på sig.",
    "next": "middag2"
   },
   "middag2": {
