@@ -46,8 +46,38 @@
    "typ": "oberäknelig"
   }
  },
- "start": "start",
+ "byt": {
+  "flag": "som_siri",
+  "ersatt": {
+   "Siri": "Kim"
+  },
+  "chars": {
+   "siri": {
+    "name": "Kim",
+    "sym": "syster",
+    "roll": "din syster, snabb och bra",
+    "typ": "trygg"
+   }
+  }
+ },
+ "start": "val",
  "nodes": {
+  "val": {
+   "tal": "Julafton börjar. Vem är du i dag?",
+   "choices": [
+    {
+     "tal": "Jag är jag själv.",
+     "go": "start"
+    },
+    {
+     "tal": "Jag är Siri.",
+     "go": "start",
+     "set": [
+      "som_siri"
+     ]
+    }
+   ]
+  },
   "start": {
    "tal": "Det är julafton, och det regnar. Du står vid fönstret med en kopp kaffe och hoppas på snö. Gatan är grå och våt.",
    "place": "hem",

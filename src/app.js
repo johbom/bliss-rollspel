@@ -31,11 +31,14 @@ function applyText() { document.documentElement.style.setProperty('--tpx', TPX[P
 /** En replik: en lista med ord/symbol-id (say), vanlig svenska (tal, ritas ord för ord) eller ett objekt med någon av dem. */
 function items(src) {
   if (Array.isArray(src)) return src.map((t) => lex.find(t)).filter(Boolean);
-  if (typeof src === 'string') return lex.line(src, nameMap()).items;
-  return src.say ? items(src.say) : lex.line(src.tal, nameMap()).items;
+  if (typeof src === 'string') return lex.line(swap(src), nameMap()).items;
+  return src.say ? items(src.say) : lex.line(swap(src.tal), nameMap()).items;
 }
 /** Personernas namn → deras symbol, så att "Misse" ritas som katten med namnet under. */
-const nameMap = () => { const m = {}; if (story) for (const c of Object.values(story.chars || {})) m[c.name] = c.sym; return m; };
+const alias = () => (story && story.byt && state && state.flags && state.flags[story.byt.flag] ? story.byt : null);
+const CHAR = (k) => { const a = alias(); return (a && a.chars && a.chars[k]) || (story && story.chars[k]); };
+const swap = (t) => { const a = alias(); if (!a) return t; let o = t; for (const [f, to] of Object.entries(a.ersatt)) o = o.replace(new RegExp('\\b' + f + '\\b', 'g'), to); return o; };
+const nameMap = () => { const m = {}; if (story) for (const k of Object.keys(story.chars || {})) { const c = CHAR(k); m[c.name] = c.sym; } return m; };
 const clean = (t) => String(t || '').replace(/\{[^}]*\}/g, '');
 function sentence(src, { scale = 1, labels = P.set.text } = {}) {
   return meningSVG(items(src), { unit: SIZE[P.set.size] * scale * FIT, labels, font: TPX[P.set.tsize] * (FIT > 0.45 ? 1 : 0.8) });
@@ -53,7 +56,7 @@ function fillBliss(root = document) {
     if (el.tagName === 'BUTTON') el.setAttribute('aria-label', el.dataset.sv);
   }
 }
-const plain = (src) => (Array.isArray(src) ? src.join(' ').replace(/ ([?!.])/g, '$1') : clean(typeof src === 'string' ? src : src.tal || (src.say || []).join(' ')));
+const plain = (src) => swap(Array.isArray(src) ? src.join(' ').replace(/ ([?!.])/g, '$1') : clean(typeof src === 'string' ? src : src.tal || (src.say || []).join(' ')));
 
 // ---------------------------------------------------------------- tärning
 const PIPS = { 1: [[5, 5]], 2: [[2.5, 2.5], [7.5, 7.5]], 3: [[2.5, 2.5], [5, 5], [7.5, 7.5]], 4: [[2.5, 2.5], [7.5, 2.5], [2.5, 7.5], [7.5, 7.5]],
@@ -155,10 +158,10 @@ function play() {
 }
 function paint() {
   app.style.setProperty('--fit', Math.max(FIT, 0.35));
-  const v = view, ch = v.who ? story.chars[v.who] : null;
+  const v = view, ch = v.who ? CHAR(v.who) : null;
   const known = Object.keys(story.chars).filter((k) => k in state.mood || k === v.who);
   const moods = known.map((k) => {
-    const m = state.mood[k] || 0, c = story.chars[k];
+    const m = state.mood[k] || 0, c = CHAR(k);
     return `<span class="mood" title="${esc(c.name)}">${sym1(c.sym, 0.55)}${m ? sym1(m > 0 ? 'glad' : 'ledsen', 0.55) : ''}<span class="sr-only">${esc(c.name)}: ${m > 0 ? 'glad' : m < 0 ? 'ledsen' : 'vanlig'}</span></span>`;
   }).join('');
   const inv = state.items.map((it) => `<span class="item" title="${esc(it)}">${sym1(it, 1)}</span>`).join('');
@@ -186,7 +189,7 @@ function paint() {
     ${choices}</div>`;
 }
 function render(first, quiet) {
-  const v = view, ch = v.who ? story.chars[v.who] : null, text = plain(v);
+  const v = view, ch = v.who ? CHAR(v.who) : null, text = plain(v);
   document.body.classList.add('playing'); document.body.classList.remove('tight', 'is-intro');
   FIT = 1; paint();
   const over = () => document.documentElement.scrollHeight > window.innerHeight + 1;
