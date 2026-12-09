@@ -10,15 +10,15 @@
  "intro": "Bullar ska bakas, granen ska klädas och någon har glömt julklapparna. Och kommer det någon snö?",
  "bakgrund": [
   "Det är julafton. Du är hemma hos din morfar, och hela familjen kommer i kväll. Mycket är inte klart, och det regnar ute i stället för att snöa.",
-  "Din syster Siri har skrivit en lång lista. Där står bullar, gran, tidning och klappar. Morfar hjälper till, fast han glömmer saker.",
+  "Ditt syskon Siri har skrivit en lång lista. Där står bullar, gran, tidning och klappar. Morfar hjälper till, fast han glömmer saker.",
   "I huset bredvid bor Rolf. Han är ofta sur men inte alltid. I kiosken längre bort sitter Greta och säljer tidningar.",
   "Du har en önskan till jul. Ingen vet vilken. Kanske får du den, kanske inte. Det är upp till dig."
  ],
  "chars": {
   "siri": {
    "name": "Siri",
-   "sym": "syster",
-   "roll": "din syster, snabb och bra",
+   "sym": "syskon",
+   "roll": "du eller ditt syskon",
    "typ": "trygg"
   },
   "morfar": {
@@ -41,8 +41,8 @@
   },
   "gerard": {
    "name": "Gerard",
-   "sym": "man",
-   "roll": "du, i den här berättelsen",
+   "sym": "syskon",
+   "roll": "du eller ditt syskon",
    "typ": "trygg"
   },
   "tomte": {
@@ -55,13 +55,13 @@
  "byt": {
   "flag": "som_siri",
   "ersatt": {
-   "Siri": "Kim"
+   "Siri": "Gerard"
   },
   "chars": {
    "siri": {
-    "name": "Kim",
-    "sym": "syster",
-    "roll": "din syster, snabb och bra",
+    "name": "Gerard",
+    "sym": "syskon",
+    "roll": "ditt syskon, snabb och bra",
     "typ": "trygg"
    }
   }
@@ -661,7 +661,7 @@
    }
   },
   "slarv": {
-   "tal": "Det räcker nu. Du lämnar listan och sätter dig. Siri tittar på dig. Hon säger inget, men hon ser trött ut.",
+   "tal": "Det räcker nu. Du lämnar listan och sätter dig. Siri tittar på dig. Siri säger inget, men ser trött ut.",
    "next": "kvall0",
    "mood": {
     "_snall": -1
@@ -824,7 +824,7 @@
    }
   },
   "bak_bra": {
-   "tal": "Bullarna kommer ut mjuka och fina. Det luktar fint i hela huset. Siri kommer och tar en bit, och hon säger ingenting. Det är ett bra tecken.",
+   "tal": "Bullarna kommer ut mjuka och fina. Det luktar fint i hela huset. Siri kommer och tar en bit och säger ingenting. Det är ett bra tecken.",
    "next": [
     {
      "to": "kvall0",
@@ -917,7 +917,7 @@
   },
   "gran1": {
    "who": "siri",
-   "tal": "Siri har släpat in en stor gran. Den står i en hink mitt i rummet. Hon tittar på dig. Hur ska den se ut?",
+   "tal": "Siri har släpat in en stor gran. Den står i en hink mitt i rummet. Siri tittar på dig. Hur ska den se ut?",
    "place": "hem",
    "choices": [
     {
@@ -1030,7 +1030,7 @@
   },
   "gran2": {
    "who": "siri",
-   "tal": "Nu är det toppen. Siri håller i en stege, och hon frågar vad som ska sitta på toppen.",
+   "tal": "Nu är det toppen. Siri håller i en stege och frågar vad som ska sitta på toppen.",
    "choices": [
     {
      "tal": "En stor stjärna.",
@@ -1268,7 +1268,7 @@
    "next": "tid_ingen"
   },
   "tid_ingen": {
-   "tal": "Du går hem i regnet utan tidning. Siri får veta det, och hon säger inget. Granen och bullarna väntar.",
+   "tal": "Du går hem i regnet utan tidning. Siri får veta det och säger inget. Granen och bullarna väntar.",
    "next": [
     {
      "to": "kvall0",
@@ -1440,7 +1440,7 @@
    ]
   },
   "klapp_strunta": {
-   "tal": "Ingen behöver klappar. Det är bara papper. Du säger det högt. Siri tittar på dig, och hon säger inget.",
+   "tal": "Ingen behöver klappar. Det är bara papper. Du säger det högt. Siri tittar på dig och säger inget.",
    "next": [
     {
      "to": "kvall0",
@@ -1626,7 +1626,7 @@
    }
   },
   "affar_perfekt": {
-   "tal": "Du hittar precis det du söker: en gammal ficklampa till Morfar och en stor choklad till Siri. Hon slår in dem med ett stort band.",
+   "tal": "Du hittar precis det du söker: en gammal ficklampa till Morfar och en stor choklad till Siri. Du sätter ett stort band på paketen.",
    "next": [
     {
      "to": "kvall0",
@@ -2044,7 +2044,7 @@
    }
   },
   "ute_siri": {
-   "tal": "Siri tittar på dig. Hon skakar på huvudet, tar på sig jackan och går ut själv. Du känner dig lite liten.",
+   "tal": "Siri tittar på dig, skakar på huvudet, tar jackan och går ut själv. Du känner dig lite liten.",
    "next": "ute",
    "mood": {
     "_snall": -1,
@@ -2350,7 +2350,7 @@
    ]
   },
   "slut_siri": {
-   "tal": "Siri blir röd, men hon säger ja. Hon sätter sig i släden, och Tomten ler. Släden lyfter. Du står där och ler hela vägen in.",
+   "tal": "Siri blir röd, men säger ja och sätter sig i släden. Tomten ler. Släden lyfter. Du står där och ler hela vägen in.",
    "end": "bra",
    "mood": {
     "siri": 1
@@ -2773,7 +2773,7 @@
    "end": "miss"
   },
   "bak_super": {
-   "tal": "Det är de godaste bullarna någonsin! De är mjuka, gula och glänser. Siri tar en bit, och hon ler. Morfar säger att de är det bästa han har ätit, och han menar det.",
+   "tal": "Det är de godaste bullarna någonsin! De är mjuka, gula och glänser. Siri tar en bit och ler. Morfar säger att de är det bästa han har ätit, och han menar det.",
    "next": [
     {
      "to": "kvall0",
