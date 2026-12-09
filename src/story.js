@@ -83,10 +83,12 @@
       const roll = 1 + Math.floor(rnd() * n.tarning);
       const bonus = (n.plus || []).reduce((s2, p) => s2 + (allOk(state, p.if) ? (p.v || 1) : 0), 0);
       const total = roll + bonus;
-      const hit = (n.next || []).find((o) => allOk(state, o.if) && total >= (o.min ?? 1) && total <= (o.max ?? 99)) || (n.next || [])[n.next.length - 1];
+      const opts = (n.next || []).filter((o) => allOk(state, o.if));
+      // "nat" = slaget på själva tärningen (ofta 1 eller högsta): går före summan
+      const hit = opts.find((o) => o.nat === roll) || opts.find((o) => o.nat === undefined && total >= (o.min ?? 1) && total <= (o.max ?? 99)) || (n.next || []).filter((o) => o.nat === undefined).slice(-1)[0];
       state.steps++;
       enter(story, state, hit.to);
-      state.kast = { roll, bonus, total, sides: n.tarning, ok: hit.ok === undefined ? null : !!hit.ok };
+      state.kast = { roll, bonus, total, sides: n.tarning, ok: hit.ok === undefined ? null : +hit.ok };   // ok: 2 perfekt, 1 lyckat, 0 misslyckat, -1 totalt misslyckat
       return view(story, state);
     }
     if (n.choices && n.choices.length) {

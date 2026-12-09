@@ -77,7 +77,7 @@ for (const { id } of index) {
   const reach = Story.reachable(st);
   check(T('alla noder går att nå'), reach.size === ids.length, ids.filter((x) => !reach.has(x)));
   const ends = ids.filter((x) => nodes[x].end);
-  const dice = ids.filter((x) => nodes[x].tarning).filter((x) => { const o = nodes[x].next || []; for (let v = 1; v <= nodes[x].tarning; v++) if (!o.some((e) => v >= (e.min ?? 1) && v <= (e.max ?? 99))) return true; return false; });
+  const dice = ids.filter((x) => nodes[x].tarning).filter((x) => { const o = (nodes[x].next || []).filter((e) => e.nat === undefined); for (let v = 1; v <= nodes[x].tarning; v++) if (!o.some((e) => v >= (e.min ?? 1) && v <= (e.max ?? 99))) return true; return false; });
   check(T('tärningskast: alla utfall 1..n har ett mål'), !dice.length, dice);
   check(T('både misslyckande (end: miss) och ett slut som lyckas'), ends.some((x) => nodes[x].end === 'miss') && ends.some((x) => nodes[x].end !== 'miss'));
   check(T('minst två olika slut'), new Set(ends.map((x) => nodes[x].end + x)).size >= 2 && ends.length >= 2);
