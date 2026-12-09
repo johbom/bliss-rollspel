@@ -137,15 +137,26 @@
    ]
   },
   "onskat": {
-   "tal": "Du skriver önskan på en liten lapp och gömmer den i fickan. Ingen ska få veta, inte ens Siri.",
+   "tal": "Du skriver önskan på en liten lapp och gömmer den i fickan. Ingen ska få veta, inte ens Siri. Sedan går du ner till köket.",
+   "next": "kok0"
+  },
+  "kok0": {
+   "tal": "I köket står Morfar. Han har mjöl på näsan, och han letar efter sina glasögon. De sitter i hans hår. Siri går med en lista i handen.",
+   "place": "kök",
+   "next": "kok1"
+  },
+  "kok1": {
+   "who": "siri",
+   "tal": "God morgon! Bullarna måste i ugnen före lunch, och granen ska bli fin. Och tidningen! Och klapparna! Vem gör vad?",
    "next": "kladval"
   },
   "kladval": {
-   "tal": "Det är kallt och regnar ute, och det är mycket att göra i dag. Vad tar du på dig?",
+   "tal": "Efter kaffet ska du börja. Det är kallt och regnar ute, och du ska ut. Vad tar du på dig?",
+   "place": "hem",
    "choices": [
     {
      "tal": "Tjock jacka och stövlar.",
-     "go": "kok0",
+     "go": "dag",
      "set": [
       "varm",
       "stovlar"
@@ -153,40 +164,16 @@
     },
     {
      "tal": "Fin tröja och fina skor.",
-     "go": "kok0",
+     "go": "kok_fin",
      "set": [
       "fin"
      ]
     },
     {
      "tal": "Röd mössa och varma sockor.",
-     "go": "kok0",
+     "go": "kok_luva",
      "set": [
       "luva"
-     ]
-    }
-   ]
-  },
-  "kok0": {
-   "tal": "I köket står Morfar. Han har mjöl på näsan, och han letar efter sina glasögon. De sitter i hans hår. Siri går med en lista i handen.",
-   "place": "kök",
-   "next": [
-    {
-     "to": "kok_fin",
-     "if": [
-      "fin"
-     ]
-    },
-    {
-     "to": "kok_luva",
-     "if": [
-      "luva"
-     ]
-    },
-    {
-     "to": "kok1",
-     "if": [
-      "varm"
      ]
     }
    ]
@@ -194,23 +181,20 @@
   "kok_fin": {
    "who": "siri",
    "tal": "Vad fin du är! Men det regnar ute. Du blir kall, säger Siri.",
-   "next": "kok1"
+   "place": "kök",
+   "next": "dag"
   },
   "kok_luva": {
    "who": "morfar",
    "tal": "Morfar skrattar högt när han ser din mössa. Du ser ut som en tomte! Den passar dig bra.",
-   "next": "kok1",
+   "place": "kök",
+   "next": "dag",
    "mood": {
     "morfar": 1
    }
   },
-  "kok1": {
-   "who": "siri",
-   "tal": "God morgon! Bullarna måste i ugnen före lunch, och granen ska bli fin. Och tidningen! Och klapparna! Vem gör vad?",
-   "next": "dag"
-  },
   "dag": {
-   "tal": "Det är eftermiddag. Listan hänger på kylskåpet. Det är mycket att göra innan kvällen. Vad gör du nu?",
+   "tal": "Nu är det dags att börja. Listan hänger på kylskåpet. Det är mycket att göra innan kvällen. Vad gör du först?",
    "place": "kök",
    "choices": [
     {
