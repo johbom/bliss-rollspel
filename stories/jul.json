@@ -764,8 +764,80 @@
   },
   "tid_sen": {
    "who": "greta",
-   "tal": "Du står i kön, och klockan går. När det är din tur har Greta nästan stängt. Det är en tidning.",
-   "next": "tid3"
+   "tal": "Du står i kön, och klockan går. När det är din tur har kiosken stängt. Greta går hem med nyckeln i handen.",
+   "choices": [
+    {
+     "tal": "Ropa på Greta.",
+     "go": "tid_ropa"
+    },
+    {
+     "tal": "Gå hem utan tidning.",
+     "go": "tid_ingen"
+    }
+   ]
+  },
+  "tid_ropa": {
+   "who": "greta",
+   "tal": "Du ropar högt, och Greta vänder sig om. Hon tittar på klockan och tittar på dig.",
+   "next": [
+    {
+     "to": "tid3",
+     "w": 1
+    },
+    {
+     "to": "tid_ingen2",
+     "w": 1
+    }
+   ]
+  },
+  "tid_ingen2": {
+   "who": "greta",
+   "tal": "Greta skakar på huvudet och går. Kiosken är stängd, och du får ingen tidning.",
+   "next": "tid_ingen"
+  },
+  "tid_ingen": {
+   "tal": "Du går hem i regnet utan tidning. Siri får veta det, och hon säger inget. Granen och bullarna väntar.",
+   "next": [
+    {
+     "to": "kvall0",
+     "if": [
+      "done_bak",
+      "done_gran",
+      "done_tid",
+      "done_klapp"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_bak"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_gran"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_tid"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_klapp"
+     ]
+    }
+   ],
+   "set": [
+    "done_tid"
+   ],
+   "mood": {
+    "_snall": -1
+   }
   },
   "tid_ok": {
    "who": "greta",
