@@ -39,6 +39,12 @@
    "roll": "grannen, ibland sur och ibland vänlig",
    "typ": "oberäknelig"
   },
+  "gerard": {
+   "name": "Gerard",
+   "sym": "man",
+   "roll": "du, i den här berättelsen",
+   "typ": "trygg"
+  },
   "tomte": {
    "name": "Tomten",
    "sym": "jultomte",
@@ -66,7 +72,7 @@
    "tal": "Julafton börjar. Vem är du i dag?",
    "choices": [
     {
-     "tal": "Jag är jag själv.",
+     "tal": "Jag är Gerard.",
      "go": "start"
     },
     {
