@@ -31,9 +31,11 @@ function applyText() { document.documentElement.style.setProperty('--tpx', TPX[P
 /** En replik: en lista med ord/symbol-id (say), vanlig svenska (tal, ritas ord för ord) eller ett objekt med någon av dem. */
 function items(src) {
   if (Array.isArray(src)) return src.map((t) => lex.find(t)).filter(Boolean);
-  if (typeof src === 'string') return lex.line(src).items;
-  return src.say ? items(src.say) : lex.line(src.tal).items;
+  if (typeof src === 'string') return lex.line(src, nameMap()).items;
+  return src.say ? items(src.say) : lex.line(src.tal, nameMap()).items;
 }
+/** Personernas namn → deras symbol, så att "Misse" ritas som katten med namnet under. */
+const nameMap = () => { const m = {}; if (story) for (const c of Object.values(story.chars || {})) m[c.name] = c.sym; return m; };
 const clean = (t) => String(t || '').replace(/\{[^}]*\}/g, '');
 function sentence(src, { scale = 1, labels = P.set.text } = {}) {
   return meningSVG(items(src), { unit: SIZE[P.set.size] * scale * FIT, labels, font: TPX[P.set.tsize] * (FIT > 0.45 ? 1 : 0.8) });

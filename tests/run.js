@@ -33,14 +33,14 @@ for (const { id } of index) {
   const st = JSON.parse(fs.readFileSync(path.join(sdir, id + '.json'), 'utf8'));
   const nodes = st.nodes, ids = Object.keys(nodes), T = (s) => `${id}: ${s}`;
   check(T('id stämmer med filnamnet och har titel, nivå och titelsymboler'), st.id === id && st.title && st.level >= 1 && Array.isArray(st.titel) && st.start in nodes);
-  const NAMES = new Set(Object.values(st.chars || {}).map((c) => c.name)); NAMES.add('Du');
+  const NAMES = new Set(Object.values(st.chars || {}).map((c) => c.name)); NAMES.add('Du'); const NMAP = {}; for (const c of Object.values(st.chars || {})) NMAP[c.name] = c.sym;
   const bad = [], words = [], badChars = [], badGo = [], noExit = [], badCond = [];
   const tok = (t, where) => { if (!lex.has(t)) bad.push(`${where}: "${t}"`); };
   // en replik: antingen say (ord/id) eller vanlig svenska i tal som ritas ord för ord (src/lexikon.js, line())
   const text = (o, where) => {
     if (o.say) { o.say.forEach((t) => tok(t, where)); return; }
     if (!o.tal) { bad.push(where + ': ingen text'); return; }
-    const r = lex.line(o.tal);
+    const r = lex.line(o.tal, NMAP);
     r.missing.forEach((w) => bad.push(`${where}: "${w}" saknar symbol (skriv om ordet eller ord{grundform})`));
     r.skipped.filter((w) => !NAMES.has(w)).forEach((w) => bad.push(`${where}: "${w}" saknar symbol (ett namn måste vara en av personerna)`));
     if (!r.items.length) bad.push(where + ': ingen symbol alls');
@@ -66,7 +66,7 @@ for (const { id } of index) {
     if (n.end && (n.next || (n.choices && n.choices.length))) noExit.push(nid + ' (slut med utgång)');
     if ((n.choices || []).length === 1 && false) noExit.push(nid);
     if (!n.tal) words.push(nid);
-    for (const [i, c] of (n.choices || []).entries()) { if (!c.tal) words.push(nid + ' val ' + (i + 1)); if (c.tal && lex.line(c.tal).items.length > 9) bad.push(`${nid} val ${i + 1}: för långt val (högst 9 symboler)`); }
+    for (const [i, c] of (n.choices || []).entries()) { if (!c.tal) words.push(nid + ' val ' + (i + 1)); if (c.tal && lex.line(c.tal, NMAP).items.length > 9) bad.push(`${nid} val ${i + 1}: för långt val (högst 9 symboler)`); }
   }
   check(T('alla ord har en blissymbol'), !bad.length, bad);
   check(T('karaktärer finns'), !badChars.length, badChars);

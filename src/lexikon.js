@@ -13,7 +13,7 @@
     säker: 24049, tacka: 17532, mitt: 15686, kort: 16962, fråga: 12588, bas: 23809, blinka: 17960, för: 14382, om: 14927,
     god: 14463, vakt: 25167,
   };
-  const SKIP = new Set(['en', 'ett', 'den', 'det', 'de', 'dem', 'denna', 'detta', 'dessa', 'att', 'som', 'så', 'ju', 'då', 'väl', 'nämligen', 'liksom', 'bara', 'ens', 'åt', 'okej', 'särskilt', 'precis', 'äntligen', 'verkligen', 'ganska', 'riktigt', 'varsågod', 'ändå', 'faktiskt', 'egentligen', 'förresten', 'alltså']);
+  const SKIP = new Set(['en', 'ett', 'det', 'denna', 'detta', 'dessa', 'att', 'som', 'så', 'ju', 'då', 'väl', 'nämligen', 'liksom', 'bara', 'ens', 'åt', 'okej', 'särskilt', 'precis', 'äntligen', 'verkligen', 'ganska', 'riktigt', 'varsågod', 'ändå', 'faktiskt', 'egentligen', 'förresten', 'alltså']);
   const SUFFIX = ['aste', 'ast', 'are', 'arnas', 'ernas', 'ornas', 'arna', 'erna', 'orna', 'ande', 'ades', 'ade', 'ades', 'ar', 'er', 'or', 'ad', 'at', 'en', 'et', 'na', 'de', 'te', 'a', 'e', 'n', 't', 'r', 's'];
   const IRREG = {
     suttit: 'sitta', stått: 'stå', legat: 'ligga', fått: 'få', sovit: 'sova', fallit: 'falla', hållit: 'hålla', vetat: 'veta', skrivit: 'skriva', ätit: 'äta', druckit: 'dricka', sprungit: 'springa', hittat: 'hitta',
@@ -79,15 +79,20 @@
      * "ord{12345}" för ett särskilt symbol-id och "ord{-}" för att inte rita ordet. Namn med stor bokstav utan symbol
      * hoppas över. Det som saknas returneras i missing.
      */
-    function line(text) {
-      const items = [], missing = [], skipped = [];
+    function line(text, names) {
+      const items = [], missing = [], skipped = [], dropped = [];
+      // "Det är …", "Det regnar …": det är bara en platshållare och ritas inte; "Jag tar det" ritas.
+      text = String(text || '').replace(/(^|[.!?]\s*)(Det)(?= (?:är|var|blir|finns|ser|luktar|regnar|blåser|händer|verkar|känns|låter|går|tar|börjar|kostar|hjälper)\b)/g, '$1$2{-}');
       const re = /([A-Za-zÅÄÖåäöÉéÜü0-9-]+)(?:\{([^}]*)\})?|([?!.])/g;
       let m, first = true;
       while ((m = re.exec(String(text || '')))) {
         if (m[3]) { const f = find(m[3]); if (f) items.push({ sym: f.sym, word: '', lemma: m[3] }); first = true; continue; }
         const surf = m[1], low = surf.toLowerCase(), force = m[2];
         const wasFirst = first; first = false;
-        if (force === '-' || (!force && SKIP.has(low))) continue;
+        if (names && !force && Object.prototype.hasOwnProperty.call(names, surf)) {            // en person: ritas med personens symbol, namnet under
+          const nf = find(names[surf]); if (nf) { items.push({ sym: nf.sym, word: surf, lemma: surf, name: true }); continue; }
+        }
+        if (force === '-' || (!force && SKIP.has(low))) { dropped.push(surf); continue; }
         let f = null, lemma = low;
         if (force && /^\d+$/.test(force)) f = find(+force);
         else if (force) { lemma = force; f = find(force); }
@@ -101,7 +106,7 @@
         }
         items.push({ sym: f.sym, word: low, lemma });
       }
-      return { items, missing, skipped };
+      return { items, missing, skipped, dropped };
     }
     return { find, has: (t) => !!find(t), line, PREFER };
   }
