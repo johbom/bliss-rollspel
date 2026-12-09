@@ -153,3 +153,9 @@ select{padding:9px 12px;border-radius:12px;border:2px solid var(--rule);backgrou
 .row .instr,dialog h2 .instr{align-items:flex-start}
 .row .mening{flex-wrap:nowrap}
 .end-t{color:var(--h);display:flex;justify-content:center}.end-t .instr{align-items:center}
+
+/* tärning */
+.dice-btn{gap:12px}.dice-btn .die-wrap{display:inline-flex;color:var(--accent-ink)}.dice-btn .die{color:var(--accent-ink)}.dice-btn .die rect{fill:transparent}
+.kast{display:inline-flex;align-items:center;gap:4px;padding:3px 10px 3px 6px;border-radius:12px;background:var(--panel);box-shadow:var(--shadow);color:var(--ink)}
+.kast b{font-size:15px}.die{display:block}
+body.playing .dice-btn{padding:6px 22px;min-height:0}

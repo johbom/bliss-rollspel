@@ -1,0 +1,1988 @@
+{
+ "id": "jul",
+ "title": "Julafton",
+ "titel": [
+  "jul",
+  "tomte"
+ ],
+ "level": 3,
+ "fri": true,
+ "intro": "Bullar ska bakas, granen ska klädas och någon har glömt julklapparna. Och kommer det någon snö?",
+ "bakgrund": [
+  "Det är julafton. Du är hemma hos din morfar, och hela familjen kommer i kväll. Mycket är inte klart, och det regnar ute i stället för att snöa.",
+  "Din syster Siri har skrivit en lång lista. Där står bullar, gran, tidning och klappar. Morfar hjälper till, fast han glömmer saker.",
+  "I huset bredvid bor Rolf. Han är ofta sur men inte alltid. I kiosken längre bort sitter Greta och säljer tidningar.",
+  "Du har en önskan till jul. Ingen vet vilken. Kanske får du den, kanske inte. Det är upp till dig."
+ ],
+ "chars": {
+  "siri": {
+   "name": "Siri",
+   "sym": "syster",
+   "roll": "din syster, snabb och bra",
+   "typ": "trygg"
+  },
+  "morfar": {
+   "name": "Morfar",
+   "sym": "morfar",
+   "roll": "din morfar, glad och gammal",
+   "typ": "trygg"
+  },
+  "greta": {
+   "name": "Greta",
+   "sym": "kvinna",
+   "roll": "hon som säljer tidningar i kiosken",
+   "typ": "trygg"
+  },
+  "rolf": {
+   "name": "Rolf",
+   "sym": "man",
+   "roll": "grannen, ibland sur och ibland vänlig",
+   "typ": "oberäknelig"
+  },
+  "tomte": {
+   "name": "Tomten",
+   "sym": "jultomte",
+   "roll": "jultomten, trött men glad",
+   "typ": "oberäknelig"
+  }
+ },
+ "start": "start",
+ "nodes": {
+  "start": {
+   "tal": "Det är julafton, och det regnar. Du står vid fönstret med en kopp kaffe och hoppas på snö. Gatan är grå och våt.",
+   "place": "hem",
+   "next": "onskan"
+  },
+  "onskan": {
+   "tal": "Du har en önskan till jul, och du har aldrig sagt den högt. Vad önskar du dig mest?",
+   "choices": [
+    {
+     "tal": "Ett par skridskor.",
+     "go": "onskat",
+     "set": [
+      "w_skridskor"
+     ]
+    },
+    {
+     "tal": "En gitarr.",
+     "go": "onskat",
+     "set": [
+      "w_gitarr"
+     ]
+    },
+    {
+     "tal": "En lång resa.",
+     "go": "onskat",
+     "set": [
+      "w_resa"
+     ]
+    }
+   ]
+  },
+  "onskat": {
+   "tal": "Du skriver önskan på en liten lapp och gömmer den i fickan. Ingen ska få veta, inte ens Siri.",
+   "next": "kladval"
+  },
+  "kladval": {
+   "tal": "Det är kallt och regnar ute, och det är mycket att göra i dag. Vad tar du på dig?",
+   "choices": [
+    {
+     "tal": "Tjock jacka och stövlar.",
+     "go": "kok0",
+     "set": [
+      "varm",
+      "stovlar"
+     ]
+    },
+    {
+     "tal": "Fin tröja och fina skor.",
+     "go": "kok0",
+     "set": [
+      "fin"
+     ]
+    },
+    {
+     "tal": "Röd mössa och varma sockor.",
+     "go": "kok0",
+     "set": [
+      "luva"
+     ]
+    }
+   ]
+  },
+  "kok0": {
+   "tal": "I köket står Morfar. Han har mjöl på näsan, och han letar efter sina glasögon. De sitter i hans hår. Siri går med en lista i handen.",
+   "place": "kök",
+   "next": [
+    {
+     "to": "kok_fin",
+     "if": [
+      "fin"
+     ]
+    },
+    {
+     "to": "kok_luva",
+     "if": [
+      "luva"
+     ]
+    },
+    {
+     "to": "kok1",
+     "if": [
+      "varm"
+     ]
+    }
+   ]
+  },
+  "kok_fin": {
+   "who": "siri",
+   "tal": "Vad fin du är! Men det regnar ute. Du blir kall, säger Siri.",
+   "next": "kok1"
+  },
+  "kok_luva": {
+   "who": "morfar",
+   "tal": "Morfar skrattar högt när han ser din mössa. Du ser ut som en tomte! Den passar dig bra.",
+   "next": "kok1",
+   "mood": {
+    "morfar": 1
+   }
+  },
+  "kok1": {
+   "who": "siri",
+   "tal": "God morgon! Bullarna måste i ugnen före lunch, och granen ska bli fin. Och tidningen! Och klapparna! Vem gör vad?",
+   "next": "dag"
+  },
+  "dag": {
+   "tal": "Det är eftermiddag. Listan hänger på kylskåpet. Det är mycket att göra innan kvällen. Vad gör du nu?",
+   "place": "kök",
+   "choices": [
+    {
+     "tal": "Baka bullar.",
+     "go": "bak1",
+     "if": [
+      "!done_bak"
+     ]
+    },
+    {
+     "tal": "Gör granen fin.",
+     "go": "gran1",
+     "if": [
+      "!done_gran"
+     ]
+    },
+    {
+     "tal": "Hämta tidningen.",
+     "go": "tid1",
+     "if": [
+      "!done_tid"
+     ]
+    },
+    {
+     "tal": "Ordna klappar.",
+     "go": "klapp1",
+     "if": [
+      "!done_klapp"
+     ]
+    },
+    {
+     "tal": "Titta på himlen.",
+     "go": "himmel",
+     "if": [
+      "!himmel"
+     ]
+    },
+    {
+     "tal": "Sluta nu.",
+     "go": "slarv"
+    }
+   ]
+  },
+  "himmel": {
+   "tal": "Du går ut på trappan och tittar upp. Molnen är grå och tunga. Luften är kall, och den luktar lite som snö. Kanske, kanske.",
+   "next": "dag",
+   "set": [
+    "himmel"
+   ]
+  },
+  "slarv": {
+   "tal": "Det räcker nu. Du lämnar listan och sätter dig. Siri tittar på dig. Hon säger inget, men hon ser trött ut.",
+   "next": "kvall0",
+   "mood": {
+    "_snall": -1
+   },
+   "set": [
+    "slarvat"
+   ]
+  },
+  "bak1": {
+   "who": "morfar",
+   "tal": "Morfar visar degen. Den ska vara mjuk som en kudde. Vad lägger du i?",
+   "place": "kök",
+   "choices": [
+    {
+     "tal": "Gul krydda.",
+     "go": "bak2",
+     "set": [
+      "saffran"
+     ]
+    },
+    {
+     "tal": "Russin och socker.",
+     "go": "bak2",
+     "set": [
+      "klassisk"
+     ]
+    },
+    {
+     "tal": "Choklad och socker.",
+     "go": "bak2",
+     "set": [
+      "choklad"
+     ]
+    }
+   ]
+  },
+  "bak2": {
+   "who": "morfar",
+   "tal": "Nu ska bullarna bli runda. Morfar rullar degen mellan händerna. Hur vill du att de ska se ut?",
+   "choices": [
+    {
+     "tal": "Katter, som alltid.",
+     "go": "bak3",
+     "set": [
+      "katt_form"
+     ]
+    },
+    {
+     "tal": "Små hjärtan.",
+     "go": "bak3",
+     "set": [
+      "hjarta_form"
+     ]
+    },
+    {
+     "tal": "Hjälp Morfar.",
+     "go": "bak3",
+     "set": [
+      "hjalpte"
+     ],
+     "mood": {
+      "morfar": 1
+     }
+    }
+   ]
+  },
+  "bak3": {
+   "tal": "Bullarna ligger i ugnen. Ugnen är varm. Nu gäller det. Kasta tärningen för att se hur det går.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "bak_bran",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "to": "bak_bra",
+     "min": 3,
+     "max": 5
+    },
+    {
+     "to": "bak_perfekt",
+     "min": 6,
+     "max": 9
+    }
+   ],
+   "place": "kök",
+   "plus": [
+    {
+     "if": [
+      "klassisk"
+     ],
+     "v": 1
+    },
+    {
+     "if": [
+      "hjalpte"
+     ],
+     "v": 1
+    }
+   ]
+  },
+  "bak_bran": {
+   "tal": "Ugnen var{vara} för varm! Bullarna är svarta på botten. Morfar säger att det är hans fel. Det är det inte.",
+   "next": [
+    {
+     "to": "kvall0",
+     "if": [
+      "done_bak",
+      "done_gran",
+      "done_tid",
+      "done_klapp"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_bak"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_gran"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_tid"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_klapp"
+     ]
+    }
+   ],
+   "set": [
+    "done_bak",
+    "bran"
+   ],
+   "give": "bulle"
+  },
+  "bak_bra": {
+   "tal": "Bullarna kommer ut mjuka och fina. Det luktar fint i hela huset. Siri kommer och tar en bit, och hon säger ingenting. Det är ett bra tecken.",
+   "next": [
+    {
+     "to": "kvall0",
+     "if": [
+      "done_bak",
+      "done_gran",
+      "done_tid",
+      "done_klapp"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_bak"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_gran"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_tid"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_klapp"
+     ]
+    }
+   ],
+   "set": [
+    "done_bak"
+   ],
+   "give": "bulle",
+   "mood": {
+    "siri": 1
+   }
+  },
+  "bak_perfekt": {
+   "tal": "Det är de bästa bullarna någonsin! De är mjuka, goda och perfekta. Morfar gråter lite, men han säger att det är mjöl.",
+   "next": [
+    {
+     "to": "kvall0",
+     "if": [
+      "done_bak",
+      "done_gran",
+      "done_tid",
+      "done_klapp"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_bak"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_gran"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_tid"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_klapp"
+     ]
+    }
+   ],
+   "set": [
+    "done_bak",
+    "perfekt"
+   ],
+   "give": "bulle",
+   "mood": {
+    "morfar": 2
+   }
+  },
+  "gran1": {
+   "who": "siri",
+   "tal": "Siri har släpat in en stor gran. Den står i en hink mitt i rummet. Hon tittar på dig. Hur ska den se ut?",
+   "place": "hem",
+   "choices": [
+    {
+     "tal": "Röda kulor och glitter.",
+     "go": "gran2",
+     "set": [
+      "gran_trad"
+     ],
+     "mood": {
+      "morfar": 1
+     }
+    },
+    {
+     "tal": "Vita lampor och papper.",
+     "go": "gran2",
+     "set": [
+      "gran_modern"
+     ],
+     "mood": {
+      "siri": 1
+     }
+    },
+    {
+     "tal": "Godis och gamla sockor.",
+     "go": "gran2",
+     "set": [
+      "gran_knas"
+     ]
+    },
+    {
+     "tal": "Fråga Rolf om kulor.",
+     "go": "rolf1"
+    }
+   ]
+  },
+  "rolf1": {
+   "who": "rolf",
+   "tal": "Du knackar på hos Rolf. Det tar lång tid innan dörren öppnas. Rolf står där i morgonrock och tittar på dig som om du är en katt som har kommit in i fel hus.",
+   "place": "dörr",
+   "next": "rolf2"
+  },
+  "rolf2": {
+   "who": "rolf",
+   "tal": "Vad vill du? Det är julafton. Jag vill ha lugn och ro!",
+   "choices": [
+    {
+     "tal": "Får jag låna kulor?",
+     "go": "rolf3"
+    },
+    {
+     "tal": "Jag har en bulle åt dig.",
+     "go": "rolf_bulle",
+     "if": [
+      "har:bulle"
+     ]
+    },
+    {
+     "tal": "Förlåt, jag går.",
+     "go": "gran1"
+    }
+   ]
+  },
+  "rolf3": {
+   "tal": "Rolf tittar på dig en lång stund. Sedan tittar han på klockan, och sedan på dig igen.",
+   "next": [
+    {
+     "to": "rolf_ja",
+     "w": 2
+    },
+    {
+     "to": "rolf_nej",
+     "w": 1
+    }
+   ]
+  },
+  "rolf_ja": {
+   "who": "rolf",
+   "tal": "Kulor? Visst. De är gamla, men fina. Ta dem. Jag vill ha tillbaka dem!",
+   "next": "gran2",
+   "give": "glaskulor",
+   "set": [
+    "gran_trad"
+   ],
+   "mood": {
+    "rolf": 1,
+    "_snall": 1
+   }
+  },
+  "rolf_nej": {
+   "who": "rolf",
+   "tal": "Nej! Jag har inga kulor till dig. Gå nu. Dörren stängs hårt.",
+   "next": "gran1",
+   "mood": {
+    "rolf": -1
+   }
+  },
+  "rolf_bulle": {
+   "who": "rolf",
+   "tal": "En bulle? Från din morfar? Rolf tar bullen. Han blir glad. Han går in och kommer tillbaka med en ask med kulor.",
+   "next": "gran2",
+   "give": "glaskulor",
+   "take": "bulle",
+   "set": [
+    "gran_trad"
+   ],
+   "mood": {
+    "rolf": 2,
+    "_snall": 1
+   }
+  },
+  "gran2": {
+   "who": "siri",
+   "tal": "Nu är det toppen. Siri håller i en stege, och hon frågar vad som ska sitta på toppen.",
+   "choices": [
+    {
+     "tal": "En stor stjärna.",
+     "go": "gran3",
+     "set": [
+      "topp_stjarna"
+     ]
+    },
+    {
+     "tal": "Min röda mössa.",
+     "go": "gran3",
+     "set": [
+      "topp_luva"
+     ]
+    },
+    {
+     "tal": "Ingenting alls.",
+     "go": "gran3"
+    }
+   ]
+  },
+  "gran3": {
+   "tal": "Lamporna är en stor knut. Siri skakar på huvudet. Kasta tärningen för att få ordning på dem.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "gran_trassel",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "to": "gran_klar",
+     "min": 3,
+     "max": 9
+    }
+   ],
+   "place": "hem",
+   "plus": [
+    {
+     "if": [
+      "gran_modern"
+     ],
+     "v": 1
+    },
+    {
+     "if": [
+      "topp_stjarna"
+     ],
+     "v": 1
+    }
+   ]
+  },
+  "gran_trassel": {
+   "tal": "Det går inte alls. Siri blir sur. Till slut blir det ändå klart, men det tar lång tid, och det är mörkt.",
+   "next": [
+    {
+     "to": "kvall0",
+     "if": [
+      "done_bak",
+      "done_gran",
+      "done_tid",
+      "done_klapp"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_bak"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_gran"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_tid"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_klapp"
+     ]
+    }
+   ],
+   "set": [
+    "done_gran"
+   ],
+   "mood": {
+    "siri": -1
+   }
+  },
+  "gran_klar": {
+   "tal": "Du får ordning på lamporna, och granen blir fin. Alla lampor lyser. Morfar kommer in och står tyst en stund.",
+   "next": [
+    {
+     "to": "kvall0",
+     "if": [
+      "done_bak",
+      "done_gran",
+      "done_tid",
+      "done_klapp"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_bak"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_gran"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_tid"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_klapp"
+     ]
+    }
+   ],
+   "set": [
+    "done_gran"
+   ],
+   "mood": {
+    "siri": 1
+   }
+  },
+  "tid1": {
+   "tal": "Det är långt till kiosken, och du måste gå i regnet. Det ligger snö i luften, men den vill inte komma. Vid kiosken står en lång kö.",
+   "place": "kiosk",
+   "next": "tid2"
+  },
+  "tid2": {
+   "tal": "Kiosken stänger snart. Det är kö, och klockan går fort. Kasta tärningen för att se om du kommer fram.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "tid_sen",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "to": "tid_ok",
+     "min": 3,
+     "max": 9
+    }
+   ],
+   "place": "kiosk",
+   "plus": [
+    {
+     "if": [
+      "stovlar"
+     ],
+     "v": 1
+    },
+    {
+     "if": [
+      "varm"
+     ],
+     "v": 1
+    }
+   ]
+  },
+  "tid_sen": {
+   "who": "greta",
+   "tal": "Du står i kön, och klockan går. När det är din tur har Greta nästan stängt. Det är en tidning.",
+   "next": "tid3"
+  },
+  "tid_ok": {
+   "who": "greta",
+   "tal": "Du går fort och kommer före de flesta. När det är din tur ler Greta och tittar på dig.",
+   "next": "tid3"
+  },
+  "tid3": {
+   "who": "greta",
+   "tal": "Tidningen, ja. Det finns en tidning. Vill du ha den?",
+   "choices": [
+    {
+     "tal": "Ja tack, den vill jag ha.",
+     "go": "tid_ja",
+     "mood": {
+      "_snall": 1
+     }
+    },
+    {
+     "tal": "Ge mig den nu. Jag har bråttom!",
+     "go": "tid_bra",
+     "mood": {
+      "_snall": -1
+     }
+    },
+    {
+     "tal": "Ge den till någon annan.",
+     "go": "tid_ge",
+     "if": [
+      "!fin"
+     ]
+    }
+   ]
+  },
+  "tid_ja": {
+   "who": "greta",
+   "tal": "Varsågod. Och god jul till dig och din familj. Greta ger dig tidningen, och hon ger dig en kaka.",
+   "next": "tid4",
+   "give": "tidning"
+  },
+  "tid_bra": {
+   "who": "greta",
+   "tal": "Hon räcker över tidningen utan ett ord. Hon är sur. Ingen säger god jul till dig.",
+   "next": "tid4",
+   "give": "tidning"
+  },
+  "tid_ge": {
+   "who": "greta",
+   "tal": "Det var{vara} bra gjort av dig. Ett barn bakom dig får tidningen och blir mycket glad. Greta tittar på dig och ler.",
+   "next": "tid5",
+   "mood": {
+    "_snall": 2
+   }
+  },
+  "tid4": {
+   "tal": "Du öppnar tidningen på vägen hem. I tidningen står det: Snö under kvällen, kanske.",
+   "next": "tid5",
+   "set": [
+    "prognos"
+   ]
+  },
+  "tid5": {
+   "tal": "Du går hem med regnet i ansiktet. Det är bara en tidning, men den känns som ett litet hopp. Granen och bullarna väntar.",
+   "next": [
+    {
+     "to": "kvall0",
+     "if": [
+      "done_bak",
+      "done_gran",
+      "done_tid",
+      "done_klapp"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_bak"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_gran"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_tid"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_klapp"
+     ]
+    }
+   ],
+   "set": [
+    "done_tid"
+   ]
+  },
+  "klapp1": {
+   "who": "siri",
+   "tal": "Du har inga klappar alls. Affären stänger snart, och du har lite pengar. Siri tittar på dig med höjda ögonbryn.",
+   "place": "hem",
+   "choices": [
+    {
+     "tal": "Gå fort till affären.",
+     "go": "affar"
+    },
+    {
+     "tal": "Gör klappar själv.",
+     "go": "gora"
+    },
+    {
+     "tal": "Ge bort bullar.",
+     "go": "bullklapp",
+     "if": [
+      "har:bulle"
+     ]
+    },
+    {
+     "tal": "Inga klappar.",
+     "go": "klapp_strunta"
+    }
+   ]
+  },
+  "klapp_strunta": {
+   "tal": "Ingen behöver klappar. Det är bara papper. Du säger det högt. Siri tittar på dig, och hon säger inget.",
+   "next": [
+    {
+     "to": "kvall0",
+     "if": [
+      "done_bak",
+      "done_gran",
+      "done_tid",
+      "done_klapp"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_bak"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_gran"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_tid"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_klapp"
+     ]
+    }
+   ],
+   "set": [
+    "done_klapp",
+    "inga_klappar"
+   ],
+   "mood": {
+    "_snall": -1,
+    "siri": -1
+   }
+  },
+  "affar": {
+   "tal": "Affären är full av människor. Alla letar efter något. Du har inte mycket tid. Kasta tärningen för att se vad du hittar.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "affar_dalig",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "to": "affar_bra",
+     "min": 3,
+     "max": 5
+    },
+    {
+     "to": "affar_perfekt",
+     "min": 6,
+     "max": 9
+    }
+   ],
+   "place": "affär",
+   "plus": [
+    {
+     "if": [
+      "fin"
+     ],
+     "v": 1
+    },
+    {
+     "if": [
+      "varm"
+     ],
+     "v": 1
+    }
+   ]
+  },
+  "affar_dalig": {
+   "tal": "Det mesta är slut. Du köper ett par sockor och en gammal kalender. Det är inte mycket, men det är något.",
+   "next": [
+    {
+     "to": "kvall0",
+     "if": [
+      "done_bak",
+      "done_gran",
+      "done_tid",
+      "done_klapp"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_bak"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_gran"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_tid"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_klapp"
+     ]
+    }
+   ],
+   "set": [
+    "done_klapp"
+   ]
+  },
+  "affar_bra": {
+   "tal": "Du hittar en bok till Siri och en varm halsduk till Morfar.",
+   "next": [
+    {
+     "to": "kvall0",
+     "if": [
+      "done_bak",
+      "done_gran",
+      "done_tid",
+      "done_klapp"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_bak"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_gran"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_tid"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_klapp"
+     ]
+    }
+   ],
+   "set": [
+    "done_klapp"
+   ],
+   "mood": {
+    "siri": 1,
+    "morfar": 1
+   }
+  },
+  "affar_perfekt": {
+   "tal": "Du hittar precis det du söker: en gammal ficklampa till Morfar och en stor choklad till Siri. Hon slår in dem med ett stort band.",
+   "next": [
+    {
+     "to": "kvall0",
+     "if": [
+      "done_bak",
+      "done_gran",
+      "done_tid",
+      "done_klapp"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_bak"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_gran"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_tid"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_klapp"
+     ]
+    }
+   ],
+   "set": [
+    "done_klapp"
+   ],
+   "mood": {
+    "siri": 2,
+    "morfar": 2,
+    "_snall": 1
+   }
+  },
+  "gora": {
+   "tal": "Du har inga pengar att tala om, men du har tid och papper. Vad gör du?",
+   "choices": [
+    {
+     "tal": "Gör ett brev.",
+     "go": "gora_brev"
+    },
+    {
+     "tal": "Rita något.",
+     "go": "gora_rita"
+    },
+    {
+     "tal": "Baka mer bullar.",
+     "go": "gora_bak"
+    }
+   ]
+  },
+  "gora_brev": {
+   "tal": "Du skriver ett brev till Siri och ett till Morfar. Du skriver saker du aldrig har sagt. Det är svårt men bra.",
+   "next": [
+    {
+     "to": "kvall0",
+     "if": [
+      "done_bak",
+      "done_gran",
+      "done_tid",
+      "done_klapp"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_bak"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_gran"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_tid"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_klapp"
+     ]
+    }
+   ],
+   "set": [
+    "done_klapp"
+   ],
+   "mood": {
+    "_snall": 2,
+    "siri": 1,
+    "morfar": 1
+   }
+  },
+  "gora_rita": {
+   "tal": "Du ritar en liten bild av alla i köket. Det är inte så bra, men alla syns, och Morfar har fått en stor näsa. Det är roligt.",
+   "next": [
+    {
+     "to": "kvall0",
+     "if": [
+      "done_bak",
+      "done_gran",
+      "done_tid",
+      "done_klapp"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_bak"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_gran"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_tid"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_klapp"
+     ]
+    }
+   ],
+   "set": [
+    "done_klapp"
+   ],
+   "mood": {
+    "_snall": 1
+   }
+  },
+  "gora_bak": {
+   "tal": "Du bakar kakor och lägger dem i en burk. Det är enkelt, men alla gillar kakor.",
+   "next": [
+    {
+     "to": "kvall0",
+     "if": [
+      "done_bak",
+      "done_gran",
+      "done_tid",
+      "done_klapp"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_bak"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_gran"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_tid"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_klapp"
+     ]
+    }
+   ],
+   "set": [
+    "done_klapp"
+   ]
+  },
+  "bullklapp": {
+   "tal": "Du slår in bullar i fint papper. Det är inte mycket, men den är varm och den kommer från dig.",
+   "next": [
+    {
+     "to": "kvall0",
+     "if": [
+      "done_bak",
+      "done_gran",
+      "done_tid",
+      "done_klapp"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_bak"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_gran"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_tid"
+     ]
+    },
+    {
+     "to": "dag",
+     "if": [
+      "!done_klapp"
+     ]
+    }
+   ],
+   "set": [
+    "done_klapp"
+   ],
+   "take": "bulle",
+   "mood": {
+    "_snall": 1
+   }
+  },
+  "kvall0": {
+   "tal": "Kvällen kommer. Fönstren är mörka, och huset luktar mat. Du står vid fönstret igen och tittar ut. Kommer det någon snö nu?",
+   "place": "hem",
+   "next": "snokoll"
+  },
+  "snokoll": {
+   "tal": "Du tittar ut. Kasta tärningen och se om det börjar snöa.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "sno_nej",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "to": "sno_ja",
+     "min": 4,
+     "max": 9
+    }
+   ],
+   "place": "hem",
+   "plus": [
+    {
+     "if": [
+      "prognos"
+     ],
+     "v": 1
+    },
+    {
+     "if": [
+      "himmel"
+     ],
+     "v": 1
+    }
+   ]
+  },
+  "sno_nej": {
+   "tal": "Det blir inte snö. Det är bara regn. Du är ledsen. Men kvällen går vidare ändå.",
+   "next": "middag",
+   "set": [
+    "ingen_sno"
+   ]
+  },
+  "sno_ja": {
+   "tal": "Där! Där faller snö. Mer och mer snö. Det snöar! Siri skriker av glädje, och Morfar öppnar fönstret.",
+   "next": "middag",
+   "set": [
+    "sno"
+   ],
+   "mood": {
+    "siri": 1,
+    "morfar": 1
+   }
+  },
+  "middag": {
+   "tal": "Hela familjen sitter vid bordet. Det är mat, mat och mer mat. Morfar reser sig och höjer glaset. Han ska hålla ett tal.",
+   "place": "kök",
+   "next": [
+    {
+     "to": "middag_bullar",
+     "if": [
+      "perfekt"
+     ]
+    },
+    {
+     "to": "middag_bran",
+     "if": [
+      "bran"
+     ]
+    },
+    {
+     "to": "middag_vanlig",
+     "if": [
+      "!perfekt",
+      "!bran"
+     ]
+    }
+   ]
+  },
+  "middag_bullar": {
+   "tal": "Morfar tackar för bullarna. Han säger att de är de bästa han någonsin har ätit. Alla tittar på dig. Du blir röd.",
+   "next": "middag2"
+  },
+  "middag_bran": {
+   "tal": "Morfar tackar för bullarna, men han säger att de var{vara} bruna. Alla skrattar. Det är fint ändå.",
+   "next": "middag2"
+  },
+  "middag_vanlig": {
+   "tal": "Morfar tackar för bullarna, granen och tidningen. Han ler. Det är en fin kväll.",
+   "next": "middag2"
+  },
+  "middag2": {
+   "tal": "Efter maten tittar alla på granen. Siri rättar till en kula, och Morfar gäspar stort. Då hörs ett högt ljud ute, som när något stort faller.",
+   "next": "ljud"
+  },
+  "ljud": {
+   "tal": "Alla tittar upp. Siri går till fönstret. Där ute ligger något stort och brunt. Det ser ut som en släde, och bredvid den står en stor ren.",
+   "place": "hem",
+   "choices": [
+    {
+     "tal": "Gå ut och titta.",
+     "go": "ute"
+    },
+    {
+     "tal": "Dra för gardinen.",
+     "go": "stang"
+    },
+    {
+     "tal": "Fråga Siri först.",
+     "go": "ute_siri"
+    }
+   ]
+  },
+  "stang": {
+   "tal": "Du drar för gardinen. Det är säkert bara en katt. Du går tillbaka till soffan och tar en kaka.",
+   "next": "slut_ingen",
+   "mood": {
+    "_snall": -1
+   }
+  },
+  "ute_siri": {
+   "tal": "Siri tittar på dig. Hon skakar på huvudet, tar på sig jackan och går ut själv. Du känner dig lite liten.",
+   "next": "ute",
+   "mood": {
+    "_snall": -1,
+    "siri": -1
+   }
+  },
+  "ute": {
+   "tal": "Du tar på dig skorna och går ut. Det är kallt och mörkt. En lång gestalt står bredvid en trasig släde. Han har vitt skägg och röd rock. Hans fot sitter fast i en hink.",
+   "place": "gata",
+   "next": [
+    {
+     "to": "ute_fin",
+     "if": [
+      "fin"
+     ]
+    },
+    {
+     "to": "ute_luva",
+     "if": [
+      "luva"
+     ]
+    },
+    {
+     "to": "tomte1",
+     "if": [
+      "varm"
+     ]
+    }
+   ]
+  },
+  "ute_fin": {
+   "tal": "Det är kallt. Fina skor är inte bra nu. Du fryser, och du blir våt.",
+   "next": "tomte1",
+   "set": [
+    "frusen"
+   ]
+  },
+  "ute_luva": {
+   "who": "tomte",
+   "tal": "Tomten ser din mössa och ler. En som min! Vad bra.",
+   "next": "tomte1",
+   "mood": {
+    "tomte": 1
+   }
+  },
+  "tomte1": {
+   "who": "tomte",
+   "tal": "Hej! Jag kan inte skratta i dag. Min släde är trasig, och renen är trött. Jag är sen med alla klappar. Kan du hjälpa mig?",
+   "choices": [
+    {
+     "tal": "Ja, självklart!",
+     "go": "tomte_ja",
+     "mood": {
+      "_snall": 2
+     }
+    },
+    {
+     "tal": "Klarar du inte det själv?",
+     "go": "tomte_dum",
+     "mood": {
+      "_snall": -1
+     }
+    },
+    {
+     "tal": "Vad får jag för det?",
+     "go": "tomte_vad",
+     "mood": {
+      "_snall": -1
+     }
+    },
+    {
+     "tal": "Är det verkligen du?",
+     "go": "tomte_vem"
+    }
+   ]
+  },
+  "tomte_vem": {
+   "who": "tomte",
+   "tal": "Det är jag. Jag har varit jultomte i många år. Ibland tappar jag räkningen. Men jag har inte tid att prata nu.",
+   "next": "tomte1b"
+  },
+  "tomte1b": {
+   "who": "tomte",
+   "tal": "Så, hjälper du mig eller inte?",
+   "choices": [
+    {
+     "tal": "Ja, jag hjälper dig.",
+     "go": "tomte_ja",
+     "mood": {
+      "_snall": 2
+     }
+    },
+    {
+     "tal": "Nej, jag har inte tid.",
+     "go": "tomte_dum",
+     "mood": {
+      "_snall": -2
+     }
+    }
+   ]
+  },
+  "tomte_dum": {
+   "who": "tomte",
+   "tal": "Tomten tittar på dig. Han är allvarlig. Det är tyst, bara regnet.",
+   "next": "tomte_dom"
+  },
+  "tomte_vad": {
+   "who": "tomte",
+   "tal": "Vad du får? Tomten blir tyst en stund. Ska man få något för att hjälpa?",
+   "next": "tomte_dom"
+  },
+  "tomte_dom": {
+   "who": "tomte",
+   "tal": "Tomten tittar på dig. Så säger han något, och rösten är lugn.",
+   "next": [
+    {
+     "to": "slut_upplaxad",
+     "if": [
+      "humör:_snall<=-2"
+     ]
+    },
+    {
+     "to": "tomte_ja",
+     "if": [
+      "humör:_snall>-2"
+     ]
+    }
+   ]
+  },
+  "tomte_ja": {
+   "who": "tomte",
+   "tal": "Tack, tack! Då gör vi så här. Du tar släden, och jag tar renen. Vi drar på tre. En, två, tre!",
+   "next": "frigor",
+   "place": "gata"
+  },
+  "frigor": {
+   "tal": "Släden sitter fast i leran. Du drar allt du kan. Kasta tärningen för att se om ni får den fri.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "fri_fail",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "to": "fri_slit",
+     "min": 3,
+     "max": 5
+    },
+    {
+     "to": "fri_latt",
+     "min": 6,
+     "max": 9
+    }
+   ],
+   "place": "gata",
+   "plus": [
+    {
+     "if": [
+      "stovlar"
+     ],
+     "v": 1
+    },
+    {
+     "if": [
+      "varm"
+     ],
+     "v": 1
+    },
+    {
+     "if": [
+      "luva"
+     ],
+     "v": 1
+    },
+    {
+     "if": [
+      "sno"
+     ],
+     "v": 1
+    }
+   ]
+  },
+  "fri_fail": {
+   "tal": "Släden rör sig inte. Du ramlar i vattnet, och Tomten ramlar på dig. Ni skrattar, men släden sitter fast.",
+   "next": "fri_hjalp",
+   "set": [
+    "blot"
+   ]
+  },
+  "fri_hjalp": {
+   "tal": "Då kommer Siri och Morfar ut. De ser Tomten och säger inget. Sedan hjälper de till, och alla drar tillsammans.",
+   "next": "fri_ok",
+   "set": [
+    "familj"
+   ],
+   "mood": {
+    "_snall": 1
+   }
+  },
+  "fri_ok": {
+   "who": "tomte",
+   "tal": "Släden kommer fri med ett stort ljud. Tomten reser sig upp och torkar pannan. Han tittar på alla tre. Tack, säger han. Det här skulle jag aldrig ha klarat själv.",
+   "next": "erbj"
+  },
+  "fri_slit": {
+   "tal": "Det är tungt. Du drar tills armarna skakar, och Tomten drar också. Till slut kommer släden fri. Ni är båda våta och trötta, men glada.",
+   "next": "erbj"
+  },
+  "fri_latt": {
+   "tal": "Släden kommer fri direkt! Tomten tittar på dig. Du är stark! Du skrattar.",
+   "next": "erbj",
+   "mood": {
+    "_snall": 1
+   }
+  },
+  "erbj": {
+   "who": "tomte",
+   "tal": "Tomten sätter sig på släden. Så tittar han på dig. Jag har många klappar och bara en timme. Det finns plats bredvid mig. Vill du följa med?",
+   "choices": [
+    {
+     "tal": "Ja, jag följer med!",
+     "go": "slade1"
+    },
+    {
+     "tal": "Jag måste stanna hemma.",
+     "go": "slut_tack"
+    },
+    {
+     "tal": "Siri får följa med.",
+     "go": "slut_siri",
+     "if": [
+      "familj"
+     ]
+    }
+   ]
+  },
+  "slut_tack": {
+   "who": "tomte",
+   "tal": "Tomten säger: Det förstår jag. Familjen är viktigast. Tack för hjälpen. Jag lämnar något åt dig i morgon. Sedan lyfter släden och försvinner över taken.",
+   "next": [
+    {
+     "to": "slut_onskan",
+     "if": [
+      "humör:_snall>=2"
+     ]
+    },
+    {
+     "to": "slut_ovantad",
+     "if": [
+      "humör:_snall<2"
+     ]
+    }
+   ]
+  },
+  "slut_siri": {
+   "tal": "Siri blir röd, men hon säger ja. Hon sätter sig i släden, och Tomten ler. Släden lyfter. Du står där och ler hela vägen in.",
+   "end": "bra",
+   "mood": {
+    "siri": 1
+   }
+  },
+  "slade1": {
+   "tal": "Du sätter dig bredvid Tomten. Släden lyfter från marken. Taken ligger långt nedanför, och staden lyser som en stor julgran. Det är kallt, men det känns underbart.",
+   "place": "släde",
+   "next": "slade2"
+  },
+  "slade2": {
+   "who": "tomte",
+   "tal": "Första stoppet är ett hus med en stor veranda. Tomten ger dig en säck. Där inne ligger fyra klappar. Hur gör du?",
+   "choices": [
+    {
+     "tal": "Gå in genom dörren.",
+     "go": "stopp1"
+    },
+    {
+     "tal": "Klättra ner från taket.",
+     "go": "stopp1",
+     "set": [
+      "tak"
+     ]
+    },
+    {
+     "tal": "Tomten går själv.",
+     "go": "slade2b",
+     "mood": {
+      "_snall": -1
+     }
+    }
+   ]
+  },
+  "slade2b": {
+   "who": "tomte",
+   "tal": "Jag kan inte gå, säger Tomten. Han ser verkligen trött ut. Du tar säcken.",
+   "next": "stopp1"
+  },
+  "stopp1": {
+   "tal": "Det blir tyst i huset. Du ska lägga klapparna utan att någon vaknar. Kasta tärningen.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "s1_fel",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "to": "s1_ok",
+     "min": 3,
+     "max": 9
+    }
+   ],
+   "place": "släde",
+   "plus": [
+    {
+     "if": [
+      "stovlar"
+     ],
+     "v": 1
+    },
+    {
+     "if": [
+      "tak"
+     ],
+     "v": 1
+    }
+   ]
+  },
+  "s1_fel": {
+   "tal": "Ett paket faller i golvet. En hund skäller, och ett barn ropar Mamma! Du springer tillbaka till släden, och Tomten skrattar högt. Det gick, men nästan inte.",
+   "next": "slade3"
+  },
+  "s1_ok": {
+   "tal": "Allt går bra. Du lägger paketen vid granen och tar en kaka från bordet. Du går tyst tillbaka. Tomten blinkar åt dig, och släden lyfter igen.",
+   "next": "slade3",
+   "mood": {
+    "_klar": 1
+   }
+  },
+  "slade3": {
+   "who": "tomte",
+   "tal": "Nästa stopp är en lång gata med många hus. Det börjar blåsa. Släden gungar. Tomten säger att vinden är stark, och att du ska ta tyglarna en stund.",
+   "choices": [
+    {
+     "tal": "Ta tyglarna.",
+     "go": "stopp2"
+    },
+    {
+     "tal": "Vänta och se.",
+     "go": "slade3b"
+    }
+   ]
+  },
+  "slade3b": {
+   "tal": "Tomten tar tyglarna själv, men han ser trött ut. Släden gungar mer och mer. Till slut säger han att du måste ta över, för då faller ni.",
+   "next": "stopp2"
+  },
+  "stopp2": {
+   "tal": "Du håller i tyglarna med båda händerna. Renen drar mot vinden, och släden skakar. Kasta tärningen för att se om du klarar det.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "s2_fel",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "to": "s2_ok",
+     "min": 3,
+     "max": 9
+    }
+   ],
+   "place": "släde",
+   "plus": [
+    {
+     "if": [
+      "varm"
+     ],
+     "v": 1
+    },
+    {
+     "if": [
+      "stovlar"
+     ],
+     "v": 1
+    },
+    {
+     "if": [
+      "luva"
+     ],
+     "v": 1
+    }
+   ]
+  },
+  "s2_fel": {
+   "tal": "Släden gungar. Du tappar kontrollen en kort stund, men Tomten tar tyglarna och drar upp den igen. Hjärtat slår hårt i bröstet. Ni skrattar nervöst.",
+   "next": "slade4"
+  },
+  "s2_ok": {
+   "tal": "Du håller tyglarna lugnt, och släden svänger mjukt genom vinden. Tomten ler och säger att han inte har sett någon göra så bra på mycket länge.",
+   "next": "slade4",
+   "mood": {
+    "_klar": 1
+   }
+  },
+  "slade4": {
+   "who": "tomte",
+   "tal": "Sista huset ligger på en kulle. Där bor en gammal kvinna som är ensam i kväll. Tomten tittar på säcken. Där ligger ett paket. Han ser på dig och är tyst.",
+   "choices": [
+    {
+     "tal": "Jag går in och ger den.",
+     "go": "stopp3"
+    },
+    {
+     "tal": "Vi går in tillsammans.",
+     "go": "stopp3",
+     "mood": {
+      "_snall": 1
+     }
+    },
+    {
+     "tal": "Hon är ensam. Jag stannar och pratar.",
+     "go": "stopp3",
+     "mood": {
+      "_snall": 2
+     }
+    }
+   ]
+  },
+  "stopp3": {
+   "tal": "Du knackar på dörren. Den gamla kvinnan öppnar och tittar på dig med stora ögon. Vad säger du? Kasta tärningen.",
+   "tarning": 6,
+   "next": [
+    {
+     "to": "s3_fel",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "to": "s3_ok",
+     "min": 3,
+     "max": 9
+    }
+   ],
+   "place": "dörr",
+   "plus": [
+    {
+     "if": [
+      "luva"
+     ],
+     "v": 1
+    },
+    {
+     "if": [
+      "familj"
+     ],
+     "v": 1
+    },
+    {
+     "if": [
+      "fin"
+     ],
+     "v": 1
+    }
+   ]
+  },
+  "s3_fel": {
+   "tal": "Du stammar och tappar orden. Hon tittar på dig. Men Tomten hjälper dig. Hon skrattar och säger kom in på kaffe.",
+   "next": "router"
+  },
+  "s3_ok": {
+   "tal": "Du säger precis rätt sak. Hon tittar på dig, och hon blir glad. Hon tar paketet med båda händer och säger kom in på kaffe och kakor.",
+   "next": "router",
+   "mood": {
+    "_klar": 1
+   }
+  },
+  "router": {
+   "who": "tomte",
+   "tal": "Ni sitter i köket hos den gamla kvinnan en stund. Sedan går ni tillbaka till släden. Tomten tittar på dig, och han ser trött och glad ut. Så börjar han tala.",
+   "place": "släde",
+   "next": [
+    {
+     "to": "slut_tomte",
+     "if": [
+      "humör:_klar>=3",
+      "humör:_snall>=1"
+     ]
+    },
+    {
+     "to": "slut_onskan",
+     "if": [
+      "humör:_snall>=2",
+      "humör:_klar<=2"
+     ]
+    },
+    {
+     "to": "slut_hjalper",
+     "if": [
+      "humör:_klar=2",
+      "humör:_snall>=-1",
+      "humör:_snall<=1"
+     ]
+    },
+    {
+     "to": "slut_hjalper",
+     "if": [
+      "humör:_klar>=3",
+      "humör:_snall>=-1",
+      "humör:_snall<=0"
+     ]
+    },
+    {
+     "to": "slut_klantig",
+     "if": [
+      "humör:_klar<=1",
+      "humör:_snall>=-1",
+      "humör:_snall<=1"
+     ]
+    },
+    {
+     "to": "slut_upplaxad",
+     "if": [
+      "humör:_snall<=-2"
+     ]
+    }
+   ]
+  },
+  "slut_tomte": {
+   "who": "tomte",
+   "tal": "Du har jobbat hårt i natt, och du har gjort rätt. Jag är trött. Jag har varit tomte i många år, och jag tror att det är din tur nu. Ta min mössa. Tomten tar av sig mössan och sätter den på ditt huvud. Du känner hur den är varm, och du blir ny. Du är jultomten nu.",
+   "end": "bra"
+  },
+  "slut_hjalper": {
+   "who": "tomte",
+   "tal": "Tack för hjälpen. Det här blev den bästa julafton på länge. Tomten släpper av dig vid huset och ger dig ett litet paket, i fint papper. I den ligger ett par varma handskar och en lapp: Hjälpt av dig, i natt. Du ler hela vägen in.",
+   "end": "bra"
+  },
+  "slut_onskan": {
+   "who": "tomte",
+   "tal": "Tomten tittar på dig med varma ögon. Du har varit bra i dag, mycket. Jag hörde din önskan, förstår du. Jag hör alla önskningar. Sedan lyfter han ett paket ur säcken.",
+   "next": [
+    {
+     "to": "onskan_skridskor",
+     "if": [
+      "w_skridskor"
+     ]
+    },
+    {
+     "to": "onskan_gitarr",
+     "if": [
+      "w_gitarr"
+     ]
+    },
+    {
+     "to": "onskan_resa",
+     "if": [
+      "w_resa"
+     ]
+    }
+   ]
+  },
+  "onskan_skridskor": {
+   "tal": "I paketet ligger ett par nya skridskor, precis som du önskade. Du går ut på den frusna sjön nästa dag och åker som aldrig förr. Det var{vara} bra.",
+   "end": "bra"
+  },
+  "onskan_gitarr": {
+   "tal": "I paketet ligger en fin gitarr, precis som du önskade. Du spelar hela kvällen, och alla lyssnar. Morfar sjunger med.",
+   "end": "bra"
+  },
+  "onskan_resa": {
+   "tal": "I paketet ligger en biljett och en liten karta. Du ska åka långt bort, precis som du önskade. Du håller den hårt i handen.",
+   "end": "bra"
+  },
+  "slut_ovantad": {
+   "tal": "Nästa morgon ligger ett litet paket under granen. På det står ditt namn. Du öppnar det, och där ligger en gammal klocka. Det är inte vad du önskade, men den går, och på baksidan står: Från någon som tackar.",
+   "end": "bra"
+  },
+  "slut_klantig": {
+   "tal": "Allt går fel på vägen. Du ramlar ur släden i snön, du tappar en säck, och ett paket faller i vattnet. Tomten skrattar mycket. Till slut kommer ni hem, våta och glada. Du får inte din önskan, men du får en kaka och en kram.",
+   "end": "knasig"
+  },
+  "slut_upplaxad": {
+   "who": "tomte",
+   "tal": "Tomten sätter sig på släden och ser på dig. Jag har sett många. Jag ser dem som hjälper och dem som går bort. I dag valde du fel, igen och igen. Du får inget paket. Sedan lyfter släden, och du står i regnet.",
+   "end": "miss"
+  },
+  "slut_ingen": {
+   "tal": "På morgonen tittar du under granen. Där finns klappar till Siri, till Morfar och till alla andra. Inga till dig. Du letar bakom granen och under bordet. Ingenting. Det är tyst i rummet, och Siri tittar bort.",
+   "end": "miss"
+  }
+ }
+}

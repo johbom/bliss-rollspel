@@ -46,3 +46,9 @@ Bara ord som finns i BCI:s ordförråd med svensk glosa får användas. Testerna
 ## Slut
 
 `end` är `bra`, `vanlig`, `knasig` eller `miss`. `miss` är ett misslyckande: det öppnar inte nästa äventyr. Låt slutet bero på spelarens val genom flaggor och villkor (`"go": [{"to":"slut","if":["flagga"]}, …]`), och ha minst ett `miss` som man kan nå genom att välja fel.
+
+## Tärning, dolda poäng och alltid öppna äventyr
+
+- **Tärning:** en nod med `"tarning": 6` och utan val visar en tärning. Slaget går till den `next`-post där `min <= summa <= max`. `"plus": [{"if": ["flagga"], "v": 1}]` lägger till bonus när villkoret stämmer. Posterna måste täcka 1..sidor (testas).
+- **Dolda poäng:** humörnycklar som börjar med `_` (t.ex. `_snall`) behöver inte vara en person. De syns inte, men kan användas i villkor som `"humör:_snall>=2"`.
+- **`"fri": true`** i `stories/index.json` gör att äventyret alltid är öppet, även före de andra.

@@ -55,6 +55,11 @@ function fillBliss(root = document) {
 }
 const plain = (src) => (Array.isArray(src) ? src.join(' ').replace(/ ([?!.])/g, '$1') : clean(typeof src === 'string' ? src : src.tal || (src.say || []).join(' ')));
 
+// ---------------------------------------------------------------- tärning
+const PIPS = { 1: [[5, 5]], 2: [[2.5, 2.5], [7.5, 7.5]], 3: [[2.5, 2.5], [5, 5], [7.5, 7.5]], 4: [[2.5, 2.5], [7.5, 2.5], [2.5, 7.5], [7.5, 7.5]],
+  5: [[2.5, 2.5], [7.5, 2.5], [5, 5], [2.5, 7.5], [7.5, 7.5]], 6: [[2.5, 2.5], [7.5, 2.5], [2.5, 5], [7.5, 5], [2.5, 7.5], [7.5, 7.5]] };
+const dieSVG = (n, px = 44) => `<svg class="die" viewBox="0 0 10 10" width="${px}" height="${px}" aria-hidden="true"><rect x=".5" y=".5" width="9" height="9" rx="2" fill="var(--panel)" stroke="currentColor" stroke-width=".6"/>${(PIPS[n] || []).map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".75" fill="currentColor"/>`).join('')}</svg>`;
+
 // ---------------------------------------------------------------- tal
 const CAN_SPEAK = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
 function speak(text) {
@@ -83,11 +88,16 @@ async function load() {
   }
   return true;
 }
-const unlocked = (i) => P.set.open || i === 0 || (!!P.done[INDEX[i - 1].id] && P.done[INDEX[i - 1].id].won !== false);
+/** Äventyren öppnas i tur och ordning; ett med "fri": true är alltid öppet och räknas inte i kedjan. */
+const unlocked = (i) => {
+  if (P.set.open || INDEX[i].fri) return true;
+  let j = i - 1; while (j >= 0 && INDEX[j].fri) j--;
+  return j < 0 || (!!P.done[INDEX[j].id] && P.done[INDEX[j].id].won !== false);
+};
 const endsOf = (st) => Object.entries(st.nodes).filter(([, n]) => n.end).map(([id, n]) => ({ id, kind: n.end }));
 
 // ---------------------------------------------------------------- menyn
-const HUES = ['#e07a5f', '#3d8f8f', '#8a63c4', '#d9a21b', '#4c8bd6', '#c4577f'];
+const HUES = ['#e07a5f', '#3d8f8f', '#8a63c4', '#d9a21b', '#4c8bd6', '#c4577f', '#c23b3b'];
 const hueOf = (id) => HUES[Math.max(0, INDEX.findIndex((e) => e.id === id)) % HUES.length];
 function menu() {
   story = state = view = null; FIT = 1;
@@ -99,7 +109,7 @@ function menu() {
   const wide = window.innerWidth >= 720, cols = wide ? 3 : 2, rows = Math.ceil(INDEX.length / cols);
   let sc = Math.min(1.05, ((window.innerHeight - 56 - 88) / rows) / (wide ? 300 : 270));
   const paint = () => {
-    app.innerHTML = `<h2 class="lead">${instr('välja äventyr', 'Välj ett äventyr', { scale: 0.62 })}</h2><ul class="stories" style="--cols:${cols}">${INDEX.map((e, i) => {
+    app.innerHTML = `<h2 class="lead">${instr('välja äventyr', 'Välj ett äventyr', { scale: rows > 3 ? 0.42 : 0.62 })}</h2><ul class="stories" style="--cols:${cols}">${INDEX.map((e, i) => {
       const st = STORIES[e.id], open = unlocked(i), done = P.done[e.id], ends = endsOf(st), got = done ? Object.keys(done.ends || {}).length : 0;
       const prog = done ? `<span class="got" aria-label="${got} av ${ends.length} slut">${got}<i>/</i>${ends.length}</span>` : '';
       return `<li><button type="button" class="story${open ? '' : ' locked'}" style="--h:${hueOf(e.id)}" data-story="${e.id}" ${open ? '' : 'disabled'} aria-label="${esc(st.title)}${open ? '' : ' – låst'}">
@@ -111,7 +121,7 @@ function menu() {
   paint();
   window.scrollTo(0, 0);
   const tooBig = () => document.documentElement.scrollHeight > window.innerHeight + 1 || [...app.querySelectorAll('.cover')].some((c) => c.scrollWidth > c.clientWidth + 1);
-  for (let n = 0; n < 14 && sc > 0.3 && tooBig(); n++) { sc *= 0.92; paint(); }
+  for (let n = 0; n < 30 && sc > 0.15 && tooBig(); n++) { sc *= 0.92; paint(); }
 }
 let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!story && INDEX.length) menu(); }, 150); });
 
@@ -163,11 +173,13 @@ function paint() {
   } else if (v.choices.length) {
     choices = `<div class="q">${instr('jag göra vad ?', 'Vad gör du?', { scale: 0.8 })}</div><ol class="choices" aria-label="Vad gör du?">${v.choices.map((c, k) => `<li><button type="button" class="choice" data-choice="${c.i}" aria-label="${esc(plain(c))}">
       <kbd aria-hidden="true">${k + 1}</kbd><span class="c-sym">${sentence(c, { scale: 0.9 })}</span></button>${CAN_SPEAK && P.set.speak ? `<button type="button" class="ear" data-ear="${c.i}" aria-label="Lyssna: ${esc(plain(c))}">🔊</button>` : ''}</li>`).join('')}</ol>`;
+  } else if (v.tarning) {
+    choices = `<div class="actions"><button type="button" class="primary go dice-btn" data-act="next" aria-label="Kasta tärningen"><span class="die-wrap">${dieSVG(1 + Math.floor(Math.random() * 6), 46)}</span>${instr('kasta tärning', 'Kasta tärningen', { scale: 0.7 })}</button></div>`;
   } else {
     choices = `<div class="actions"><button type="button" class="primary go" data-act="next" aria-label="Fortsätt">${instr('fortsätta', 'Fortsätt', { scale: 0.75 * Math.max(FIT, 0.65), bare: true })}</button></div>`;
   }
   app.innerHTML = `<div class="scene${v.who ? '' : ' narr'}" style="--c:${ch ? colorOf(v.who) : 'var(--dim)'}">
-    <div class="bar">${place}<span class="grow"></span>${inv ? `<span class="items" aria-label="Du har">${inv}</span>` : ''}<span class="moods">${moods}</span></div>
+    <div class="bar">${place}${v.kast ? `<span class="kast" aria-label="Tärningen visade ${v.kast.roll}${v.kast.bonus ? ' plus ' + v.kast.bonus : ''}">${dieSVG(v.kast.roll, 34)}${v.kast.bonus ? `<b>+${v.kast.bonus}</b>` : ''}</span>` : ''}<span class="grow"></span>${inv ? `<span class="items" aria-label="Du har">${inv}</span>` : ''}<span class="moods">${moods}</span></div>
     <div class="speaker">${ch ? `<div class="avatar" aria-hidden="true">${sym1(ch.sym, 2.6)}</div>` : ''}
       <div class="bubble"><div class="who">${ch ? esc(ch.name) + (ch.roll && !document.body.classList.contains('tight') ? ' · ' + esc(ch.roll) : '') : 'Berättare'}</div>
         <div class="line" role="group" aria-label="${esc(text)}">${sentence(v, { scale: 0.9 })}</div>
@@ -210,7 +222,10 @@ app.addEventListener('click', (e) => {
   if (b.dataset.act === 'menu') return menu();
   if (b.dataset.act === 'again') return play();
   if (b.dataset.act === 'start') return play();
-  if (b.dataset.act === 'next') return next();
+  if (b.dataset.act === 'next') {
+    if (view && view.tarning) { const d = b.querySelector('.die-wrap'); b.disabled = true; let n = 0; const t = setInterval(() => { d.innerHTML = dieSVG(1 + Math.floor(Math.random() * 6), 46); if (++n > 7) { clearInterval(t); next(); } }, 80); return; }
+    return next();
+  }
   if (b.dataset.choice != null) return choose(+b.dataset.choice);
   if (b.dataset.ear != null) {
     if (b.dataset.ear === 'line') return speak(plain(view));

@@ -69,12 +69,26 @@
       end: n.end || null,
       choices: (n.choices || []).map((c, i) => ({ i, say: c.say || null, tal: c.tal || '' })).filter((c) => allOk(state, n.choices[c.i].if)),
       next: n.next ? { say: n.nextSay || null } : null,
+      tarning: n.tarning ? { sides: n.tarning } : null,   // noden slutar med ett tärningskast (se choose)
+      kast: state.kast || null,                            // {roll, bonus, total, sides}: kastet som ledde hit
     };
   }
   /** Ett val (index i nodens val) eller – utan val – "Fortsätt". Returnerar den nya noden. */
   function choose(story, state, i, rnd = Math.random) {
     const n = story.nodes[state.node];
     let go;
+    state.kast = null;
+    if (n.tarning && !(n.choices && n.choices.length)) {
+      // tärning: slå 1..n, lägg till plus (villkorade bonusar) och ta det utfall vars min..max rymmer summan
+      const roll = 1 + Math.floor(rnd() * n.tarning);
+      const bonus = (n.plus || []).reduce((s2, p) => s2 + (allOk(state, p.if) ? (p.v || 1) : 0), 0);
+      const total = roll + bonus;
+      const hit = (n.next || []).find((o) => allOk(state, o.if) && total >= (o.min ?? 1) && total <= (o.max ?? 99)) || (n.next || [])[n.next.length - 1];
+      state.steps++;
+      enter(story, state, hit.to);
+      state.kast = { roll, bonus, total, sides: n.tarning };
+      return view(story, state);
+    }
     if (n.choices && n.choices.length) {
       const c = n.choices[i];
       if (!c || !allOk(state, c.if)) throw new Error('Ogiltigt val');
