@@ -333,7 +333,7 @@
    ]
   },
   "bak_bran": {
-   "tal": "Ugnen var{vara} för varm! Bullarna är svarta på botten. Morfar säger att det är hans fel. Det är det inte.",
+   "tal": "Ugnen var{vara} för varm! Bullarna är svarta. Morfar säger att det är hans fel. Det är det inte. Det är ingen bulle som går att ge bort.",
    "next": [
     {
      "to": "kvall0",
@@ -373,7 +373,10 @@
     "done_bak",
     "bran"
    ],
-   "give": "bulle"
+   "mood": {
+    "_klar": -1,
+    "morfar": -1
+   }
   },
   "bak_bra": {
    "tal": "Bullarna kommer ut mjuka och fina. Det luktar fint i hela huset. Siri kommer och tar en bit, och hon säger ingenting. Det är ett bra tecken.",
@@ -463,7 +466,8 @@
    ],
    "give": "bulle",
    "mood": {
-    "morfar": 2
+    "morfar": 2,
+    "_klar": 1
    }
   },
   "gran1": {
@@ -674,10 +678,12 @@
     }
    ],
    "set": [
-    "done_gran"
+    "done_gran",
+    "gran_mork"
    ],
    "mood": {
-    "siri": -1
+    "siri": -1,
+    "_klar": -1
    }
   },
   "gran_klar": {
@@ -721,7 +727,8 @@
     "done_gran"
    ],
    "mood": {
-    "siri": 1
+    "siri": 1,
+    "_klar": 1
    }
   },
   "tid1": {
@@ -833,10 +840,12 @@
     }
    ],
    "set": [
-    "done_tid"
+    "done_tid",
+    "ingen_tid"
    ],
    "mood": {
-    "_snall": -1
+    "_snall": -1,
+    "_klar": -1
    }
   },
   "tid_ok": {
@@ -1088,8 +1097,13 @@
     }
    ],
    "set": [
-    "done_klapp"
-   ]
+    "done_klapp",
+    "klapp_dalig"
+   ],
+   "mood": {
+    "siri": -1,
+    "_klar": -1
+   }
   },
   "affar_bra": {
    "tal": "Du hittar en bok till Siri och en varm halsduk till Morfar.",
@@ -1179,7 +1193,8 @@
    "mood": {
     "siri": 2,
     "morfar": 2,
-    "_snall": 1
+    "_snall": 1,
+    "_klar": 1
    }
   },
   "gora": {
@@ -1436,25 +1451,41 @@
    "place": "kök",
    "next": [
     {
+     "to": "middag_mork",
+     "if": [
+      "gran_mork"
+     ]
+    },
+    {
      "to": "middag_bullar",
      "if": [
-      "perfekt"
+      "perfekt",
+      "!gran_mork"
      ]
     },
     {
      "to": "middag_bran",
      "if": [
-      "bran"
+      "bran",
+      "!gran_mork"
      ]
     },
     {
      "to": "middag_vanlig",
      "if": [
       "!perfekt",
-      "!bran"
+      "!bran",
+      "!gran_mork"
      ]
     }
    ]
+  },
+  "middag_mork": {
+   "tal": "Granen står mörk i hörnet, för lamporna fungerar inte. Siri säger inget. Morfar försöker prata om bullarna, men alla tittar på granen. Det blir en tyst middag.",
+   "next": "middag2",
+   "mood": {
+    "siri": -1
+   }
   },
   "middag_bullar": {
    "tal": "Morfar tackar för bullarna. Han säger att de är de bästa han någonsin har ätit. Alla tittar på dig. Du blir röd.",
@@ -1690,7 +1721,10 @@
    "next": "fri_hjalp",
    "set": [
     "blot"
-   ]
+   ],
+   "mood": {
+    "_klar": -1
+   }
   },
   "fri_hjalp": {
    "tal": "Då kommer Siri och Morfar ut. De ser Tomten och säger inget. Sedan hjälper de till, och alla drar tillsammans.",
@@ -1715,7 +1749,8 @@
    "tal": "Släden kommer fri direkt! Tomten tittar på dig. Du är stark! Du skrattar.",
    "next": "erbj",
    "mood": {
-    "_snall": 1
+    "_snall": 1,
+    "_klar": 1
    }
   },
   "erbj": {
@@ -1746,13 +1781,21 @@
     {
      "to": "slut_onskan",
      "if": [
-      "humör:_snall>=2"
+      "humör:_snall>=2",
+      "humör:_klar>=-1"
      ]
     },
     {
      "to": "slut_ovantad",
      "if": [
       "humör:_snall<2"
+     ]
+    },
+    {
+     "to": "slut_ovantad",
+     "if": [
+      "humör:_snall>=2",
+      "humör:_klar<=-2"
      ]
     }
    ]
@@ -1833,7 +1876,10 @@
   },
   "s1_fel": {
    "tal": "Ett paket faller i golvet. En hund skäller, och ett barn ropar Mamma! Du springer tillbaka till släden, och Tomten skrattar högt. Det gick, men nästan inte.",
-   "next": "slade3"
+   "next": "slade3",
+   "mood": {
+    "_klar": -1
+   }
   },
   "s1_ok": {
    "tal": "Allt går bra. Du lägger paketen vid granen och tar en kaka från bordet. Du går tyst tillbaka. Tomten blinkar åt dig, och släden lyfter igen.",
@@ -1901,7 +1947,10 @@
   },
   "s2_fel": {
    "tal": "Släden gungar. Du tappar kontrollen en kort stund, men Tomten tar tyglarna och drar upp den igen. Hjärtat slår hårt i bröstet. Ni skrattar nervöst.",
-   "next": "slade4"
+   "next": "slade4",
+   "mood": {
+    "_klar": -1
+   }
   },
   "s2_ok": {
    "tal": "Du håller tyglarna lugnt, och släden svänger mjukt genom vinden. Tomten ler och säger att han inte har sett någon göra så bra på mycket länge.",
@@ -1975,7 +2024,10 @@
   },
   "s3_fel": {
    "tal": "Du stammar och tappar orden. Hon tittar på dig. Men Tomten hjälper dig. Hon skrattar och säger kom in på kaffe.",
-   "next": "router"
+   "next": "router",
+   "mood": {
+    "_klar": -1
+   }
   },
   "s3_ok": {
    "tal": "Du säger precis rätt sak. Hon tittar på dig, och hon blir glad. Hon tar paketet med båda händer och säger kom in på kaffe och kakor.",
@@ -1992,39 +2044,47 @@
     {
      "to": "slut_tomte",
      "if": [
-      "humör:_klar>=3",
-      "humör:_snall>=1"
+      "humör:_snall>=1",
+      "humör:_klar>=3"
      ]
     },
     {
      "to": "slut_onskan",
      "if": [
       "humör:_snall>=2",
+      "humör:_klar>=-1",
       "humör:_klar<=2"
      ]
     },
     {
      "to": "slut_hjalper",
      "if": [
-      "humör:_klar=2",
+      "humör:_snall<=0",
       "humör:_snall>=-1",
-      "humör:_snall<=1"
+      "humör:_klar>=2"
      ]
     },
     {
      "to": "slut_hjalper",
      "if": [
-      "humör:_klar>=3",
-      "humör:_snall>=-1",
-      "humör:_snall<=0"
+      "humör:_snall=1",
+      "humör:_klar=2"
      ]
     },
     {
      "to": "slut_klantig",
      "if": [
-      "humör:_klar<=1",
+      "humör:_snall<=1",
       "humör:_snall>=-1",
-      "humör:_snall<=1"
+      "humör:_klar<=1",
+      "humör:_klar>=-1"
+     ]
+    },
+    {
+     "to": "slut_sen",
+     "if": [
+      "humör:_snall>=-1",
+      "humör:_klar<=-2"
      ]
     },
     {
@@ -2122,6 +2182,11 @@
   "slut_upplaxad": {
    "who": "tomte",
    "tal": "Tomten sätter sig på släden och ser på dig. Jag har sett många. Jag ser dem som hjälper och dem som går bort. I dag valde du fel, igen och igen. Du får inget paket. Sedan lyfter släden, och du står i regnet.",
+   "end": "miss"
+  },
+  "slut_sen": {
+   "who": "tomte",
+   "tal": "Allt har gått fel i natt. Släden kommer för sent, och många paket ligger i säcken. Tomten är tyst. Han släpper av dig vid huset, och han säger inte mycket. Du går in i det mörka huset. Granen står där, men inget paket ligger under den.",
    "end": "miss"
   },
   "slut_ingen": {

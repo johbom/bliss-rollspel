@@ -83,9 +83,9 @@ for (const { id } of index) {
   check(T('minst två olika slut'), new Set(ends.map((x) => nodes[x].end + x)).size >= 2 && ends.length >= 2);
   // slumpspelning: alltid ett slut, aldrig ett fel
   const seen = new Set(); let err = null, stuck = 0;
-  for (let g = 0; g < 400 && !err; g++) {
+  for (let g = 0; g < 1500 && !err; g++) {
     try {
-      const s = Story.start(st, g < 200 ? allKeeps : {}); let v = Story.view(st, s), guard = 0;
+      const s = Story.start(st, g < 750 ? allKeeps : {}); let v = Story.view(st, s), guard = 0;
       while (!v.end && guard++ < 300) {
         if (!v.choices.length && !v.next) { err = `fastnade i ${v.id}`; break; }
         v = Story.choose(st, s, v.choices.length ? v.choices[Math.floor(rnd() * v.choices.length)].i : 0, rnd);

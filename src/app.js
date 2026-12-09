@@ -111,7 +111,7 @@ function menu() {
   const paint = () => {
     app.innerHTML = `<h2 class="lead">${instr('välja äventyr', 'Välj ett äventyr', { scale: rows > 3 ? 0.42 : 0.62 })}</h2><ul class="stories" style="--cols:${cols}">${INDEX.map((e, i) => {
       const st = STORIES[e.id], open = unlocked(i), done = P.done[e.id], ends = endsOf(st), got = done ? Object.keys(done.ends || {}).length : 0;
-      const prog = done ? `<span class="got" aria-label="${got} av ${ends.length} slut">${got}<i>/</i>${ends.length}</span>` : '';
+      const prog = "";
       return `<li><button type="button" class="story${open ? '' : ' locked'}" style="--h:${hueOf(e.id)}" data-story="${e.id}" ${open ? '' : 'disabled'} aria-label="${esc(st.title)}${open ? '' : ' – låst'}">
         <span class="cover">${open ? sentence(st.titel, { scale: sc }) : sym1('lås', 1.5 * sc)}</span>
         <span class="story-meta"><b>${esc(st.title)}</b>${wide ? `<small>${esc(st.intro || '')}</small>` : ''}
@@ -168,7 +168,6 @@ function paint() {
   if (v.end) {
     const [ks, kt, kv] = ['slut', 'slut', 'Slut'];
     choices = `<div class="end"><h2 class="end-t">${instr(kt, kv, { scale: 1.5 })}</h2>
-      <p class="small">${endsFound()}</p>
       <div class="actions"><button type="button" class="primary" data-act="again" aria-label="Spela igen">${instr('spela igen', 'Spela igen', { scale: 0.85 })}</button><button type="button" class="ghost" data-act="menu" aria-label="Till äventyren">${instr('tillbaka äventyr', 'Till äventyren', { scale: 0.85 })}</button></div></div>`;
   } else if (v.choices.length) {
     choices = `<div class="q">${instr('jag göra vad ?', 'Vad gör du?', { scale: 0.8 })}</div><ol class="choices" aria-label="Vad gör du?">${v.choices.map((c, k) => `<li><button type="button" class="choice" data-choice="${c.i}" aria-label="${esc(plain(c))}">
@@ -197,10 +196,6 @@ function render(first, quiet) {
   if (!quiet) autoSpeak(text);
   if (!first) (app.querySelector('.choice, .go, .end .primary') || app).focus({ preventScroll: false });
   else { window.scrollTo(0, 0); app.focus({ preventScroll: true }); }
-}
-function endsFound() {
-  const total = endsOf(story).length, got = Object.keys((P.done[story.id] || {}).ends || {}).length;
-  return `Slut du hittat: ${got} av ${total}`;
 }
 function choose(i) {
   view = RollspelStory.choose(story, state, i);
