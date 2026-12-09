@@ -218,9 +218,234 @@
     }
    ]
   },
+  "dag_bak": {
+   "tal": "Det luktar bulle i hela huset. Siri sätter ett streck på listan. Vad är nästa sak?",
+   "place": "kök",
+   "choices": [
+    {
+     "tal": "Baka bullar.",
+     "go": "bak1",
+     "if": [
+      "!done_bak"
+     ]
+    },
+    {
+     "tal": "Gör granen fin.",
+     "go": "gran1",
+     "if": [
+      "!done_gran"
+     ]
+    },
+    {
+     "tal": "Hämta tidningen.",
+     "go": "tid1",
+     "if": [
+      "!done_tid"
+     ]
+    },
+    {
+     "tal": "Ordna klappar.",
+     "go": "klapp1",
+     "if": [
+      "!done_klapp"
+     ]
+    },
+    {
+     "tal": "Titta på himlen.",
+     "go": "himmel",
+     "if": [
+      "!himmel"
+     ]
+    },
+    {
+     "tal": "Sluta nu.",
+     "go": "slarv"
+    }
+   ]
+  },
+  "dag_gran": {
+   "tal": "Granen står klar i hörnet. Siri tittar på listan och på dig. Vad gör du nu?",
+   "place": "kök",
+   "choices": [
+    {
+     "tal": "Baka bullar.",
+     "go": "bak1",
+     "if": [
+      "!done_bak"
+     ]
+    },
+    {
+     "tal": "Gör granen fin.",
+     "go": "gran1",
+     "if": [
+      "!done_gran"
+     ]
+    },
+    {
+     "tal": "Hämta tidningen.",
+     "go": "tid1",
+     "if": [
+      "!done_tid"
+     ]
+    },
+    {
+     "tal": "Ordna klappar.",
+     "go": "klapp1",
+     "if": [
+      "!done_klapp"
+     ]
+    },
+    {
+     "tal": "Titta på himlen.",
+     "go": "himmel",
+     "if": [
+      "!himmel"
+     ]
+    },
+    {
+     "tal": "Sluta nu.",
+     "go": "slarv"
+    }
+   ]
+  },
+  "dag_tid": {
+   "tal": "Du lägger tidningen på bordet. Siri sätter ett streck på listan. Vad mer finns att göra?",
+   "place": "kök",
+   "choices": [
+    {
+     "tal": "Baka bullar.",
+     "go": "bak1",
+     "if": [
+      "!done_bak"
+     ]
+    },
+    {
+     "tal": "Gör granen fin.",
+     "go": "gran1",
+     "if": [
+      "!done_gran"
+     ]
+    },
+    {
+     "tal": "Hämta tidningen.",
+     "go": "tid1",
+     "if": [
+      "!done_tid"
+     ]
+    },
+    {
+     "tal": "Ordna klappar.",
+     "go": "klapp1",
+     "if": [
+      "!done_klapp"
+     ]
+    },
+    {
+     "tal": "Titta på himlen.",
+     "go": "himmel",
+     "if": [
+      "!himmel"
+     ]
+    },
+    {
+     "tal": "Sluta nu.",
+     "go": "slarv"
+    }
+   ]
+  },
+  "dag_klapp": {
+   "tal": "Klapparna ligger gömda i garderoben. Listan blir kortare. Vad kommer nu?",
+   "place": "kök",
+   "choices": [
+    {
+     "tal": "Baka bullar.",
+     "go": "bak1",
+     "if": [
+      "!done_bak"
+     ]
+    },
+    {
+     "tal": "Gör granen fin.",
+     "go": "gran1",
+     "if": [
+      "!done_gran"
+     ]
+    },
+    {
+     "tal": "Hämta tidningen.",
+     "go": "tid1",
+     "if": [
+      "!done_tid"
+     ]
+    },
+    {
+     "tal": "Ordna klappar.",
+     "go": "klapp1",
+     "if": [
+      "!done_klapp"
+     ]
+    },
+    {
+     "tal": "Titta på himlen.",
+     "go": "himmel",
+     "if": [
+      "!himmel"
+     ]
+    },
+    {
+     "tal": "Sluta nu.",
+     "go": "slarv"
+    }
+   ]
+  },
+  "dag_himmel": {
+   "tal": "Du kommer in igen med kall näsa. Listan hänger på kylskåpet. Vad gör du nu?",
+   "place": "kök",
+   "choices": [
+    {
+     "tal": "Baka bullar.",
+     "go": "bak1",
+     "if": [
+      "!done_bak"
+     ]
+    },
+    {
+     "tal": "Gör granen fin.",
+     "go": "gran1",
+     "if": [
+      "!done_gran"
+     ]
+    },
+    {
+     "tal": "Hämta tidningen.",
+     "go": "tid1",
+     "if": [
+      "!done_tid"
+     ]
+    },
+    {
+     "tal": "Ordna klappar.",
+     "go": "klapp1",
+     "if": [
+      "!done_klapp"
+     ]
+    },
+    {
+     "tal": "Titta på himlen.",
+     "go": "himmel",
+     "if": [
+      "!himmel"
+     ]
+    },
+    {
+     "tal": "Sluta nu.",
+     "go": "slarv"
+    }
+   ]
+  },
   "himmel": {
    "tal": "Du går ut på trappan och tittar upp. Molnen är grå och tunga. Luften är kall, och den luktar lite som snö. Kanske, kanske.",
-   "next": "dag",
+   "next": "dag_himmel",
    "set": [
     "himmel"
    ]
@@ -345,25 +570,25 @@
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_bak",
      "if": [
       "!done_bak"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_bak",
      "if": [
       "!done_gran"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_bak",
      "if": [
       "!done_tid"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_bak",
      "if": [
       "!done_klapp"
      ]
@@ -391,25 +616,25 @@
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_bak",
      "if": [
       "!done_bak"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_bak",
      "if": [
       "!done_gran"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_bak",
      "if": [
       "!done_tid"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_bak",
      "if": [
       "!done_klapp"
      ]
@@ -436,25 +661,25 @@
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_bak",
      "if": [
       "!done_bak"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_bak",
      "if": [
       "!done_gran"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_bak",
      "if": [
       "!done_tid"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_bak",
      "if": [
       "!done_klapp"
      ]
@@ -653,25 +878,25 @@
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_gran",
      "if": [
       "!done_bak"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_gran",
      "if": [
       "!done_gran"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_gran",
      "if": [
       "!done_tid"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_gran",
      "if": [
       "!done_klapp"
      ]
@@ -699,25 +924,25 @@
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_gran",
      "if": [
       "!done_bak"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_gran",
      "if": [
       "!done_gran"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_gran",
      "if": [
       "!done_tid"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_gran",
      "if": [
       "!done_klapp"
      ]
@@ -815,25 +1040,25 @@
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_tid",
      "if": [
       "!done_bak"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_tid",
      "if": [
       "!done_gran"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_tid",
      "if": [
       "!done_tid"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_tid",
      "if": [
       "!done_klapp"
      ]
@@ -920,25 +1145,25 @@
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_tid",
      "if": [
       "!done_bak"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_tid",
      "if": [
       "!done_gran"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_tid",
      "if": [
       "!done_tid"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_tid",
      "if": [
       "!done_klapp"
      ]
@@ -987,25 +1212,25 @@
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_bak"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_gran"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_tid"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_klapp"
      ]
@@ -1072,25 +1297,25 @@
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_bak"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_gran"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_tid"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_klapp"
      ]
@@ -1118,25 +1343,25 @@
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_bak"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_gran"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_tid"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_klapp"
      ]
@@ -1163,25 +1388,25 @@
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_bak"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_gran"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_tid"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_klapp"
      ]
@@ -1227,25 +1452,25 @@
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_bak"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_gran"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_tid"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_klapp"
      ]
@@ -1273,25 +1498,25 @@
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_bak"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_gran"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_tid"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_klapp"
      ]
@@ -1317,25 +1542,25 @@
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_bak"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_gran"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_tid"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_klapp"
      ]
@@ -1358,25 +1583,25 @@
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_bak"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_gran"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_tid"
      ]
     },
     {
-     "to": "dag",
+     "to": "dag_klapp",
      "if": [
       "!done_klapp"
      ]
