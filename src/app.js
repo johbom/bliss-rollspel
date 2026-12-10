@@ -117,7 +117,7 @@ function speak(text, main = false, marks = null, done = null) {
 /** Sidans text: berättartexten och repliken, med markering. */
 function speakView(main = false) {
   if (!view) return;
-  const parts = []; if (picked) parts.push({ raw: picked.tal, root: app.querySelector('.echo .mening'), pre: 'Du valde: ' });
+  const parts = []; if (picked) parts.push({ raw: picked.tal, root: app.querySelector('.echo .mening') });
   if (view.ber) parts.push({ raw: view.ber, root: app.querySelector('.ber .mening') });
   parts.push({ raw: view.tal, root: app.querySelector('.line .mening') });
   if (view.sedan) parts.push({ raw: view.sedan, root: app.querySelector('.sedan .mening') });
@@ -259,7 +259,7 @@ function paint() {
   }
   app.innerHTML = `<div class="scene${v.who ? '' : ' narr'}" style="--c:${ch ? colorOf(v.who) : 'var(--dim)'}">
     <div class="bar">${place}${v.kast ? `<span class="kast${v.kast.ok === null ? '' : v.kast.ok > 0 ? ' ok' : ' nok'}${Math.abs(v.kast.ok || 0) > 1 || v.kast.ok === -1 ? ' stor' : ''}" aria-label="Tärningen visade ${v.kast.roll}${v.kast.bonus ? ' plus ' + v.kast.bonus : ''}${v.kast.ok === null ? '' : '. ' + KAST[v.kast.ok][1]}">${dieSVG(v.kast.roll, 34)}${v.kast.bonus ? `<b>+${v.kast.bonus}</b>` : ''}${v.kast.ok === null ? '' : `<b class="res">${KAST[v.kast.ok][0]}</b>`}</span>` : ''}<span class="grow"></span>${inv ? `<span class="items" aria-label="Du har">${inv}</span>` : ''}<span class="moods">${moods}</span></div>
-    ${picked ? `<div class="echo" role="group" aria-label="Du valde: ${esc(plain(picked))}"><span class="echo-who">Du</span>${sentence(picked, { scale: 0.6 })}</div>` : ''}
+    ${picked ? `<div class="echo" role="group" aria-label="Du: ${esc(plain(picked))}"><span class="echo-who">Du</span>${sentence(picked, { scale: 0.6 })}</div>` : ''}
     ${v.ber ? `<div class="ber" role="group" aria-label="${esc(plain({ tal: v.ber }))}">${sentence({ tal: v.ber }, { scale: 0.75 })}</div>` : ''}
     <div class="speaker">${ch ? `<div class="avatar" aria-hidden="true">${sym1(ch.sym, 2.6)}</div>` : ''}
       <div class="bubble"><div class="who">${ch ? esc(ch.name) + (ch.roll && !document.body.classList.contains('tight') ? ' · ' + esc(ch.roll) : '') : 'Berättare'}</div>
@@ -275,7 +275,7 @@ function render(first, quiet) {
   const over = () => document.documentElement.scrollHeight > window.innerHeight + 1;
   while (FIT > 0.25 && over()) { FIT *= 0.92; document.body.classList.toggle('tight', FIT < 0.8); paint(); }
   app.style.setProperty('--fit', Math.max(FIT, 0.35));
-  $('sr').textContent = (picked ? 'Du valde: ' + plain(picked) + '. ' : '') + (v.ber ? plain({ tal: v.ber }) + ' ' : '') + (ch ? ch.name + ': ' : '') + text + (v.sedan ? ' ' + plain({ tal: v.sedan }) : '');
+  $('sr').textContent = (picked ? plain(picked) + ' ' : '') + (v.ber ? plain({ tal: v.ber }) + ' ' : '') + (ch ? ch.name + ': ' : '') + text + (v.sedan ? ' ' + plain({ tal: v.sedan }) : '');
   if (!quiet && P.set.speak) speakView(true);
   if (!first) (app.querySelector('.choice, .go, .end .primary') || app).focus({ preventScroll: false });
   else { window.scrollTo(0, 0); app.focus({ preventScroll: true }); }
@@ -317,7 +317,7 @@ function saga() {
   app.innerHTML = `<div class="saga"><div class="saga-top"><button type="button" class="ghost" data-act="saga-back" aria-label="Tillbaka till slutet">${instr('tillbaka', 'Tillbaka', { scale: 0.5 })}</button>
     <h2>${sentence(story.titel, { scale: 0.7 })}</h2>${CAN_SPEAK ? '<button type="button" class="ear" data-ear="saga" aria-label="Läs upp hela berättelsen">🔊</button>' : ''}</div>
     <ol class="saga-list">${log.map((e, k) => `<li class="saga-p" data-saga="${k}">
-      ${e.picked ? `<div class="echo"><span class="echo-who">Du</span>${sentence(e.picked, sm)}<span class="sr-only">Du valde: ${esc(plain(e.picked))}</span></div>` : ''}
+      ${e.picked ? `<div class="echo"><span class="echo-who">Du</span>${sentence(e.picked, sm)}<span class="sr-only">Du: ${esc(plain(e.picked))}</span></div>` : ''}
       ${e.ber ? `<div class="ber">${sentence({ tal: e.ber }, sm)}<span class="sr-only">${esc(plain({ tal: e.ber }))}</span></div>` : ''}
       <div class="saga-line">${e.who ? `<b>${esc(e.who)}</b>` : ''}${sentence({ tal: e.tal }, sm)}<span class="sr-only">${e.who ? esc(e.who) + ': ' : ''}${esc(plain({ tal: e.tal }))}</span></div>
       ${e.sedan ? `<div class="ber">${sentence({ tal: e.sedan }, sm)}<span class="sr-only">${esc(plain({ tal: e.sedan }))}</span></div>` : ''}</li>`).join('')}</ol></div>`;
@@ -326,7 +326,7 @@ function saga() {
 }
 function sagaParts(li, k) {
   const e = log[k], q = (sel) => li.querySelectorAll(sel), parts = [];
-  if (e.picked) parts.push({ raw: e.picked.tal, root: li.querySelector('.echo .mening'), pre: 'Du valde: ' });
+  if (e.picked) parts.push({ raw: e.picked.tal, root: li.querySelector('.echo .mening') });
   const bers = q('.ber .mening');
   if (e.ber) parts.push({ raw: e.ber, root: bers[0] });
   parts.push({ raw: e.tal, root: li.querySelector('.saga-line .mening'), pre: e.who ? e.who + ': ' : '' });
