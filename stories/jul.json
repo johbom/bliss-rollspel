@@ -147,7 +147,7 @@
   },
   "kok1": {
    "who": "siri",
-   "tal": "God morgon! Bullarna måste i ugnen före lunch, och granen ska bli fin. Och tidningen! Och klapparna! Vem gör vad?",
+   "tal": "God morgon! Bullarna ska bakas, och granen ska bli fin. Och tidningen! Och klapparna! Vem gör vad?",
    "next": "kladval"
   },
   "kladval": {
@@ -1210,7 +1210,7 @@
    ]
   },
   "gran_trassel": {
-   "tal": "Det går inte alls. Siri blir sur. Till slut blir det ändå klart, men det tar lång tid, och det är mörkt.",
+   "tal": "Det går inte alls. Siri blir sur. Till slut blir det ändå klart, men det tar lång tid, och lamporna lyser inte.",
    "next": [
     {
      "to": "kvall0",
@@ -1382,7 +1382,7 @@
    "next": "tid_ingen"
   },
   "tid_ingen": {
-   "tal": "Du går hem i regnet utan tidning. Siri får veta det och säger inget. Granen och bullarna väntar.",
+   "tal": "Du går hem i regnet utan tidning. Siri får veta det och säger inget. Listan väntar.",
    "next": [
     {
      "to": "kvall0",
@@ -1487,7 +1487,7 @@
    ]
   },
   "tid5": {
-   "tal": "Du går hem med regnet i ansiktet. Det är bara en tidning, men den känns som ett litet hopp. Granen och bullarna väntar.",
+   "tal": "Du går hem med regnet i ansiktet. Det är bara en tidning, men den känns som ett litet hopp. Listan väntar.",
    "next": [
     {
      "to": "kvall0",
@@ -2102,7 +2102,7 @@
    ]
   },
   "middag_mork": {
-   "tal": "Granen står mörk i hörnet, för lamporna fungerar inte. Siri säger inget. Morfar försöker prata om bullarna, men alla tittar på granen. Det blir en tyst middag.",
+   "tal": "Granen står mörk i hörnet, för lamporna fungerar inte. Siri säger inget. Morfar försöker prata om maten, men alla tittar på granen. Det blir en tyst middag.",
    "next": "tal",
    "mood": {
     "siri": -1
@@ -2125,7 +2125,7 @@
    "next": "tal"
   },
   "middag_vanlig": {
-   "tal": "Morfar tackar för bullarna, granen och tidningen. Han ler. Det är en fin kväll.",
+   "tal": "Morfar tackar för dagen och för maten. Han ler. Det är en fin kväll.",
    "next": "tal"
   },
   "tal": {
@@ -2315,7 +2315,7 @@
   },
   "tomte_dum": {
    "who": "tomte",
-   "tal": "Tomten tittar på dig. Han är allvarlig. Det är tyst, bara regnet.",
+   "tal": "Tomten tittar på dig. Han är allvarlig. Det är tyst ute.",
    "next": "tomte_dom"
   },
   "tomte_vad": {
@@ -2492,7 +2492,7 @@
   },
   "slut_tack": {
    "who": "tomte",
-   "tal": "Tomten säger: Det förstår jag. Familjen är viktigast. Tack för hjälpen. Jag lämnar något åt dig i morgon. Sedan lyfter släden och försvinner över taken.",
+   "tal": "Tomten säger: Det förstår jag. Familjen är viktigast. Tack för hjälpen.",
    "next": [
     {
      "to": "slut_onskan",
@@ -2906,7 +2906,7 @@
    "end": "bra"
   },
   "onskan_gitarr": {
-   "tal": "I paketet ligger en fin gitarr, precis som du önskade. Du spelar hela kvällen, och alla lyssnar. Morfar sjunger med.",
+   "tal": "I paketet ligger en fin gitarr, precis som du önskade. Du spelar för alla, och alla lyssnar. Morfar sjunger med.",
    "end": "bra"
   },
   "onskan_resa": {
@@ -2930,12 +2930,12 @@
    "end": "bra"
   },
   "slut_klantig": {
-   "tal": "Allt går fel på vägen. Du ramlar ur släden i snön, du tappar en säck, och ett paket faller i vattnet. Tomten skrattar mycket. Till slut kommer ni hem, våta och glada. Du får inte din önskan, men du får en kaka och en kram.",
+   "tal": "Allt går fel på vägen. Du ramlar ur släden, du tappar en säck, och ett paket faller i vattnet. Tomten skrattar mycket. Till slut kommer ni hem, våta och glada. Du får inte din önskan, men du får en kaka och en kram.",
    "end": "knasig"
   },
   "slut_upplaxad": {
    "who": "tomte",
-   "tal": "Tomten sätter sig på släden och ser på dig. Jag har sett många. Jag ser dem som hjälper och dem som går bort. I dag valde du fel, igen och igen. Du får inget paket. Sedan lyfter släden, och du står i regnet.",
+   "tal": "Tomten sätter sig på släden och ser på dig. Jag har sett många. Jag ser dem som hjälper och dem som går bort. I dag valde du fel, igen och igen. Du får inget paket. Sedan lyfter släden, och du står ensam på gatan.",
    "end": "miss"
   },
   "slut_sen": {
@@ -3189,7 +3189,7 @@
    }
   },
   "tid_halk": {
-   "tal": "Du faller i vattnet. Du är våt och kall, och tidningen är våt. Du kommer hem sent och frusen.",
+   "tal": "Du faller i vattnet. Du är våt och kall, och tidningen är våt. Du går hem och fryser.",
    "next": [
     {
      "to": "kvall0",
@@ -3400,7 +3400,7 @@
    }
   },
   "s2_ras": {
-   "tal": "Släden gungar mycket, och säcken faller ur. Paketen ligger i snön, och ni måste samla ihop dem i vinden. Tomten blir allvarlig. Det tar lång tid, och ni är sena.",
+   "tal": "Släden gungar mycket, och säcken faller ur. Paketen ligger på marken, och ni måste samla ihop dem i vinden. Tomten blir allvarlig. Det tar lång tid, och ni är sena.",
    "next": "slade4",
    "mood": {
     "_klar": -2,
