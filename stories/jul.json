@@ -2205,6 +2205,10 @@
      "go": "ljud"
     },
     {
+     "tal": "Väck Morfar och fråga.",
+     "go": "stang_morfar"
+    },
+    {
      "tal": "Gå och sov.",
      "go": "slut_ingen"
     }
@@ -2328,7 +2332,7 @@
    "tal": "Tomten tittar på dig. Så säger han något, och rösten är lugn.",
    "next": [
     {
-     "to": "slut_upplaxad",
+     "to": "tomte_sista",
      "if": [
       "humör:_snall<=-2"
      ]
@@ -3425,6 +3429,32 @@
     "_snall": -1,
     "_klar": -2
    }
+  },
+  "tomte_sista": {
+   "who": "tomte",
+   "tal": "Jag frågar igen, och det är sista frågan. Släden är trasig, och barnen väntar. Hjälper du mig nu?",
+   "choices": [
+    {
+     "tal": "Förlåt. Jag hjälper dig.",
+     "go": "tomte_ja",
+     "mood": {
+      "_snall": 3
+     }
+    },
+    {
+     "tal": "Nej. Jag går in.",
+     "go": "slut_upplaxad"
+    }
+   ]
+  },
+  "stang_morfar": {
+   "who": "morfar",
+   "tal": "Ett ljud? En släde? Kom, vi går ut och tittar tillsammans. Jag är gammal, men inte så gammal.",
+   "mood": {
+    "_snall": 1,
+    "morfar": 1
+   },
+   "next": "ute"
   }
  }
 }

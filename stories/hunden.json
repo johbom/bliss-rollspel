@@ -91,7 +91,13 @@
     },
     {
      "tal": "Gå hem och vänta.",
-     "go": "vanlig"
+     "go": "hem_vanta",
+     "set": [
+      "hemvant"
+     ],
+     "if": [
+      "!hemvant"
+     ]
     },
     {
      "tal": "Vissla på Ludde.",
@@ -431,6 +437,13 @@
      "go": "nyckelhal",
      "if": [
       "harnyckel"
+     ]
+    },
+    {
+     "tal": "Lys med lampan.",
+     "go": "vakt_ljus",
+     "if": [
+      "har:lykta"
      ]
     },
     {
@@ -888,6 +901,71 @@
    "set": [
     "tunnel"
    ]
+  },
+  "hem_vanta": {
+   "tal": "Du går hem och sätter dig vid dörren. Huset är tyst. Du lyssnar efter Ludde.",
+   "choices": [
+    {
+     "tal": "Ställ{ställa} mat vid dörren.",
+     "go": "hem_mat_kast"
+    },
+    {
+     "tal": "Gå tillbaka till parken.",
+     "go": "sok"
+    },
+    {
+     "tal": "Gå och lägg{lägga} dig.",
+     "go": "vanlig"
+    }
+   ]
+  },
+  "hem_mat_kast": {
+   "tal": "Du ställer skålen med mat utanför dörren och öppnar fönstret. Kasta tärningen för att se om Ludde känner lukten.",
+   "tarning": 6,
+   "plus": [
+    {
+     "if": [
+      "har:kaka"
+     ],
+     "v": 1
+    }
+   ],
+   "next": [
+    {
+     "to": "hem_ingen",
+     "min": 1,
+     "max": 4,
+     "ok": 0
+    },
+    {
+     "to": "slut_hemma",
+     "min": 5,
+     "max": 9,
+     "ok": 1
+    }
+   ]
+  },
+  "hem_ingen": {
+   "tal": "Det kommer ingen hund. Bara en katt som äter lite av maten och går.",
+   "choices": [
+    {
+     "tal": "Gå tillbaka till parken.",
+     "go": "sok"
+    },
+    {
+     "tal": "Gå och lägg{lägga} dig.",
+     "go": "vanlig"
+    }
+   ]
+  },
+  "slut_hemma": {
+   "who": "ludde",
+   "tal": "Mat! Jag kände lukten hela vägen från parken! Jag hittade hem själv! Är jag inte en klok hund?",
+   "end": "bra"
+  },
+  "vakt_ljus": {
+   "tal": "Du lyser med lampan mot stigen och rör den fram och tillbaka. Långt borta syns en annan lampa. Den kommer mot dig.",
+   "next": "vakt_hor"
   }
  },
  "tarningar": true,
