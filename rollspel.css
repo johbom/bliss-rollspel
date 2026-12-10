@@ -215,3 +215,13 @@ body.talking .scene:not(.narr) .avatar{box-shadow:0 0 0 6px color-mix(in srgb,va
 .mening svg{border-radius:10px;transition:background .12s,color .12s}
 .mening svg.lit{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent-deep)}
 .intro-go .ear{align-self:center}
+
+/* valet som ledde hit, och hela berättelsen */
+.echo{display:flex;align-items:center;gap:10px;align-self:flex-end;max-width:92%;padding:4px 14px 4px 8px;border-radius:18px 18px 4px 18px;background:color-mix(in srgb,var(--accent) 12%,var(--panel));box-shadow:var(--shadow);color:var(--ink)}
+.echo-who{flex:none;font-weight:800;font-size:calc(var(--tpx,18px)*.75);color:var(--accent);text-transform:uppercase;letter-spacing:.3px}
+.saga-btn{flex-direction:column;background:var(--soft);border-radius:20px;padding:6px 16px}
+.saga-top{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:12px}
+.saga-top h2{display:flex;justify-content:center;flex:1}
+.saga-list{list-style:none;padding:0;display:flex;flex-direction:column;gap:12px}
+.saga-p{display:flex;flex-direction:column;gap:6px;padding:10px 14px;border-radius:18px;background:var(--panel);box-shadow:var(--shadow);cursor:pointer}
+.saga-line{display:flex;flex-direction:column;gap:2px}.saga-line b{font-size:calc(var(--tpx,18px)*.75);text-transform:uppercase;color:var(--dim)}

@@ -71,7 +71,9 @@ const PRON = [[/\bSam\b/g, 'Samm']];
 const pron = (t) => PRON.reduce((s, [re, to]) => s.replace(re, to), t);
 let holdHover = false, speakId = 0;   // medan huvudmeningen läses upp ska pekning på val inte avbryta den
 let litEl = null;
-const lit = (el) => { if (litEl) litEl.classList.remove('lit'); litEl = el || null; if (litEl) litEl.classList.add('lit'); };
+const lit = (el) => { if (litEl) litEl.classList.remove('lit'); litEl = el || null; if (litEl) { litEl.classList.add('lit'); if (litEl.closest('.saga')) litEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); } };
+/** Flera stycken efter varandra (en lång text i ett enda yttrande avbryts av en del webbläsare). */
+function speakSeq(list) { let k = 0; const step = () => { if (k < list.length) { const it = list[k++]; speak(it.text, false, it.marks, step); } }; step(); }
 const TOK = /([A-Za-zÅÄÖåäöÉéÜü0-9-]+)(?:\{([^}]*)\})?|([?!.])/g;
 /**
  * Text att läsa upp, och var i den varje ritat ord står, så att symbolen kan markeras medan ordet läses.
@@ -79,10 +81,11 @@ const TOK = /([A-Za-zÅÄÖåäöÉéÜü0-9-]+)(?:\{([^}]*)\})?|([?!.])/g;
  */
 function spoken(parts) {
   let out = ''; const marks = [], names = nameMap();
-  for (const { raw, root } of parts) {
+  for (const { raw, root, pre } of parts) {
     const t = swap(String(raw || '')), svgs = root ? [...root.children].filter((x) => x.tagName.toLowerCase() === 'svg') : [];
     let last = 0, k = 0, m;
     if (out) out += ' ';
+    if (pre) out += pre;
     TOK.lastIndex = 0;
     while ((m = TOK.exec(t))) {
       out += t.slice(last, m.index); last = TOK.lastIndex;
@@ -94,14 +97,14 @@ function spoken(parts) {
   }
   return { text: out.replace(/\{[^}]*\}/g, ''), marks };
 }
-function speak(text, main = false, marks = null) {
+function speak(text, main = false, marks = null, done = null) {
   if (!CAN_SPEAK || !text) return;
   speechSynthesis.cancel(); lit(null);
   const id = ++speakId; holdHover = main;
   const u = new SpeechSynthesisUtterance(pron(text));
   // Markera symbolen för ordet som läses (alla röster talar inte om var de är; då blir det ingen markering)
   if (marks && marks.length) u.onboundary = (e) => { if (id !== speakId || (e.name && e.name !== 'word')) return; lit((marks.find((x) => e.charIndex >= x.from && e.charIndex < x.to) || {}).el); };
-  u.addEventListener('end', () => { if (id === speakId) lit(null); });
+  u.addEventListener('end', () => { if (id === speakId) { lit(null); if (done) done(); } });
   u.lang = 'sv-SE'; u.rate = 0.95;
   const v = speechSynthesis.getVoices().find((x) => /^sv/i.test(x.lang));
   if (v) u.voice = v;
@@ -114,7 +117,8 @@ function speak(text, main = false, marks = null) {
 /** Sidans text: berättartexten och repliken, med markering. */
 function speakView(main = false) {
   if (!view) return;
-  const parts = []; if (view.ber) parts.push({ raw: view.ber, root: app.querySelector('.ber .mening') });
+  const parts = []; if (picked) parts.push({ raw: picked.tal, root: app.querySelector('.echo .mening'), pre: 'Du valde: ' });
+  if (view.ber) parts.push({ raw: view.ber, root: app.querySelector('.ber .mening') });
   parts.push({ raw: view.tal, root: app.querySelector('.line .mening') });
   if (view.sedan) parts.push({ raw: view.sedan, root: app.querySelector('.sedan .mening') });
   const sp = spoken(parts); speak(sp.text, main, sp.marks);
@@ -204,16 +208,18 @@ function speakIntro(main = false, only = null) {
 }
 /** Var man är i ett påbörjat äventyr sparas, så att man kan fortsätta nästa gång. */
 const saved = (id) => { const c = P.cur; return c && c.id === id && STORIES[id] && STORIES[id].nodes[c.s.node] && !STORIES[id].nodes[c.s.node].end ? c : null; };
-function remember() { if (view && !view.end) P.cur = { id: story.id, s: JSON.parse(JSON.stringify(state)) }; else if (P.cur && P.cur.id === story.id) delete P.cur; save(); }
+function remember() { if (view && !view.end) P.cur = { id: story.id, s: JSON.parse(JSON.stringify(state)), log, picked }; else if (P.cur && P.cur.id === story.id) delete P.cur; save(); }
 function resume() {
   const c = saved(story.id); if (!c) return play();
   state = JSON.parse(JSON.stringify(c.s)); view = RollspelStory.view(story, state);
+  log = JSON.parse(JSON.stringify(c.log || [])); picked = c.picked || null;
   $('title').textContent = story.title; $('back').hidden = false;
   render(true);
 }
 function play() {
   state = RollspelStory.start(story, P.keep);
   view = RollspelStory.view(story, state);
+  picked = null; log = []; logPage();
   remember();
   $('title').textContent = story.title;
   $('back').hidden = false;
@@ -241,6 +247,7 @@ function paint() {
     const nu = fresh.map((id) => `<button type="button" class="fresh" data-story="${id}" style="--h:${hueOf(id)}" aria-label="Nytt äventyr: ${esc(STORIES[id].title)}">${instr('ny äventyr', 'Nytt äventyr', { scale: 0.5 })}<span class="fresh-t">${sentence(STORIES[id].titel, { scale: 0.6, labels: false })}<b>${esc(STORIES[id].title)}</b></span></button>`).join('');
     choices = `<div class="end"><span class="sparkle" aria-hidden="true"></span><h2 class="end-t">${instr(kt, kv, { scale: 1.5 })}</h2>
       ${bag || ppl ? `<ul class="end-sum" aria-label="Så här slutade det">${bag}${ppl}</ul>` : ''}${nu}
+      <button type="button" class="ghost saga-btn" data-act="saga" aria-label="Läs hela berättelsen">${instr('läsa berättelse', 'Läs hela berättelsen', { scale: 0.7 })}</button>
       <div class="actions"><button type="button" class="primary" data-act="again" aria-label="Spela igen">${instr('spela igen', 'Spela igen', { scale: 0.85 })}</button><button type="button" class="ghost" data-act="menu" aria-label="Till äventyren">${instr('tillbaka äventyr', 'Till äventyren', { scale: 0.85 })}</button></div></div>`;
   } else if (v.choices.length) {
     choices = `<div class="q">${instr('jag göra vad ?', 'Vad gör du?', { scale: 0.8 })}</div><ol class="choices" aria-label="Vad gör du?">${v.choices.map((c, k) => `<li style="--k:${k}"><button type="button" class="choice" data-choice="${c.i}" aria-label="${esc(plain(c))}">
@@ -252,6 +259,7 @@ function paint() {
   }
   app.innerHTML = `<div class="scene${v.who ? '' : ' narr'}" style="--c:${ch ? colorOf(v.who) : 'var(--dim)'}">
     <div class="bar">${place}${v.kast ? `<span class="kast${v.kast.ok === null ? '' : v.kast.ok > 0 ? ' ok' : ' nok'}${Math.abs(v.kast.ok || 0) > 1 || v.kast.ok === -1 ? ' stor' : ''}" aria-label="Tärningen visade ${v.kast.roll}${v.kast.bonus ? ' plus ' + v.kast.bonus : ''}${v.kast.ok === null ? '' : '. ' + KAST[v.kast.ok][1]}">${dieSVG(v.kast.roll, 34)}${v.kast.bonus ? `<b>+${v.kast.bonus}</b>` : ''}${v.kast.ok === null ? '' : `<b class="res">${KAST[v.kast.ok][0]}</b>`}</span>` : ''}<span class="grow"></span>${inv ? `<span class="items" aria-label="Du har">${inv}</span>` : ''}<span class="moods">${moods}</span></div>
+    ${picked ? `<div class="echo" role="group" aria-label="Du valde: ${esc(plain(picked))}"><span class="echo-who">Du</span>${sentence(picked, { scale: 0.6 })}</div>` : ''}
     ${v.ber ? `<div class="ber" role="group" aria-label="${esc(plain({ tal: v.ber }))}">${sentence({ tal: v.ber }, { scale: 0.75 })}</div>` : ''}
     <div class="speaker">${ch ? `<div class="avatar" aria-hidden="true">${sym1(ch.sym, 2.6)}</div>` : ''}
       <div class="bubble"><div class="who">${ch ? esc(ch.name) + (ch.roll && !document.body.classList.contains('tight') ? ' · ' + esc(ch.roll) : '') : 'Berättare'}</div>
@@ -267,17 +275,26 @@ function render(first, quiet) {
   const over = () => document.documentElement.scrollHeight > window.innerHeight + 1;
   while (FIT > 0.25 && over()) { FIT *= 0.92; document.body.classList.toggle('tight', FIT < 0.8); paint(); }
   app.style.setProperty('--fit', Math.max(FIT, 0.35));
-  $('sr').textContent = (v.ber ? plain({ tal: v.ber }) + ' ' : '') + (ch ? ch.name + ': ' : '') + text + (v.sedan ? ' ' + plain({ tal: v.sedan }) : '');
+  $('sr').textContent = (picked ? 'Du valde: ' + plain(picked) + '. ' : '') + (v.ber ? plain({ tal: v.ber }) + ' ' : '') + (ch ? ch.name + ': ' : '') + text + (v.sedan ? ' ' + plain({ tal: v.sedan }) : '');
   if (!quiet && P.set.speak) speakView(true);
   if (!first) (app.querySelector('.choice, .go, .end .primary') || app).focus({ preventScroll: false });
   else { window.scrollTo(0, 0); app.focus({ preventScroll: true }); }
 }
 let pending = null;
+let picked = null;   // valet som ledde till sidan som visas: visas och läses upp tillsammans med den
+let log = [];        // berättelsen som spelaren har skapat: varje sida och valet före den
 let fresh = [];   // äventyr som öppnades av slutet just nu   // nästa sida efter ett tärningsslag, visas när spelaren trycker Fortsätt
-function choose(i) { settle(RollspelStory.choose(story, state, i)); }
+function choose(i) {
+  const c = view && view.choices.find((x) => x.i === i);
+  picked = c ? { tal: c.tal } : null;
+  settle(RollspelStory.choose(story, state, i));
+}
+/** Sidan som just visas läggs till i berättelsen. */
+function logPage() { const v = view; log.push({ who: v.who ? CHAR(v.who).name : null, ber: v.ber, tal: v.tal, sedan: v.sedan, picked, kast: v.kast ? v.kast.roll : null }); }
 function settle(nv) {
   pending = null;
   view = nv;
+  logPage();
   for (const k of Object.keys(state.keep)) P.keep[k] = true;
   remember();
   fresh = [];
@@ -292,8 +309,37 @@ function settle(nv) {
   render();
 }
 function next() { choose(0); }
+/** Hela berättelsen som spelaren skapade den: alla sidor och valen, att läsa och lyssna på. */
+function saga() {
+  speechSynthesis?.cancel?.();
+  document.body.classList.remove('playing', 'tight'); FIT = 1;
+  const sm = { scale: 0.62 };
+  app.innerHTML = `<div class="saga"><div class="saga-top"><button type="button" class="ghost" data-act="saga-back" aria-label="Tillbaka till slutet">${instr('tillbaka', 'Tillbaka', { scale: 0.5 })}</button>
+    <h2>${sentence(story.titel, { scale: 0.7 })}</h2>${CAN_SPEAK ? '<button type="button" class="ear" data-ear="saga" aria-label="Läs upp hela berättelsen">🔊</button>' : ''}</div>
+    <ol class="saga-list">${log.map((e, k) => `<li class="saga-p" data-saga="${k}">
+      ${e.picked ? `<div class="echo"><span class="echo-who">Du</span>${sentence(e.picked, sm)}<span class="sr-only">Du valde: ${esc(plain(e.picked))}</span></div>` : ''}
+      ${e.ber ? `<div class="ber">${sentence({ tal: e.ber }, sm)}<span class="sr-only">${esc(plain({ tal: e.ber }))}</span></div>` : ''}
+      <div class="saga-line">${e.who ? `<b>${esc(e.who)}</b>` : ''}${sentence({ tal: e.tal }, sm)}<span class="sr-only">${e.who ? esc(e.who) + ': ' : ''}${esc(plain({ tal: e.tal }))}</span></div>
+      ${e.sedan ? `<div class="ber">${sentence({ tal: e.sedan }, sm)}<span class="sr-only">${esc(plain({ tal: e.sedan }))}</span></div>` : ''}</li>`).join('')}</ol></div>`;
+  window.scrollTo(0, 0); app.focus({ preventScroll: true });
+  if (CAN_SPEAK) speakSaga();
+}
+function sagaParts(li, k) {
+  const e = log[k], q = (sel) => li.querySelectorAll(sel), parts = [];
+  if (e.picked) parts.push({ raw: e.picked.tal, root: li.querySelector('.echo .mening'), pre: 'Du valde: ' });
+  const bers = q('.ber .mening');
+  if (e.ber) parts.push({ raw: e.ber, root: bers[0] });
+  parts.push({ raw: e.tal, root: li.querySelector('.saga-line .mening'), pre: e.who ? e.who + ': ' : '' });
+  if (e.sedan) parts.push({ raw: e.sedan, root: bers[e.ber ? 1 : 0] });
+  return spoken(parts);
+}
+function speakSaga(from = 0) {
+  const lis = [...app.querySelectorAll('.saga-p')];
+  speakSeq([{ text: story.title + '.', marks: [] }].slice(from ? 1 : 0).concat(lis.slice(from).map((li) => sagaParts(li, +li.dataset.saga))));
+}
 /** Slaget är gjort: stanna kvar på sidan och visa vad det blev. Nästa sida visas först efter Fortsätt. */
 function showRoll() {
+  picked = null;
   const nv = RollspelStory.choose(story, state, 0), k = nv.kast;
   pending = nv;
   const cls = k.ok === null ? '' : k.ok > 0 ? ' ok' : ' nok', big = k.ok !== null && (k.ok > 1 || k.ok < 0) ? ' stor' : '';
@@ -322,7 +368,9 @@ app.addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b && scanned()) return scanned().click();
   // Ett tryck på texten läser upp den (när uppläsning är på) och går inte vidare till nästa sida
-  const txt = !b && e.target.closest('.bubble, .ber, .para, .intro-title, .cast');
+  const sp = !b && e.target.closest('.saga-p');
+  if (sp && CAN_SPEAK) return speakSaga([...app.querySelectorAll('.saga-p')].indexOf(sp));
+  const txt = !b && e.target.closest('.bubble, .ber, .echo, .para, .intro-title, .cast');
   if (txt && P.set.speak && CAN_SPEAK) {
     if (txt.dataset.para != null) return speakIntro(false, +txt.dataset.para);
     if (view) return speakView();
@@ -338,6 +386,8 @@ app.addEventListener('click', (e) => {
   if (b.dataset.act === 'again') return play();
   if (b.dataset.act === 'start') return play();
   if (b.dataset.act === 'resume') return resume();
+  if (b.dataset.act === 'saga') return saga();
+  if (b.dataset.act === 'saga-back') { speechSynthesis?.cancel?.(); return render(true, true); }
   if (b.dataset.act === 'next') {
     if (pending) return settle(pending);
     if (view && view.tarning) { const d = b.querySelector('.die-wrap'); b.disabled = true; d.classList.add('rolling'); let n = 0; const t = setInterval(() => { d.innerHTML = dieSVG(1 + Math.floor(Math.random() * 6), 46); if (++n > 7) { clearInterval(t); showRoll(); } }, 80); return; }
@@ -346,6 +396,7 @@ app.addEventListener('click', (e) => {
   if (b.dataset.choice != null) return choose(+b.dataset.choice);
   if (b.dataset.ear != null) {
     if (b.dataset.ear === 'intro') return speakIntro();
+    if (b.dataset.ear === 'saga') return speakSaga();
     if (b.dataset.ear === 'menu') return speak('Välj ett äventyr. ' + INDEX.map((x) => STORIES[x.id].title).join('. '));
     if (b.dataset.ear === 'line') return speakView();
     const c = view.choices.find((x) => x.i === +b.dataset.ear); return speakChoice(c);
