@@ -12,6 +12,24 @@
     ren: 24062, man: 15416, kvinna: 18269, kall: 13375, vad: 18228, i: 14932, vind: 18255, klippa: 17267, hög: 15397,
     säker: 24049, tacka: 17532, mitt: 15686, kort: 16962, fråga: 12588, bas: 23809, blinka: 17960, för: 14382, om: 14927,
     god: 14463, vakt: 25167,
+    // homonymer där grundformen pekar på fel betydelse (av = månaden Av, tro = religion, vilja = substantiv …)
+    av: 13100, tro: 12661, vilja: 18035, torka: 23858, spara: 15143, köra: 13883, mus: 15665, lapp: 15962,
+    kula: 12621, gunga: 17486, pris: 13417, klar: 24844,
+  };
+  /**
+   * Böjda former som annars hittar ett annat ord med samma stavning (får = djuret, åker = fält, mannen = manna)
+   * eller en fel stam (skorna -> ske, hälla -> häl). Kollas före allt annat. Styr enskilda fall i äventyret med ord{grundform}.
+   */
+  const FORM = {
+    får: 'få', såg: 'se', åker: 'åka', kör: 'köra', kört: 'köra', rör: 'röra', rört: 'röra', bär: 'bära', ringer: 'ringa',
+    lyfter: 'lyfta', biter: 'bita', bits: 'bita', bott: 'bo', byt: 'byta', fryser: 'frysa#23444', heter: 'heta', hårt: 'hård',
+    häller: 'hälla ut', hälla: 'hälla ut', händerna: 'hand', högre: 'hög', lita: 'lita på', litar: 'lita på', lys: 'lysa', läs: 'läsa',
+    mannen: 'man', minns: 'minnas', mötet: 'möte', syns: 'synas', vattnet: 'vatten', vänt: 'vända', leder: 'leda',
+    försök: 'försöka', försöker: 'försöka', prova: 'försöka', provar: 'försöka', hjälpt: 'hjälpa', hjälpte: 'hjälpa',
+    skorna: 'skor', steker: 'steka', ställen: 'ställe', fyrar: 'fyr', grått: 'grå', kön: 'kö', tunga: 'tung',
+    förr: 'förut', heller: 'också', vidare: 'fram', visst: 'självklart', förstås: 'självklart', rotar: 'leta',
+    klapparna: 'present', julklapparna: 'present', sluter: 'stänga', skallet: 'skälla', hake: 'krok', längs: 'vid',
+    passar: 'rätt', sena: 'sen', släpat: 'dra', kurs: 'riktning', sätter: 'sätta',
   };
   const SKIP = new Set(['en', 'ett', 'det', 'denna', 'detta', 'dessa', 'att', 'som', 'så', 'ju', 'då', 'väl', 'nämligen', 'liksom', 'bara', 'ens', 'åt', 'okej', 'särskilt', 'precis', 'äntligen', 'verkligen', 'ganska', 'riktigt', 'varsågod', 'ändå', 'faktiskt', 'egentligen', 'förresten', 'alltså']);
   const SUFFIX = ['aste', 'ast', 'are', 'arnas', 'ernas', 'ornas', 'arna', 'erna', 'orna', 'ande', 'ades', 'ade', 'ades', 'ar', 'er', 'or', 'ad', 'at', 'en', 'et', 'na', 'de', 'te', 'a', 'e', 'n', 't', 'r', 's'];
@@ -59,6 +77,7 @@
     /* ---- en hel replik på vanlig svenska -> symboler ---- */
     const has = (w) => index.has(w) && index.get(w).length > 0;
     const stem = (w) => {
+      if (FORM[w]) return FORM[w];
       if (has(w) || PREFER[w]) return w;
       if (IRREG[w]) return IRREG[w];
       const cands = [];

@@ -199,7 +199,7 @@
   },
   "krist": {
    "place": "ljus",
-   "tal": "Mitt i rummet står kristallen. Den är stor som en fotboll och blå som havet. Genom den går en tunn spricka. Under den står en liten låda med ett hål för nyckel.",
+   "tal": "Mitt{15464} i rummet står kristallen. Den är stor som en fotboll och blå som havet. Genom den går en tunn spricka. Under den står en liten låda med ett hål för nyckel.",
    "choices": [
     {
      "tal": "Prova nyckeln av guld i lådan.",
@@ -251,7 +251,7 @@
    ]
   },
   "spegelok": {
-   "tal": "Spegeln börjar lysa varmt. Glaset blir klart. Du känner dig starkare, som om du kan bära allt.",
+   "tal": "Spegeln börjar lysa varmt. Glaset blir klart{13358}. Du känner dig starkare, som om du kan bära allt.",
    "next": "krist",
    "set": [
     "stark"
@@ -554,7 +554,7 @@
    "end": "miss"
   },
   "sk2": {
-   "tal": "Kaptenen sätter sig tungt på en stol och tar av sig hatten. Han ser trött ut. Misse hoppar upp i hans knä och börjar spinna.",
+   "tal": "Kaptenen sätter{sitta} sig tungt på en stol och tar av sig hatten. Han ser trött ut. Misse hoppar upp i hans knä och börjar spinna.",
    "next": "sk3"
   },
   "sk3": {
@@ -689,7 +689,7 @@
    ]
   },
   "tk_ledsen": {
-   "tal": "Kaptenen sätter sig på golvet. Han tittar på sina händer. Utan kompassen kommer han aldrig hem. Ugglan och Misse står tysta.",
+   "tal": "Kaptenen sätter{sitta} sig på golvet. Han tittar på sina händer. Utan kompassen kommer han aldrig hem. Ugglan och Misse står tysta.",
    "end": "miss"
   },
   "tk_bra": {
@@ -702,7 +702,7 @@
   },
   "slut_kapten": {
    "who": "kapten",
-   "ber": "Kaptenen reser sig.",
+   "ber": "Kaptenen reser{stå} sig.",
    "tal": "Kom med mig till skeppet! Alla som vill! Vi seglar i morgon! Jag ska visa er något som inte finns på någon karta!",
    "choices": [
     {
@@ -799,7 +799,7 @@
    "give": "olja"
   },
   "kittel_kast": {
-   "tal": "Kitteln är stor och mörk. Du sticker ner handen och känner efter. Kasta tärningen för att se om där finns något.",
+   "tal": "Kitteln är stor och mörk. Du sticker{lägga} ner handen och känner efter. Kasta tärningen för att se om där finns något.",
    "tarning": 6,
    "next": [
     {
@@ -818,7 +818,7 @@
    "place": "kök"
   },
   "kittel_tom": {
-   "tal": "Kitteln är tom, men det finns lite sot. Du blir svart om handen.",
+   "tal": "Kitteln är tom, men det finns lite sot{damm}. Du blir svart om handen.",
    "next": "v2"
   },
   "kittel_fynd": {
@@ -853,7 +853,7 @@
    }
   },
   "laga_kast": {
-   "tal": "Du tar fram det du har och sätter dig vid kristallen. Sprickan är tunn, men lång. Kasta tärningen för att se om du kan laga den.",
+   "tal": "Du tar fram det du har och sätter{sitta} dig vid kristallen. Sprickan är tunn, men lång. Kasta tärningen för att se om du kan laga den.",
    "tarning": 6,
    "next": [
     {

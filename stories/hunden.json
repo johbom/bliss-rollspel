@@ -587,7 +587,7 @@
    ]
   },
   "tradgard0": {
-   "tal": "Dörren går upp utan ljud. Innanför ligger en trädgård där allt lyser: träden, blommorna och till och med gräset. Det luktar sommar, fast det är natt.",
+   "tal": "Dörren går upp utan ljud. Innanför ligger en trädgård där allt lyser: träden, blommorna och till och med gräset. Det luktar sommar, fast{12367} det är natt.",
    "place": "trädgård",
    "next": "tradgard1"
   },
@@ -625,7 +625,7 @@
   },
   "gata_ratt": {
    "who": "fagel",
-   "tal": "En kam! Rätt! Du är klok, fast du är människa. Nu kan du gå vidare. Räven visar vägen.",
+   "tal": "En kam! Rätt! Du är klok, fast{12367} du är människa. Nu kan du gå vidare. Räven visar vägen.",
    "next": "rav_tradgard",
    "set": [
     "ratt"
@@ -698,7 +698,7 @@
    "end": "knasig"
   },
   "vanta_natt": {
-   "tal": "Ni sätter er vid grinden. Det blir kallare. Ludde lägger sig mot dig, och du sitter tyst. Månen går upp över träden. Kasta tärningen för att se vem som kommer först.",
+   "tal": "Ni sätter{sitta} er vid grinden. Det blir kallare. Ludde lägger sig mot dig, och du sitter tyst. Månen går upp över träden. Kasta tärningen för att se vem som kommer först.",
    "place": "grind",
    "next": [
     {
@@ -901,7 +901,7 @@
    ]
   },
   "hem_vanta": {
-   "tal": "Du går hem och sätter dig vid dörren. Huset är tyst. Du lyssnar efter Ludde.",
+   "tal": "Du går hem och sätter{sitta} dig vid dörren. Huset är tyst. Du lyssnar efter Ludde.",
    "choices": [
     {
      "tal": "Ställ{ställa} mat vid dörren.",

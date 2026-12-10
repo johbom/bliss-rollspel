@@ -96,7 +96,7 @@
      "go": "bamse_paket"
     },
     {
-     "tal": "Nej, Bamse. Sitt!",
+     "tal": "Nej, Bamse. Sitt{sitta}!",
      "go": "bamse_sitt"
     },
     {
@@ -166,7 +166,7 @@
    "next": "jakt"
   },
   "jakt": {
-   "tal": "Du springer efter honom ner för trappan. Bamse är snabb. Han stannar utanför dörren till Berit och sätter sig på paketet.",
+   "tal": "Du springer efter honom ner för trappan. Bamse är snabb. Han stannar utanför dörren till Berit och sätter{sitta} sig på paketet.",
    "choices": [
     {
      "tal": "Ropa på Olle.",
@@ -314,7 +314,7 @@
    ]
   },
   "soppa_gryta": {
-   "tal": "Du tar grytan med en handduk och ställer den på bordet. Berit är lugn igen. Hon sätter sig.",
+   "tal": "Du tar grytan med en handduk och ställer den på bordet. Berit är lugn igen. Hon sätter{sitta} sig.",
    "next": "paket"
   },
   "soppa_spis": {
@@ -359,7 +359,7 @@
    "next": "oppna"
   },
   "oppna": {
-   "tal": "I paketet ligger en stickad hatt och ett kort. På kortet står: Till mamma, från Lena. Jag tänker på dig. Berit tittar länge på hatten.",
+   "tal": "I paketet ligger en stickad{15160} hatt och ett kort{16227}. På kortet{16227} står: Till mamma, från Lena{-}. Jag tänker på dig. Berit tittar länge på hatten.",
    "next": "berit_hatt"
   },
   "berit_hatt": {
@@ -397,7 +397,7 @@
   },
   "slut_ring": {
    "who": "berit",
-   "tal": "Ja, det ska jag. Tack. Sitt här och ta soppa medan jag ringer.",
+   "tal": "Ja, det ska jag. Tack. Sitt{sitta} här och ta soppa medan jag ringer.",
    "next": "ring2",
    "set": [
     "ringt"
@@ -464,7 +464,7 @@
   },
   "ring3": {
    "who": "berit",
-   "tal": "Lena kommer på besök nästa vecka! Tack för att du kom. Kom på soppa i kväll. Du och Olle också.",
+   "tal": "Lena{-} kommer på besök nästa vecka! Tack för att du kom. Kom på soppa i kväll. Du och Olle också.",
    "next": "kvall0",
    "set": [
     "inbjuden"
@@ -474,7 +474,7 @@
    }
   },
   "kvall0": {
-   "tal": "På kvällen knackar det på din dörr. Det är Olle. Han håller en stor skål och ser nervös ut.",
+   "tal": "På kvällen knackar det på din dörr. Det är Olle. Han håller en stor skål{13403} och ser nervös ut.",
    "place": "dörr",
    "next": "kvall1"
   },
@@ -582,18 +582,18 @@
    "tal": "Berit säger att ni ska sitta. Du får välja plats.",
    "choices": [
     {
-     "tal": "Sitt bredvid Olle.",
+     "tal": "Sitt{sitta} bredvid Olle.",
      "go": "plats_olle"
     },
     {
-     "tal": "Sitt bredvid Berit.",
+     "tal": "Sitt{sitta} bredvid Berit.",
      "go": "plats_berit",
      "mood": {
       "berit": 1
      }
     },
     {
-     "tal": "Sitt vid fönstret.",
+     "tal": "Sitt{sitta} vid fönstret.",
      "go": "plats_fonster"
     }
    ]
@@ -603,7 +603,7 @@
    "next": "soppa2"
   },
   "plats_berit": {
-   "tal": "Du sitter bredvid Berit. Hon visar dig en bild av Lena. Hon pratar om henne med varm röst.",
+   "tal": "Du sitter bredvid Berit. Hon visar dig en bild av Lena{-}. Hon pratar om henne med varm röst.",
    "next": "soppa2",
    "set": [
     "lena"
@@ -690,7 +690,7 @@
    "next": "gräl"
   },
   "bytprat": {
-   "tal": "Du frågar hur Berit lagade soppa först. Hon pratar om sin mormor, som kokade soppa varje söndag. Alla lyssnar.",
+   "tal": "Du frågar hur Berit lagade{laga mat} soppa först. Hon pratar om sin mormor, som kokade soppa varje söndag. Alla lyssnar.",
    "next": [
     {
      "to": "prat_bra",
@@ -707,7 +707,7 @@
    ]
   },
   "prat_bra": {
-   "tal": "Hon pratar också om Lena, och om hur de lagade soppa tillsammans när Lena var{vara} liten. Berit blir glad.",
+   "tal": "Hon pratar också om Lena{-}, och om hur de lagade{laga mat} soppa tillsammans när Lena{-} var{vara} liten. Berit blir glad.",
    "next": "desserten",
    "mood": {
     "berit": 1
@@ -719,7 +719,7 @@
   },
   "gräl": {
    "who": "olle",
-   "ber": "Olle reser sig, och alla blir arga.",
+   "ber": "Olle reser{stå} sig, och alla blir arga.",
    "tal": "Du säger inte så om min mat! Och du, Berit, du säger aldrig tack!",
    "choices": [
     {
@@ -737,7 +737,7 @@
    ]
   },
   "gräl_stopp": {
-   "tal": "De tittar på dig. Det blir tyst. Berit sätter sig, och Olle sätter sig. Ingen vill säga något först.",
+   "tal": "De tittar på dig. Det blir tyst. Berit sätter{sitta} sig, och Olle sätter{sitta} sig. Ingen vill säga något först.",
    "next": "desserten"
   },
   "gräl_ut": {
@@ -795,7 +795,7 @@
    "end": "miss"
   },
   "desserten": {
-   "tal": "Det är dags för efterrätt. Olle ställer fram sin skål med ett stort ljud. Alla tittar på den.",
+   "tal": "Det är dags för efterrätt. Olle ställer fram sin skål{13403} med ett stort ljud. Alla tittar på den.",
    "next": [
     {
      "to": "chili_visa",
@@ -812,7 +812,7 @@
    ]
   },
   "chili_visa": {
-   "tal": "Olle tar fram sin tårta som är stark. Berit tittar på den. Bamse reser sig och nosar.",
+   "tal": "Olle tar fram sin tårta som är stark. Berit tittar på den. Bamse reser{stå} sig och nosar.",
    "choices": [
     {
      "tal": "Smaka först.",
@@ -1018,7 +1018,7 @@
    }
   },
   "gral_kast": {
-   "tal": "Du reser dig och ropar att båda ska sluta. Rösterna är höga. Kasta tärningen för att se om de lyssnar.",
+   "tal": "Du reser{stå} dig och ropar att båda ska sluta. Rösterna är höga. Kasta tärningen för att se om de lyssnar.",
    "tarning": 6,
    "next": [
     {

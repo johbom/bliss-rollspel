@@ -180,14 +180,14 @@
   "bussen": {
    "who": "forare",
    "place": "buss",
-   "tal": "Biljett? Ja, bra! Stig på. Där inne är det varmt. Sätt dig.",
+   "tal": "Biljett? Ja, bra! Stig på. Där inne är det varmt. Sätt{sitta} dig.",
    "next": "inne"
   },
   "inne": {
    "tal": "Det är varmt i bussen. Fönstren är kalla. Regnet slår mot taket. Alla är tysta, och du hör bara motorn.",
    "choices": [
     {
-     "tal": "Sätt dig vid fönstret.",
+     "tal": "Sätt{sitta} dig vid fönstret.",
      "go": "bra"
     },
     {
@@ -195,7 +195,7 @@
      "go": "vanlig"
     },
     {
-     "tal": "Hälsa på Främlingen.",
+     "tal": "Hälsa{18017} på{-} Främlingen.",
      "go": "knasig",
      "if": [
       "dansade"
@@ -498,7 +498,7 @@
   },
   "vera1": {
    "who": "vera",
-   "tal": "Äntligen! Jag trodde att du inte skulle komma. Sitt, sitt! Jag har så mycket att tala om.",
+   "tal": "Äntligen! Jag trodde att du inte skulle komma. Sitt{sitta}, sitt{sitta}! Jag har så mycket att tala om.",
    "choices": [
     {
      "tal": "Förlåt att jag kom.",
@@ -789,7 +789,7 @@
    "end": "miss"
   },
   "slut_bra": {
-   "tal": "Vera betalar och reser sig. Hon tar din arm. Ni går ut i solen, och bussen väntar vid hållplatsen. Ni åker den tillsammans mot havet.",
+   "tal": "Vera betalar och reser{stå} sig. Hon tar din arm. Ni går ut i solen, och bussen väntar vid hållplatsen. Ni åker den tillsammans mot havet.",
    "end": "bra",
    "efter": [
     {
@@ -892,7 +892,7 @@
    ]
   },
   "smyg_ok": {
-   "tal": "Föraren pratar med en kvinna, och ingen ser dig. Du glider in i bussen och sätter dig längst in. Det går bra, men du känner dig lite dålig.",
+   "tal": "Föraren pratar med en kvinna, och ingen ser dig. Du glider in i bussen och sätter{sitta} dig längst in. Det går bra, men du känner dig lite dålig.",
    "next": "inne",
    "set": [
     "svart"

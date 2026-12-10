@@ -51,11 +51,11 @@
    "tal": "Det är varmt i tåget, och det luktar kaffe. Nästan alla platser är tomma. På vilken plats sätter du dig?",
    "choices": [
     {
-     "tal": "Sätt dig vid fönstret.",
+     "tal": "Sätt{sitta} dig vid fönstret.",
      "go": "kond1"
     },
     {
-     "tal": "Sätt dig bredvid Främlingen.",
+     "tal": "Sätt{sitta} dig bredvid Främlingen.",
      "go": "kond1",
      "set": [
       "bredvid"
@@ -94,7 +94,7 @@
   },
   "natt": {
    "place": "skog",
-   "tal": "Mitt i natten stannar tåget. Det är mörkt utanför. Det finns skog på alla sidor, men ingen station och inget ljus.",
+   "tal": "Mitt{15464} i natten stannar tåget. Det är mörkt utanför. Det finns skog på alla sidor, men ingen station och inget ljus.",
    "choices": [
     {
      "tal": "Vänta på tåget.",
@@ -224,7 +224,7 @@
      "go": "fram1"
     },
     {
-     "tal": "Sätt dig och vänta.",
+     "tal": "Sätt{sitta} dig och vänta.",
      "go": "vilse_vanta"
     }
    ]
@@ -538,7 +538,7 @@
   "hamn_slut": {
    "who": "fisk",
    "ber": "Fiskaren ställer ner nätet och ler.",
-   "tal": "Du har varit en bra gast. Du får komma när du vill.",
+   "tal": "Du har varit en bra gast{sjöman}. Du får komma när du vill.",
    "next": [
     {
      "to": "slut_hamn",
@@ -584,7 +584,7 @@
      "go": "borg"
     },
     {
-     "tal": "Sitt och titta.",
+     "tal": "Sitt{sitta} och titta.",
      "go": "sitt"
     }
    ]
@@ -681,7 +681,7 @@
    ]
   },
   "sitt_ok": {
-   "tal": "Du tänker på resan. Det var{vara} en lång väg, och du är trött. Men havet är vackert, och det räcker i kväll.",
+   "tal": "Du tänker på resan. Det var{vara} en lång väg, och du är trött. Men havet är vackert, och det räcker{nog} i kväll.",
    "next": "hav",
    "set": [
     "lugn"
@@ -807,7 +807,7 @@
   },
   "kafe0": {
    "who": "pelle",
-   "tal": "Det är ett litet kafé vid hamnen. Där sitter Pelle och ser dig. Jag visste att du skulle komma! Sitt, jag köper kaffe. Vill du höra om natten?",
+   "tal": "Det är ett litet kafé vid hamnen. Där sitter Pelle och ser dig. Jag visste att du skulle komma! Sitt{sitta}, jag köper kaffe. Vill du höra om natten?",
    "place": "kafé",
    "choices": [
     {
@@ -848,7 +848,7 @@
    "end": "bra"
   },
   "vilse_vanta": {
-   "tal": "Du sätter dig under ett träd och väntar. Det är kallt och tyst. Kasta tärningen för att se om någon kommer.",
+   "tal": "Du sätter{sitta} dig under ett träd och väntar. Det är kallt och tyst. Kasta tärningen för att se om någon kommer.",
    "tarning": 6,
    "next": [
     {

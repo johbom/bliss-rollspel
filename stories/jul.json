@@ -9,8 +9,8 @@
  "fri": true,
  "intro": "Bullar ska bakas, granen ska klädas och någon har glömt julklapparna. Och kommer det någon snö?",
  "bakgrund": [
-  "Det är julafton. Du är hemma hos din morfar, och hela familjen kommer i kväll. Mycket är inte klart, och det regnar ute i stället för att snöa.",
-  "Ditt syskon Siri har skrivit en lång lista. Där står bullar, gran, tidning och klappar. Morfar hjälper till, fast han glömmer saker.",
+  "Det är julafton. Du är hemma hos din morfar, och hela familjen kommer i kväll. Mycket är inte klart, och det regnar ute i{-} stället{14381} för{-} att snöa.",
+  "Ditt syskon Siri har skrivit en lång lista. Där står bullar, gran, tidning och klappar. Morfar hjälper till, fast{12367} han glömmer saker.",
   "I huset bredvid bor Rolf. Han är ofta sur men inte alltid. I kiosken längre bort sitter Greta och säljer tidningar.",
   "Du har en önskan till jul. Ingen vet vilken. Kanske får du den, kanske inte. Det är upp till dig."
  ],
@@ -643,7 +643,7 @@
    }
   },
   "slarv": {
-   "tal": "Det räcker nu. Du lämnar listan och sätter dig. Siri tittar på dig. Siri säger inget, men ser trött ut.",
+   "tal": "Det räcker{nog} nu. Du lämnar listan och sätter{sitta} dig. Siri tittar på dig. Siri säger inget, men ser trött ut.",
    "next": "kvall0",
    "mood": {
     "_snall": -1
@@ -788,7 +788,7 @@
    ]
   },
   "bak3": {
-   "tal": "Bullarna ligger i ugnen. Nu gäller det. Kasta tärningen för att se hur det går.",
+   "tal": "Bullarna ligger i ugnen. Nu gäller{viktig} det. Kasta tärningen för att se hur det går.",
    "tarning": 6,
    "next": [
     {
@@ -1030,7 +1030,7 @@
   },
   "gran1": {
    "who": "siri",
-   "ber": "Siri har släpat in en stor gran. Den står i en hink mitt i rummet. Siri tittar på dig.",
+   "ber": "Siri har släpat in en stor gran. Den står i en hink mitt{15464} i rummet. Siri tittar på dig.",
    "tal": "Hur ska den se ut?",
    "place": "hem",
    "choices": [
@@ -1143,7 +1143,7 @@
    }
   },
   "gran2": {
-   "tal": "Nu är det toppen. Siri håller i en stege och frågar vad som ska sitta på toppen.",
+   "tal": "Nu är det toppen. Siri håller i en stege och frågar vad som ska sitta på toppen{spets}.",
    "choices": [
     {
      "tal": "En stor stjärna.",
@@ -1348,7 +1348,7 @@
    ]
   },
   "tid_sen": {
-   "tal": "Du står i kön, och klockan går. När det är din tur har kiosken stängt. Greta går hem med nyckeln i handen.",
+   "tal": "Du står i kön, och klockan går. När det är din tur{17956} har kiosken stängt. Greta går hem med nyckeln i handen.",
    "choices": [
     {
      "tal": "Ropa på Greta.",
@@ -1424,7 +1424,7 @@
    }
   },
   "tid_ok": {
-   "tal": "Du går fort och kommer före de flesta. När det är din tur ler Greta och tittar på dig.",
+   "tal": "Du går fort och kommer före de flesta. När det är din tur{17956} ler Greta och tittar på dig.",
    "next": "tid3"
   },
   "tid3": {
@@ -1463,7 +1463,7 @@
   },
   "tid_bra": {
    "who": "greta",
-   "tal": "Hon räcker över tidningen utan ett ord. Hon är sur. Ingen säger god jul till dig.",
+   "tal": "Hon räcker{ge} över tidningen utan ett ord. Hon är sur. Ingen säger god jul till dig.",
    "next": "tid4",
    "give": "tidning"
   },
@@ -2048,7 +2048,7 @@
    }
   },
   "middag": {
-   "tal": "Hela familjen sitter vid bordet. Det är mat, mat och mer mat. Morfar reser sig och höjer glaset. Han ska hålla ett tal.",
+   "tal": "Hela familjen sitter vid bordet. Det är mat, mat och mer mat. Morfar reser{stå} sig och höjer glaset. Han ska hålla ett tal.",
    "place": "kök",
    "next": [
     {
@@ -2126,7 +2126,7 @@
   },
   "tal": {
    "who": "morfar",
-   "ber": "Morfar reser sig och höjer glaset.",
+   "ber": "Morfar reser{stå} sig och höjer glaset.",
    "place": "kök",
    "next": "middag2",
    "slump": [
@@ -2144,7 +2144,7 @@
     ],
     [
      "Som man säger: ta fågeln i handen, för de i skogen kommer inte.",
-     "Som man säger: ropa inte hej innan du är över bäcken.",
+     "Som man säger: ropa inte hej innan du är över bäcken{bäck}.",
      "Som man säger: som man bäddar får man ligga.",
      "Som man säger: borta bra, men hemma bäst.",
      "Som man säger: det är aldrig för sent att börja.",
@@ -2219,7 +2219,7 @@
    }
   },
   "ute": {
-   "tal": "Du tar på dig skorna och går ut. Det är kallt och mörkt. En lång gestalt står bredvid en trasig släde. Han har vitt skägg och röd rock. Hans fot sitter fast i en hink.",
+   "tal": "Du tar på dig skorna och går ut. Det är kallt och mörkt. En lång gestalt står bredvid en trasig släde. Han har vitt skägg och röd rock. Hans fot sitter fast{14154} i en hink.",
    "place": "gata",
    "next": [
     {
@@ -2348,7 +2348,7 @@
    "place": "gata"
   },
   "frigor": {
-   "tal": "Släden sitter fast i leran. Du drar allt du kan. Kasta tärningen för att se om ni får den fri.",
+   "tal": "Släden sitter fast{14154} i leran. Du drar allt du kan. Kasta tärningen för att se om ni får den fri.",
    "tarning": 6,
    "next": [
     {
@@ -2433,7 +2433,7 @@
    ]
   },
   "fri_fail": {
-   "tal": "Släden rör sig inte. Du ramlar i vattnet, och Tomten ramlar på dig. Ni skrattar, men släden sitter fast.",
+   "tal": "Släden rör sig inte. Du ramlar i vattnet, och Tomten ramlar på dig. Ni skrattar, men släden sitter fast{14154}.",
    "next": "fri_hjalp",
    "set": [
     "blot"
@@ -2454,7 +2454,7 @@
   },
   "fri_ok": {
    "who": "tomte",
-   "ber": "Släden kommer fri med ett stort ljud. Tomten reser sig upp och torkar pannan. Han tittar på alla tre.",
+   "ber": "Släden kommer fri med ett stort ljud. Tomten reser{stå} sig upp och torkar pannan. Han tittar på alla tre.",
    "tal": "Tack! Det här skulle jag aldrig ha klarat själv.",
    "next": "erbj"
   },
@@ -2472,7 +2472,7 @@
   },
   "erbj": {
    "who": "tomte",
-   "ber": "Tomten sätter sig på släden. Så tittar han på dig.",
+   "ber": "Tomten sätter{sitta} sig på släden. Så tittar han på dig.",
    "tal": "Jag har många klappar och bara en timme. Det finns plats bredvid mig. Vill du följa med?",
    "choices": [
     {
@@ -2519,7 +2519,7 @@
    ]
   },
   "slut_siri": {
-   "tal": "Siri blir röd, men säger ja och sätter sig i släden. Tomten ler. Släden lyfter. Du står där och ler hela vägen in.",
+   "tal": "Siri blir röd, men säger ja och sätter{sitta} sig i släden. Tomten ler. Släden lyfter. Du står där och ler hela vägen in.",
    "end": "bra",
    "mood": {
     "siri": 1
@@ -2543,7 +2543,7 @@
       "!gran_super",
       "!gran_knas"
      ],
-     "tal": "Din röda mössa sitter på toppen av granen."
+     "tal": "Din röda mössa sitter på toppen{spets} av granen."
     },
     {
      "if": [
@@ -2566,7 +2566,7 @@
    ]
   },
   "slade1": {
-   "tal": "Du sätter dig bredvid Tomten. Släden lyfter från marken. Taken ligger långt nedanför, och staden lyser som en stor julgran. Det är kallt, men det känns underbart.",
+   "tal": "Du sätter{sitta} dig bredvid Tomten. Släden lyfter från marken. Taken ligger långt nedanför, och staden lyser som en stor julgran. Det är kallt, men det känns underbart.",
    "place": "släde",
    "next": "slade2"
   },
@@ -2891,7 +2891,7 @@
   },
   "slut_tomte": {
    "who": "tomte",
-   "tal": "Du har jobbat hårt i natt, och du har gjort rätt. Jag är trött. Jag har varit tomte i många år, och jag tror att det är din tur nu. Ta min mössa.",
+   "tal": "Du har jobbat hårt i natt, och du har gjort rätt. Jag är trött. Jag har varit tomte i många år, och jag tror att det är din tur{17956} nu. Ta min mössa.",
    "sedan": "Tomten tar av sig mössan och sätter den på ditt huvud. Du känner hur den är varm, och du blir ny. Du är jultomten nu.",
    "end": "bra"
   },
@@ -2974,7 +2974,7 @@
       "!gran_super",
       "!gran_knas"
      ],
-     "tal": "Din röda mössa sitter på toppen av granen."
+     "tal": "Din röda mössa sitter på toppen{spets} av granen."
     },
     {
      "if": [
@@ -3018,7 +3018,7 @@
       "!gran_super",
       "!gran_knas"
      ],
-     "tal": "Din röda mössa sitter på toppen av granen."
+     "tal": "Din röda mössa sitter på toppen{spets} av granen."
     },
     {
      "if": [
@@ -3062,7 +3062,7 @@
       "!gran_super",
       "!gran_knas"
      ],
-     "tal": "Din röda mössa sitter på toppen av granen."
+     "tal": "Din röda mössa sitter på toppen{spets} av granen."
     },
     {
      "if": [
@@ -3106,7 +3106,7 @@
       "!gran_super",
       "!gran_knas"
      ],
-     "tal": "Din röda mössa sitter på toppen av granen."
+     "tal": "Din röda mössa sitter på toppen{spets} av granen."
     },
     {
      "if": [
@@ -3129,7 +3129,7 @@
    ]
   },
   "onskan_bok": {
-   "tal": "I paketet ligger en tjock bok, precis som du önskade. Du sätter dig i soffan med en kopp kaffe och läser hela natten.",
+   "tal": "I paketet ligger en tjock bok, precis som du önskade. Du sätter{sitta} dig i soffan med en kopp kaffe och läser hela natten.",
    "end": "bra",
    "efter": [
     {
@@ -3150,7 +3150,7 @@
       "!gran_super",
       "!gran_knas"
      ],
-     "tal": "Din röda mössa sitter på toppen av granen."
+     "tal": "Din röda mössa sitter på toppen{spets} av granen."
     },
     {
      "if": [
@@ -3194,7 +3194,7 @@
       "!gran_super",
       "!gran_knas"
      ],
-     "tal": "Din röda mössa sitter på toppen av granen."
+     "tal": "Din röda mössa sitter på toppen{spets} av granen."
     },
     {
      "if": [
@@ -3238,7 +3238,7 @@
       "!gran_super",
       "!gran_knas"
      ],
-     "tal": "Din röda mössa sitter på toppen av granen."
+     "tal": "Din röda mössa sitter på toppen{spets} av granen."
     },
     {
      "if": [
@@ -3282,13 +3282,13 @@
       "!gran_super",
       "!gran_knas"
      ],
-     "tal": "Din röda mössa sitter på toppen av granen."
+     "tal": "Din röda mössa sitter på toppen{spets} av granen."
     }
    ]
   },
   "slut_upplaxad": {
    "who": "tomte",
-   "ber": "Tomten sätter sig på släden och ser på dig.",
+   "ber": "Tomten sätter{sitta} sig på släden och ser på dig.",
    "tal": "Jag har sett många. Jag ser dem som hjälper och dem som går bort. I dag valde du fel, igen och igen. Du får inget paket.",
    "next": "slut_upplaxad2"
   },
@@ -3727,7 +3727,7 @@
    }
   },
   "fri_ras": {
-   "tal": "Du ramlar, och släden glider tillbaka ner i leran. Nu sitter den ännu fastare. Tomten tar sig om huvudet. Ni måste hämta hjälp.",
+   "tal": "Du ramlar, och släden glider tillbaka ner i leran. Nu sitter den ännu fastare{14154}. Tomten tar sig om huvudet. Ni måste hämta hjälp.",
    "next": "fri_hjalp",
    "set": [
     "blot"

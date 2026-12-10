@@ -181,7 +181,7 @@
   },
   "samhast": {
    "who": "sam",
-   "tal": "Du har alltid fem minuter. Sätt dig ner och ta mat.",
+   "tal": "Du har alltid fem minuter. Sätt{sitta} dig ner och ta mat.",
    "next": "ludde1",
    "mood": {
     "sam": 1
@@ -620,7 +620,7 @@
   },
   "jobbet_sen": {
    "who": "chef",
-   "tal": "Du är sen. Vi har börjat. Sätt dig tyst.",
+   "tal": "Du är sen. Vi har börjat. Sätt{sitta} dig tyst.",
    "next": "mote",
    "mood": {
     "chef": -1
@@ -635,7 +635,7 @@
    }
   },
   "mote0": {
-   "tal": "Alla sätter sig vid ett långt bord i mötesrummet. Det är tyst, och chefen ser sträng ut.",
+   "tal": "Alla sätter{sitta} sig vid ett långt bord i mötesrummet. Det är tyst, och chefen ser sträng ut.",
    "place": "mötesrum",
    "next": [
     {
@@ -653,7 +653,7 @@
    ]
   },
   "misse_mote": {
-   "tal": "Plötsligt rör sig din väska. Misse sticker ut huvudet, tittar på alla och hoppar upp på bordet. Alla blir tysta.",
+   "tal": "Plötsligt rör sig din väska. Misse sticker{visa} ut huvudet, tittar på alla och hoppar upp på bordet. Alla blir tysta.",
    "next": "misse_mote2"
   },
   "misse_mote2": {
@@ -677,11 +677,11 @@
    ]
   },
   "misse_knas": {
-   "tal": "Chefen tittar på dig. Sedan tittar hon på Misse. Misse sätter sig ner och tittar tillbaka. Alla skrattar, och mötet blir mycket långt.",
+   "tal": "Chefen tittar på dig. Sedan tittar hon på Misse. Misse sätter{sitta} sig ner och tittar tillbaka. Alla skrattar, och mötet blir mycket långt.",
    "end": "knasig"
   },
   "mote": {
-   "tal": "Chefen vänder sig mot dig. Det är din tur. Hon säger att du ska visa din plan.",
+   "tal": "Chefen vänder sig mot dig. Det är din tur{17956}. Hon säger att du ska visa din plan.",
    "place": "mötesrum",
    "choices": [
     {
@@ -751,7 +751,7 @@
    }
   },
   "lista_visa": {
-   "tal": "Du visar listan på väggen. Den är enkel och klar, och alla förstår den direkt. Chefen säger ja.",
+   "tal": "Du visar listan på väggen. Den är enkel och klar{13358}, och alla förstår den direkt. Chefen säger ja.",
    "next": "lunch",
    "set": [
     "bramote"
@@ -761,7 +761,7 @@
    }
   },
   "egen": {
-   "tal": "Du reser dig och börjar prata. Du är lite nervös, men du har din plan.",
+   "tal": "Du reser{stå} dig och börjar prata. Du är lite nervös, men du har din plan.",
    "next": [
     {
      "to": "egen_osaker",
@@ -819,7 +819,7 @@
    }
   },
   "egen_osaker": {
-   "tal": "Du tappar tråden mitt i. Du letar bland papperen och hittar rätt igen, men det tar tid. Chefen tittar på klockan.",
+   "tal": "Du tappar tråden mitt{15464} i. Du letar bland papperen och hittar rätt igen, men det tar tid. Chefen tittar på klockan.",
    "next": "lunch",
    "set": [
     "dalig"
@@ -851,15 +851,15 @@
    "place": "kontor",
    "choices": [
     {
-     "tal": "Sitt med Kim.",
+     "tal": "Sitt{sitta} med Kim.",
      "go": "lunch_kim"
     },
     {
-     "tal": "Sitt med Chefen.",
+     "tal": "Sitt{sitta} med Chefen.",
      "go": "lunch_chef"
     },
     {
-     "tal": "Sitt själv.",
+     "tal": "Sitt{sitta} själv.",
      "go": "lunch_sjalv"
     },
     {
@@ -1039,7 +1039,7 @@
    ]
   },
   "cykel_kast": {
-   "tal": "Du hämtar cykeln och åker iväg. Gatorna är hala, och det är bråttom. Kasta tärningen för att se hur det går.",
+   "tal": "Du hämtar cykeln och åker iväg. Gatorna är hala{glida}, och det är bråttom. Kasta tärningen för att se hur det går.",
    "tarning": 6,
    "next": [
     {
@@ -1143,7 +1143,7 @@
   },
   "lunch_ring": {
    "who": "sam",
-   "tal": "Nycklarna? Ingen fara. Jag lägger{lägga} en nyckel under mattan vid dörren innan jag går. Men då lagar du mat i kväll.",
+   "tal": "Nycklarna? Ingen fara. Jag lägger{lägga} en nyckel under mattan vid dörren innan jag går. Men då lagar{laga mat} du mat{-} i kväll.",
    "set": [
     "!utanny"
    ],
