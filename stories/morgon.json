@@ -788,6 +788,17 @@
     {
      "tal": "Sitt själv.",
      "go": "lunch_sjalv"
+    },
+    {
+     "tal": "Köp{köpa} fisk till Misse.",
+     "go": "lunch_fisk"
+    },
+    {
+     "tal": "Ring Sam om nycklarna.",
+     "go": "lunch_ring",
+     "if": [
+      "utanny"
+     ]
     }
    ]
   },
@@ -920,6 +931,13 @@
        ]
       }
      ]
+    },
+    {
+     "tal": "Titta, jag har fisk till dig.",
+     "go": "misse_fisk",
+     "if": [
+      "har:fisk"
+     ]
     }
    ]
   },
@@ -1038,6 +1056,31 @@
    "who": "sam",
    "tal": "Sam hör dig och öppnar. Sam skrattar åt dig och släpper in dig. Det luktar mat i hallen.",
    "next": "hem1"
+  },
+  "lunch_fisk": {
+   "tal": "Du går till affären bredvid jobbet och köper en liten fisk till Misse. Den luktar starkt, men hon kommer att älska den.",
+   "give": "fisk",
+   "next": "hem0"
+  },
+  "misse_fisk": {
+   "who": "katt",
+   "tal": "Fisk? Till mig? Nu kan jag inte vara arg längre. I kväll sitter jag i ditt knä.",
+   "take": "fisk",
+   "mood": {
+    "katt": 2
+   },
+   "next": "bra"
+  },
+  "lunch_ring": {
+   "who": "sam",
+   "tal": "Nycklarna? Ingen fara. Jag lägger{lägga} en nyckel under mattan vid dörren innan jag går. Men då lagar du mat i kväll.",
+   "set": [
+    "!utanny"
+   ],
+   "mood": {
+    "sam": 1
+   },
+   "next": "hem0"
   }
  },
  "tarningar": true,

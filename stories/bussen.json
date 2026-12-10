@@ -156,6 +156,13 @@
     {
      "tal": "Jag har inga pengar.",
      "go": "kiosknej"
+    },
+    {
+     "tal": "Kan jag hjälpa dig?",
+     "go": "kiosk_hjalp",
+     "if": [
+      "!har:pengar"
+     ]
     }
    ]
   },
@@ -271,6 +278,10 @@
     {
      "tal": "Vi är var{var} nu?",
      "go": "var_skog"
+    },
+    {
+     "tal": "Visa oss vägen till staden.",
+     "go": "fram_vag"
     }
    ]
   },
@@ -691,6 +702,13 @@
      "go": "slut_hav"
     },
     {
+     "tal": "Ta skeppet. Det är ditt.",
+     "go": "vera_skepp",
+     "if": [
+      "skepp"
+     ]
+    },
+    {
      "tal": "Gör som du vill.",
      "go": "slut_fri"
     },
@@ -915,6 +933,33 @@
   "vera_hamtar": {
    "tal": "Du ser Vera vid fontänen och ropar. Hon vänder sig om. Hon skrattar och kommer tillbaka med dig till huset.",
    "next": "vera1"
+  },
+  "fram_vag": {
+   "who": "fram",
+   "tal": "Staden? Det är lätt! Följ{följa} ljuset, sedan till höger, och sedan till höger igen. Jag har aldrig fel!",
+   "next": "fram_vag2"
+  },
+  "fram_vag2": {
+   "tal": "Föraren följer ljuset genom skogen. Plötsligt är bussen på torget, och ni är där i god tid. Främlingen ler och är borta.",
+   "next": "stad0"
+  },
+  "vera_skepp": {
+   "who": "vera",
+   "tal": "Ett skepp till mig? Då vet jag vad jag ska göra. Jag åker till havet, och du följer med på den första resan.",
+   "mood": {
+    "vera": 1
+   },
+   "next": "slut_bra"
+  },
+  "kiosk_hjalp": {
+   "who": "kiosk",
+   "tal": "Ja, gärna! Bär in de här lådorna från regnet, så får du en biljett av mig.",
+   "next": "kiosk_bar"
+  },
+  "kiosk_bar": {
+   "tal": "Du bär in fem tunga lådor. Du blir ännu våtare, men Kioskvärden ger dig en biljett och en varm bulle.",
+   "give": "biljett",
+   "next": "bussen"
   }
  },
  "tarningar": true,
