@@ -118,6 +118,20 @@
      "mood": {
       "katt": 1
      }
+    },
+    {
+     "tal": "Vi äter tillsammans.",
+     "go": "mat_ihop",
+     "mood": {
+      "katt": 1
+     }
+    },
+    {
+     "tal": "Nej, jag äter först.",
+     "go": "kattsur",
+     "mood": {
+      "katt": -1
+     }
     }
    ]
   },
@@ -1137,6 +1151,14 @@
     "sam": 1
    },
    "next": "hem0"
+  },
+  "mat_ihop": {
+   "who": "katt",
+   "tal": "Tillsammans? Okej, men jag sitter på bordet, och min mat är bäst. Du får titta.",
+   "set": [
+    "matad"
+   ],
+   "next": "kok"
   }
  },
  "tarningar": true,
