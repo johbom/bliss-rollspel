@@ -6,6 +6,7 @@ Vissa karaktärer är trygga och går att gissa, andra är oberäkneliga.
 
 - Alltid symboler. Ordet under symbolen kan stängas av (träning), tal kan slås på.
 - Sex äventyr i nivåer, nästa öppnas när du klarat det förra. Valen kan ge olika slut. Vissa saker följer med mellan äventyren.
+- Tillgänglighet: uppläsning där symbolen för ordet som läses markeras, stegning med en knapp (valen markeras ett i taget, tryck var som helst för att välja), justerbar storlek på symboler och text, och du fortsätter där du slutade.
 - Allt körs i webbläsaren, kan installeras som app (PWA) och fungerar utan nät. Framsteg sparas i webbläsaren.
 
 **Öppna appen:** https://johbom.github.io/bliss-rollspel/

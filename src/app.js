@@ -17,7 +17,7 @@ $('open-settings').innerHTML = gearIcon;
 
 // ---------------------------------------------------------------- sparat (i den här webbläsaren)
 const KEY = 'bliss-rollspel';
-const DEF = { done: {}, keep: {}, set: { text: true, speak: false, size: 2, tsize: 2, open: false } };
+const DEF = { done: {}, keep: {}, set: { text: true, speak: false, size: 2, tsize: 2, open: false, scan: false, scanMs: 2500 } };
 let P = (() => {
   try { const o = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; return { ...DEF, ...o, set: { ...DEF.set, ...(o.set || {}) } }; } catch (_) { return { ...DEF }; }
 })();
@@ -56,8 +56,6 @@ function fillBliss(root = document) {
     if (el.tagName === 'BUTTON') el.setAttribute('aria-label', el.dataset.sv);
   }
 }
-/** Berättartext före repliken (ber) och repliken, som en text att läsa upp. */
-const whole = (v) => (v.ber ? plain({ tal: v.ber }) + ' ' : '') + plain(v);
 const plain = (src) => swap(Array.isArray(src) ? src.join(' ').replace(/ ([?!.])/g, '$1') : clean(typeof src === 'string' ? src : src.tal || (src.say || []).join(' ')));
 
 // ---------------------------------------------------------------- tärning
@@ -72,11 +70,38 @@ const CAN_SPEAK = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in w
 const PRON = [[/\bSam\b/g, 'Samm']];
 const pron = (t) => PRON.reduce((s, [re, to]) => s.replace(re, to), t);
 let holdHover = false, speakId = 0;   // medan huvudmeningen läses upp ska pekning på val inte avbryta den
-function speak(text, main = false) {
+let litEl = null;
+const lit = (el) => { if (litEl) litEl.classList.remove('lit'); litEl = el || null; if (litEl) litEl.classList.add('lit'); };
+const TOK = /([A-Za-zÅÄÖåäöÉéÜü0-9-]+)(?:\{([^}]*)\})?|([?!.])/g;
+/**
+ * Text att läsa upp, och var i den varje ritat ord står, så att symbolen kan markeras medan ordet läses.
+ * parts: [{ raw: texten som i äventyret (med {grundform}), root: .mening där symbolerna står }]
+ */
+function spoken(parts) {
+  let out = ''; const marks = [], names = nameMap();
+  for (const { raw, root } of parts) {
+    const t = swap(String(raw || '')), svgs = root ? [...root.children].filter((x) => x.tagName.toLowerCase() === 'svg') : [];
+    let last = 0, k = 0, m;
+    if (out) out += ' ';
+    TOK.lastIndex = 0;
+    while ((m = TOK.exec(t))) {
+      out += t.slice(last, m.index); last = TOK.lastIndex;
+      const say = m[3] || pron(m[1]);
+      if (lex.line(m[0], names).items.length) { if (!m[3] && svgs[k]) marks.push({ from: out.length, to: out.length + say.length, el: svgs[k] }); k++; }
+      out += say;
+    }
+    out += t.slice(last);
+  }
+  return { text: out.replace(/\{[^}]*\}/g, ''), marks };
+}
+function speak(text, main = false, marks = null) {
   if (!CAN_SPEAK || !text) return;
-  speechSynthesis.cancel();
+  speechSynthesis.cancel(); lit(null);
   const id = ++speakId; holdHover = main;
   const u = new SpeechSynthesisUtterance(pron(text));
+  // Markera symbolen för ordet som läses (alla röster talar inte om var de är; då blir det ingen markering)
+  if (marks && marks.length) u.onboundary = (e) => { if (id !== speakId || (e.name && e.name !== 'word')) return; lit((marks.find((x) => e.charIndex >= x.from && e.charIndex < x.to) || {}).el); };
+  u.addEventListener('end', () => { if (id === speakId) lit(null); });
   u.lang = 'sv-SE'; u.rate = 0.95;
   const v = speechSynthesis.getVoices().find((x) => /^sv/i.test(x.lang));
   if (v) u.voice = v;
@@ -86,7 +111,14 @@ function speak(text, main = false) {
   if (main) { const done = () => { if (id === speakId) holdHover = false; }; u.onend = done; u.onerror = done; setTimeout(done, 25000); }
   speechSynthesis.speak(u);
 }
-const autoSpeak = (text) => { if (P.set.speak) speak(text, true); };
+/** Sidans text: berättartexten och repliken, med markering. */
+function speakView(main = false) {
+  if (!view) return;
+  const parts = []; if (view.ber) parts.push({ raw: view.ber, root: app.querySelector('.ber .mening') });
+  parts.push({ raw: view.tal, root: app.querySelector('.line .mening') });
+  const sp = spoken(parts); speak(sp.text, main, sp.marks);
+}
+function speakChoice(c) { const sp = spoken([{ raw: c.tal, root: app.querySelector(`[data-choice="${c.i}"] .c-sym .mening`) }]); speak(sp.text, false, sp.marks); }
 
 // ---------------------------------------------------------------- äventyren
 let INDEX = [], STORIES = {}, story = null, state = null, view = null;
@@ -128,8 +160,8 @@ function menu() {
     app.innerHTML = `<h2 class="lead">${instr('välja äventyr', 'Välj ett äventyr', { scale: 0.62 })}${CAN_SPEAK && P.set.speak ? '<button type="button" class="ear" data-ear="menu" aria-label="Lyssna">🔊</button>' : ''}</h2><ul class="stories" style="--cols:${cols}">${INDEX.map((e, i) => {
       const st = STORIES[e.id], open = unlocked(i), done = P.done[e.id], ends = endsOf(st), got = done ? Object.keys(done.ends || {}).length : 0;
       const prog = "";
-      return `<li style="--i:${i}"><button type="button" class="story${open ? '' : ' locked'}" style="--h:${hueOf(e.id)}" data-story="${e.id}" ${open ? '' : 'disabled'} aria-label="${esc(st.title)}${open ? '' : ' – låst'}">
-        <span class="cover">${sentence(st.titel, { scale: sc })}</span>${open ? '' : `<span class="lock" aria-hidden="true">${sym1('lås', 0.55)}</span>`}
+      return `<li style="--i:${i}"><button type="button" class="story${open ? '' : ' locked'}" style="--h:${hueOf(e.id)}" data-story="${e.id}" ${open ? '' : 'disabled'} aria-label="${esc(st.title)}${open ? (saved(e.id) ? ' – påbörjat' : '') : ' – låst'}">
+        <span class="cover">${sentence(st.titel, { scale: sc })}</span>${open ? '' : `<span class="lock" aria-hidden="true">${sym1('lås', 0.55)}</span>`}${open && saved(e.id) ? `<span class="lock resume-b" aria-hidden="true">${sym1('fortsätta', 0.55)}</span>` : ''}
         <span class="story-meta"><b>${esc(st.title)}</b>${wide ? `<small>${esc(st.intro || '')}</small>` : ''}
           <span class="story-foot"><span class="level" aria-label="Nivå ${st.level} av 5">${'●'.repeat(st.level)}<i>${'●'.repeat(5 - st.level)}</i></span>${prog}</span></span></button></li>`;
     }).join('')}</ul>`;
@@ -159,12 +191,22 @@ function intro() {
     <span class="cast-t"><b>${esc(c.name)}</b><span class="cast-roll">${esc(c.roll || '')}</span>${c.roll ? `<span class="cast-b">${sentence(c.roll, { scale: 0.6, labels: false })}</span>` : ''}</span></li>`).join('');
   app.innerHTML = `<div class="intro"><div class="intro-main"><div class="intro-title">${sentence(story.titel, { scale: 1.1 })}</div>${paras}
     <h2 class="cast-h">${instr('människa', 'Personerna', { scale: 0.7 })}</h2><ul class="cast-list">${cast}</ul></div>
-    <div class="intro-go"><button type="button" class="primary" data-act="start" aria-label="Börja">${instr('börja', 'Börja', { scale: 0.85 })}</button></div></div>`;
+    <div class="intro-go">${saved(story.id) ? `<button type="button" class="primary" data-act="resume" aria-label="Fortsätt där du var">${instr('fortsätta', 'Fortsätt där du var', { scale: 0.85 })}</button><button type="button" class="ghost again" data-act="start" aria-label="Börja om">${instr('börja igen', 'Börja om', { scale: 0.6 })}</button>` : `<button type="button" class="primary" data-act="start" aria-label="Börja">${instr('börja', 'Börja', { scale: 0.85 })}</button>`}</div></div>`;
   window.scrollTo(0, 0); app.focus({ preventScroll: true });
+}
+/** Var man är i ett påbörjat äventyr sparas, så att man kan fortsätta nästa gång. */
+const saved = (id) => { const c = P.cur; return c && c.id === id && STORIES[id] && STORIES[id].nodes[c.s.node] && !STORIES[id].nodes[c.s.node].end ? c : null; };
+function remember() { if (view && !view.end) P.cur = { id: story.id, s: JSON.parse(JSON.stringify(state)) }; else if (P.cur && P.cur.id === story.id) delete P.cur; save(); }
+function resume() {
+  const c = saved(story.id); if (!c) return play();
+  state = JSON.parse(JSON.stringify(c.s)); view = RollspelStory.view(story, state);
+  $('title').textContent = story.title; $('back').hidden = false;
+  render(true);
 }
 function play() {
   state = RollspelStory.start(story, P.keep);
   view = RollspelStory.view(story, state);
+  remember();
   $('title').textContent = story.title;
   $('back').hidden = false;
   render(true);
@@ -217,7 +259,7 @@ function render(first, quiet) {
   while (FIT > 0.25 && over()) { FIT *= 0.92; document.body.classList.toggle('tight', FIT < 0.8); paint(); }
   app.style.setProperty('--fit', Math.max(FIT, 0.35));
   $('sr').textContent = (v.ber ? plain({ tal: v.ber }) + ' ' : '') + (ch ? ch.name + ': ' : '') + text;
-  if (!quiet) autoSpeak(whole(v));
+  if (!quiet && P.set.speak) speakView(true);
   if (!first) (app.querySelector('.choice, .go, .end .primary') || app).focus({ preventScroll: false });
   else { window.scrollTo(0, 0); app.focus({ preventScroll: true }); }
 }
@@ -228,6 +270,7 @@ function settle(nv) {
   pending = null;
   view = nv;
   for (const k of Object.keys(state.keep)) P.keep[k] = true;
+  remember();
   fresh = [];
   if (view.end) {
     const before = INDEX.map((_, i) => unlocked(i));
@@ -258,8 +301,8 @@ function showRoll() {
 function hoverSpeak(e) {
   if (!P.set.speak || !CAN_SPEAK || holdHover) return;
   const b = e.target.closest('.choice, .story:not(.locked), .bubble'); if (!b || (e.relatedTarget && b.contains(e.relatedTarget))) return;
-  if (b.classList.contains('bubble')) { if (view) speak(plain(view)); }
-  else if (b.dataset.choice != null) { const c = view && view.choices.find((x) => x.i === +b.dataset.choice); if (c) speak(plain(c)); }
+  if (b.classList.contains('bubble')) { if (view) speakView(); }
+  else if (b.dataset.choice != null) { const c = view && view.choices.find((x) => x.i === +b.dataset.choice); if (c) speakChoice(c); }
   else if (b.dataset.story) { const st = STORIES[b.dataset.story]; speak(`${st.title}. ${st.intro || ''}`); }
 }
 app.addEventListener('mouseover', hoverSpeak);
@@ -267,6 +310,7 @@ new MutationObserver(() => app.classList.toggle('tap', app.querySelectorAll('but
 app.addEventListener('focusin', hoverSpeak);
 app.addEventListener('click', (e) => {
   const b = e.target.closest('button');
+  if (!b && scanned()) return scanned().click();
   if (!b) {   // en sida med bara en knapp: man kan klicka var som helst
     const bs = [...app.querySelectorAll('button:not(.ear)')];
     if (bs.length === 1 && !bs[0].disabled && !e.target.closest('.ear, a, input, label, summary')) bs[0].click();
@@ -276,6 +320,7 @@ app.addEventListener('click', (e) => {
   if (b.dataset.act === 'menu') return menu();
   if (b.dataset.act === 'again') return play();
   if (b.dataset.act === 'start') return play();
+  if (b.dataset.act === 'resume') return resume();
   if (b.dataset.act === 'next') {
     if (pending) return settle(pending);
     if (view && view.tarning) { const d = b.querySelector('.die-wrap'); b.disabled = true; d.classList.add('rolling'); let n = 0; const t = setInterval(() => { d.innerHTML = dieSVG(1 + Math.floor(Math.random() * 6), 46); if (++n > 7) { clearInterval(t); showRoll(); } }, 80); return; }
@@ -284,8 +329,8 @@ app.addEventListener('click', (e) => {
   if (b.dataset.choice != null) return choose(+b.dataset.choice);
   if (b.dataset.ear != null) {
     if (b.dataset.ear === 'menu') return speak('Välj ett äventyr. ' + INDEX.map((x) => STORIES[x.id].title).join('. '));
-    if (b.dataset.ear === 'line') return speak(whole(view));
-    const c = view.choices.find((x) => x.i === +b.dataset.ear); return speak(plain(c));
+    if (b.dataset.ear === 'line') return speakView();
+    const c = view.choices.find((x) => x.i === +b.dataset.ear); return speakChoice(c);
   }
 });
 $('back').onclick = menu;
@@ -295,11 +340,36 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === 'Enter' && !view.choices.length && document.activeElement === document.body) next();
 });
 
+// ---------------------------------------------------------------- stegning med en knapp
+/** Knapparna på sidan markeras en i taget; ett tryck var som helst (eller mellanslag/Enter) väljer den markerade. */
+let scanT = null, scanI = -1, scanR = null;
+const scanList = () => [...app.querySelectorAll('button:not(.ear):not(:disabled)')];
+function scanStep() {
+  if (dlg.open || (holdHover && P.set.speak)) return;   // vänta tills huvudmeningen är uppläst
+  const list = scanList(); if (!list.length) return;
+  for (const x of app.querySelectorAll('.scan')) x.classList.remove('scan');
+  scanI = (scanI + 1) % list.length;
+  list[scanI].classList.add('scan'); list[scanI].focus({ preventScroll: true });
+  list[scanI].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+function scanStart() {
+  clearInterval(scanT); scanT = null; scanI = -1;
+  for (const x of app.querySelectorAll('.scan')) x.classList.remove('scan');
+  if (P.set.scan) scanT = setInterval(scanStep, P.set.scanMs);
+}
+new MutationObserver(() => { if (!P.set.scan) return; clearTimeout(scanR); scanR = setTimeout(scanStart, 60); }).observe(app, { childList: true, subtree: true });
+const scanned = () => (P.set.scan ? app.querySelector('.scan') : null);
+document.addEventListener('keydown', (e) => {
+  if (!P.set.scan || dlg.open || (e.key !== ' ' && e.key !== 'Enter')) return;
+  const el = scanned(); if (!el || document.activeElement === el) return;   // en fokuserad knapp klickas av webbläsaren själv
+  e.preventDefault(); el.click();
+}, true);
+
 // ---------------------------------------------------------------- inställningar
 const dlg = $('settings');
 dlg.addEventListener('click', (e) => { const r = dlg.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close(); });
 $('open-settings').onclick = () => {
-  $('set-text').checked = P.set.text; $('set-speak').checked = P.set.speak; $('set-size').value = P.set.size; $('set-tsize').value = P.set.tsize; $('set-open').checked = P.set.open;
+  $('set-text').checked = P.set.text; $('set-speak').checked = P.set.speak; $('set-size').value = P.set.size; $('set-tsize').value = P.set.tsize; $('set-open').checked = P.set.open; $('set-scan').checked = P.set.scan; $('set-scanms').value = P.set.scanMs; $('scan-speed-row').hidden = !P.set.scan;
   $('set-speak').closest('.row').hidden = !CAN_SPEAK;
   dlg.showModal();
 };
@@ -307,8 +377,10 @@ $('set-text').onchange = (e) => { P.set.text = e.target.checked; save(); redraw(
 $('set-speak').onchange = (e) => { P.set.speak = e.target.checked; save(); if (!e.target.checked) speechSynthesis.cancel(); redraw(); };
 $('set-tsize').onchange = (e) => { P.set.tsize = +e.target.value; save(); applyText(); redraw(); };
 $('set-size').onchange = (e) => { P.set.size = +e.target.value; save(); redraw(); };
+$('set-scan').onchange = (e) => { P.set.scan = e.target.checked; $('scan-speed-row').hidden = !P.set.scan; save(); scanStart(); };
+$('set-scanms').onchange = (e) => { P.set.scanMs = +e.target.value; save(); scanStart(); };
 $('set-open').onchange = (e) => { P.set.open = e.target.checked; save(); redraw(); };
-$('reset').onclick = () => { if (confirm('Ta bort allt du klarat?')) { P = { ...DEF, set: { ...P.set } }; P.done = {}; P.keep = {}; save(); menu(); dlg.close(); } };
+$('reset').onclick = () => { if (confirm('Ta bort allt du klarat?')) { P = { ...DEF, set: { ...P.set } }; P.done = {}; P.keep = {}; delete P.cur; save(); menu(); dlg.close(); } };
 function redraw() { fillBliss(); if (view) render(true, true); else if (INDEX.length) menu(); }
 
 applyText();

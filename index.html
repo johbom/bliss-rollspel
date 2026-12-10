@@ -24,6 +24,9 @@
     <h2 id="set-h" data-b="ändra" data-sv="Inställningar"></h2>
     <label class="row"><span><span class="bl" data-b="ord under" data-sv="Visa ordet under symbolen"></span><small>Stäng av för att träna på att läsa symbolerna.</small></span><input type="checkbox" class="switch" id="set-text"></label>
     <label class="row"><span><span class="bl" data-b="tal" data-sv="Läs upp med tal"></span><small>Texten läses upp med enhetens svenska röst.</small></span><input type="checkbox" class="switch" id="set-speak"></label>
+    <label class="row"><span><span class="bl" data-b="välja knapp" data-sv="Stegning med en knapp"></span><small>Valen markeras ett i taget. Tryck var som helst, eller på mellanslag eller Enter, för att välja det markerade.</small></span><input type="checkbox" class="switch" id="set-scan"></label>
+    <label class="row" id="scan-speed-row"><span class="bl" data-b="snabb långsam" data-sv="Hastighet för stegningen"></span>
+      <select id="set-scanms" aria-label="Hastighet för stegningen"><option value="1500">Snabb</option><option value="2500">Mellan</option><option value="4000">Långsam</option><option value="6000">Mycket långsam</option></select></label>
     <label class="row"><span class="bl" data-b="stor liten" data-sv="Storlek på symbolerna"></span>
       <select id="set-size" aria-label="Storlek på symbolerna"><option value="1">Liten</option><option value="2">Mellan</option><option value="3">Stor</option></select></label>
     <label class="row"><span class="bl" data-b="stor liten ord" data-sv="Storlek på texten"></span>

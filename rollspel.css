@@ -205,3 +205,12 @@ body.talking .scene:not(.narr) .avatar{box-shadow:0 0 0 6px color-mix(in srgb,va
   @keyframes talk{0%,100%{transform:none}50%{transform:translateY(-3px) scale(1.03)}}
 }
 .lock svg{max-width:26px;height:auto}
+
+.resume-b{background:var(--h);color:#fff}
+.intro-go{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.intro-go .again{flex-direction:column;border-radius:20px;background:var(--soft);padding:8px 12px}
+/* stegning och uppläsning */
+#app .scan{outline:5px solid var(--accent);outline-offset:4px;box-shadow:0 0 0 10px color-mix(in srgb,var(--accent) 22%,transparent),var(--shadow-lg)}
+.story.scan{transform:translateY(-3px)}
+.mening svg{border-radius:10px;transition:background .12s,color .12s}
+.mening svg.lit{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent-deep)}
