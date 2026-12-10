@@ -187,13 +187,20 @@ function intro() {
   state = view = null; FIT = 1; document.body.classList.remove('playing'); document.body.classList.add('is-intro');
   $('title').textContent = story.title;
   $('back').hidden = false;
-  const paras = story.bakgrund.map((t) => `<div class="para">${sentence(t, { scale: 0.8 })}<p class="sr-only">${esc(clean(t))}</p></div>`).join('');
+  const paras = story.bakgrund.map((t, i) => `<div class="para" data-para="${i}">${sentence(t, { scale: 0.8 })}<p class="sr-only">${esc(clean(t))}</p></div>`).join('');
   const cast = Object.entries(story.chars).map(([k, c]) => `<li class="cast" style="--c:${colorOf(k)}"><span class="avatar sm">${sym1(c.sym, 1.3)}</span>
     <span class="cast-t"><b>${esc(c.name)}</b><span class="cast-roll">${esc(c.roll || '')}</span>${c.roll ? `<span class="cast-b">${sentence(c.roll, { scale: 0.6, labels: false })}</span>` : ''}</span></li>`).join('');
   app.innerHTML = `<div class="intro"><div class="intro-main"><div class="intro-title">${sentence(story.titel, { scale: 1.1 })}</div>${paras}
     <h2 class="cast-h">${instr('människa', 'Personerna', { scale: 0.7 })}</h2><ul class="cast-list">${cast}</ul></div>
-    <div class="intro-go">${saved(story.id) ? `<button type="button" class="primary" data-act="resume" aria-label="Fortsätt där du var">${instr('fortsätta', 'Fortsätt där du var', { scale: 0.85 })}</button><button type="button" class="ghost again" data-act="start" aria-label="Börja om">${instr('börja igen', 'Börja om', { scale: 0.6 })}</button>` : `<button type="button" class="primary" data-act="start" aria-label="Börja">${instr('börja', 'Börja', { scale: 0.85 })}</button>`}</div></div>`;
+    <div class="intro-go">${CAN_SPEAK && P.set.speak ? '<button type="button" class="ear" data-ear="intro" aria-label="Lyssna">🔊</button>' : ''}${saved(story.id) ? `<button type="button" class="primary" data-act="resume" aria-label="Fortsätt där du var">${instr('fortsätta', 'Fortsätt där du var', { scale: 0.85 })}</button><button type="button" class="ghost again" data-act="start" aria-label="Börja om">${instr('börja igen', 'Börja om', { scale: 0.6 })}</button>` : `<button type="button" class="primary" data-act="start" aria-label="Börja">${instr('börja', 'Börja', { scale: 0.85 })}</button>`}</div></div>`;
   window.scrollTo(0, 0); app.focus({ preventScroll: true });
+  if (P.set.speak) speakIntro(true);
+}
+/** Presentationen: titeln och bakgrunden (eller ett enda stycke), med markering. */
+function speakIntro(main = false, only = null) {
+  const parts = [...app.querySelectorAll('.para')].filter((el) => only === null || +el.dataset.para === only)
+    .map((el) => ({ raw: story.bakgrund[+el.dataset.para], root: el.querySelector('.mening') }));
+  const sp = spoken(parts); speak((only === null ? story.title + '. ' : '') + sp.text, main, sp.marks.map((m) => only === null ? { ...m, from: m.from + story.title.length + 2, to: m.to + story.title.length + 2 } : m));
 }
 /** Var man är i ett påbörjat äventyr sparas, så att man kan fortsätta nästa gång. */
 const saved = (id) => { const c = P.cur; return c && c.id === id && STORIES[id] && STORIES[id].nodes[c.s.node] && !STORIES[id].nodes[c.s.node].end ? c : null; };
@@ -302,8 +309,9 @@ function showRoll() {
 /** Uppläsning när man pekar på (eller tabbar till) ett val eller ett äventyr, om uppläsning är på. */
 function hoverSpeak(e) {
   if (!P.set.speak || !CAN_SPEAK || holdHover) return;
-  const b = e.target.closest('.choice, .story:not(.locked), .bubble'); if (!b || (e.relatedTarget && b.contains(e.relatedTarget))) return;
-  if (b.classList.contains('bubble')) { if (view) speakView(); }
+  const b = e.target.closest('.choice, .story:not(.locked), .bubble, .ber, .para'); if (!b || (e.relatedTarget && b.contains(e.relatedTarget))) return;
+  if (b.classList.contains('bubble') || b.classList.contains('ber')) { if (view) speakView(); }
+  else if (b.dataset.para != null) speakIntro(false, +b.dataset.para);
   else if (b.dataset.choice != null) { const c = view && view.choices.find((x) => x.i === +b.dataset.choice); if (c) speakChoice(c); }
   else if (b.dataset.story) { const st = STORIES[b.dataset.story]; speak(`${st.title}. ${st.intro || ''}`); }
 }
@@ -313,6 +321,13 @@ app.addEventListener('focusin', hoverSpeak);
 app.addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b && scanned()) return scanned().click();
+  // Ett tryck på texten läser upp den (när uppläsning är på) och går inte vidare till nästa sida
+  const txt = !b && e.target.closest('.bubble, .ber, .para, .intro-title, .cast');
+  if (txt && P.set.speak && CAN_SPEAK) {
+    if (txt.dataset.para != null) return speakIntro(false, +txt.dataset.para);
+    if (view) return speakView();
+    return speakIntro();
+  }
   if (!b) {   // en sida med bara en knapp: man kan klicka var som helst
     const bs = [...app.querySelectorAll('button:not(.ear)')];
     if (bs.length === 1 && !bs[0].disabled && !e.target.closest('.ear, a, input, label, summary')) bs[0].click();
@@ -330,6 +345,7 @@ app.addEventListener('click', (e) => {
   }
   if (b.dataset.choice != null) return choose(+b.dataset.choice);
   if (b.dataset.ear != null) {
+    if (b.dataset.ear === 'intro') return speakIntro();
     if (b.dataset.ear === 'menu') return speak('Välj ett äventyr. ' + INDEX.map((x) => STORIES[x.id].title).join('. '));
     if (b.dataset.ear === 'line') return speakView();
     const c = view.choices.find((x) => x.i === +b.dataset.ear); return speakChoice(c);

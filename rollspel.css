@@ -214,3 +214,4 @@ body.talking .scene:not(.narr) .avatar{box-shadow:0 0 0 6px color-mix(in srgb,va
 .story.scan{transform:translateY(-3px)}
 .mening svg{border-radius:10px;transition:background .12s,color .12s}
 .mening svg.lit{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent-deep)}
+.intro-go .ear{align-self:center}
