@@ -22,6 +22,8 @@ Ett äventyr är en JSON-fil i den här mappen, och en rad i `index.json` (ordni
 | `say` | repliken som symboler: svenska ord (grundform, gemener), `?` `!` `.` eller ett symbol-id (tal) |
 | `tal` | repliken som vanlig svenska – läses upp och används som skärmläsartext. **Krävs.** |
 | `ber` | berättartext som visas och läses före repliken, t.ex. "Morfar skrattar." före Morfars replik. Kräver `who`. Lägg inte berättartext i `tal` när `who` är satt: då står den i personens pratbubbla. |
+| `sedan` | berättartext som visas och läses efter repliken. |
+| `efter` | `[{"if": ["flagga"], "tal": "Mening."}]` – meningar som läggs till texten när villkoret gäller. Använd dem i slut och senare sidor så att tidigare val märks. |
 | `place` | ett ord – platsen visas som symbol överst |
 | `choices` | spelarens val: `say`, `tal`, `go` (+ verkan och villkor, se nedan) |
 | `next` | om inga val finns: nod att gå till med knappen Fortsätt (kan vara viktad, se nedan) |

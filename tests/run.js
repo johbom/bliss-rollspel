@@ -53,7 +53,7 @@ for (const { id } of index) {
   check(T('har bakgrund och roll för alla personer'), Array.isArray(st.bakgrund) && st.bakgrund.length >= 2 && Object.values(st.chars).every((c) => c.roll));
   for (const [k, ch] of Object.entries(st.chars || {})) tok(ch.sym, 'karaktär ' + k);
   for (const [nid, n] of Object.entries(nodes)) {
-    text(n, nid); if (n.ber) text({ tal: n.ber }, nid + ' ber'); if (n.ber && !n.who) bad.push(nid + ': ber kräver who (berättartext före en replik)'); for (const g of n.slump || []) for (const x of g) text({ tal: x }, nid + ' slump'); if (n.place) tok(n.place, nid + ' place');
+    if (n.tal || !n.slump) text(n, nid); for (const [i, e] of (n.efter || []).entries()) { text({ tal: e.tal }, nid + ' efter ' + (i + 1)); for (const q of e.if || []) if (/^!?humör:/.test(q) && !/^!?humör:(\w+)(>=|<=|>|<|=)-?\d+$/.test(q)) badCond.push(`${nid}: ${q}`); } if (n.sedan) text({ tal: n.sedan }, nid + ' sedan'); if (n.ber) text({ tal: n.ber }, nid + ' ber'); if (n.ber && !n.who) bad.push(nid + ': ber kräver who (berättartext före en replik)'); for (const g of n.slump || []) for (const x of g) text({ tal: x }, nid + ' slump'); if (n.place) tok(n.place, nid + ' place');
     if (n.who && !(n.who in (st.chars || {}))) badChars.push(`${nid}: ${n.who}`);
     for (const c of n.choices || []) {
       text(c, nid + ' val');
@@ -65,7 +65,7 @@ for (const { id } of index) {
     if (!n.end && !(n.choices && n.choices.length) && !n.next) noExit.push(nid);
     if (n.end && (n.next || (n.choices && n.choices.length))) noExit.push(nid + ' (slut med utgång)');
     if ((n.choices || []).length === 1 && false) noExit.push(nid);
-    if (!n.tal) words.push(nid);
+    if (!n.tal && !n.slump) words.push(nid);
     for (const [i, c] of (n.choices || []).entries()) { if (!c.tal) words.push(nid + ' val ' + (i + 1)); if (c.tal && lex.line(c.tal, NMAP).items.length > 9) bad.push(`${nid} val ${i + 1}: för långt val (högst 9 symboler)`); }
   }
   check(T('alla ord har en blissymbol'), !bad.length, bad);

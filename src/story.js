@@ -67,7 +67,9 @@
   function view(story, state) {
     const n = story.nodes[state.node];
     return {
-      id: state.node, who: n.who || null, ber: n.ber || null, say: n.say || null, tal: [n.tal || ''].concat(n.slump && state.slump ? state.slump : []).join(' ').trim(), place: n.place || null,
+      id: state.node, who: n.who || null, ber: n.ber || null, sedan: n.sedan || null, say: n.say || null, place: n.place || null,
+      // efter: [{if, tal}] – meningar som läggs till när villkoret gäller, så att tidigare val syns senare
+      tal: [n.tal || ''].concat(n.slump && state.slump ? state.slump : [], (n.efter || []).filter((e) => allOk(state, e.if)).map((e) => e.tal)).join(' ').trim(),
       end: n.end || null,
       choices: (n.choices || []).map((c, i) => ({ i, say: c.say || null, tal: c.tal || '' })).filter((c) => allOk(state, n.choices[c.i].if)),
       next: n.next ? { say: n.nextSay || null } : null,

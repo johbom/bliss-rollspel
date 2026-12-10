@@ -116,6 +116,7 @@ function speakView(main = false) {
   if (!view) return;
   const parts = []; if (view.ber) parts.push({ raw: view.ber, root: app.querySelector('.ber .mening') });
   parts.push({ raw: view.tal, root: app.querySelector('.line .mening') });
+  if (view.sedan) parts.push({ raw: view.sedan, root: app.querySelector('.sedan .mening') });
   const sp = spoken(parts); speak(sp.text, main, sp.marks);
 }
 function speakChoice(c) { const sp = spoken([{ raw: c.tal, root: app.querySelector(`[data-choice="${c.i}"] .c-sym .mening`) }]); speak(sp.text, false, sp.marks); }
@@ -249,6 +250,7 @@ function paint() {
       <div class="bubble"><div class="who">${ch ? esc(ch.name) + (ch.roll && !document.body.classList.contains('tight') ? ' · ' + esc(ch.roll) : '') : 'Berättare'}</div>
         <div class="line" role="group" aria-label="${esc(text)}">${sentence(v, { scale: 0.9 })}</div>
         ${CAN_SPEAK && P.set.speak ? `<button type="button" class="ear" data-ear="line" aria-label="Lyssna">🔊</button>` : ''}</div></div>
+    ${v.sedan ? `<div class="ber sedan" role="group" aria-label="${esc(plain({ tal: v.sedan }))}">${sentence({ tal: v.sedan }, { scale: 0.75 })}</div>` : ''}
     ${choices}</div>`;
 }
 function render(first, quiet) {
@@ -258,7 +260,7 @@ function render(first, quiet) {
   const over = () => document.documentElement.scrollHeight > window.innerHeight + 1;
   while (FIT > 0.25 && over()) { FIT *= 0.92; document.body.classList.toggle('tight', FIT < 0.8); paint(); }
   app.style.setProperty('--fit', Math.max(FIT, 0.35));
-  $('sr').textContent = (v.ber ? plain({ tal: v.ber }) + ' ' : '') + (ch ? ch.name + ': ' : '') + text;
+  $('sr').textContent = (v.ber ? plain({ tal: v.ber }) + ' ' : '') + (ch ? ch.name + ': ' : '') + text + (v.sedan ? ' ' + plain({ tal: v.sedan }) : '');
   if (!quiet && P.set.speak) speakView(true);
   if (!first) (app.querySelector('.choice, .go, .end .primary') || app).focus({ preventScroll: false });
   else { window.scrollTo(0, 0); app.focus({ preventScroll: true }); }

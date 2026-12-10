@@ -1129,7 +1129,8 @@
   },
   "rolf_bulle": {
    "who": "rolf",
-   "tal": "En bulle? Från din morfar? Rolf tar bullen. Han blir glad. Han går in och kommer tillbaka med en ask med kulor.",
+   "tal": "En bulle? Från din morfar?",
+   "sedan": "Rolf tar bullen. Han blir glad. Han går in och kommer tillbaka med en ask med kulor.",
    "next": "gran2",
    "give": "glaskulor",
    "take": "bulle",
@@ -1142,7 +1143,6 @@
    }
   },
   "gran2": {
-   "who": "siri",
    "tal": "Nu är det toppen. Siri håller i en stege och frågar vad som ska sitta på toppen.",
    "choices": [
     {
@@ -1456,7 +1456,8 @@
   },
   "tid_ja": {
    "who": "greta",
-   "tal": "Varsågod. Och god jul till dig och din familj. Greta ger dig tidningen, och hon ger dig en kaka.",
+   "tal": "Varsågod. Och god jul till dig och din familj.",
+   "sedan": "Greta ger dig tidningen, och hon ger dig en kaka.",
    "next": "tid4",
    "give": "tidning"
   },
@@ -1468,7 +1469,8 @@
   },
   "tid_ge": {
    "who": "greta",
-   "tal": "Det var{vara} bra gjort av dig. Ett barn bakom dig får tidningen och blir mycket glad. Greta tittar på dig och ler.",
+   "tal": "Det var{vara} bra gjort av dig.",
+   "sedan": "Ett barn bakom dig får tidningen och blir mycket glad. Greta tittar på dig och ler.",
    "next": "tid5",
    "mood": {
     "_snall": 2
@@ -2124,7 +2126,7 @@
   },
   "tal": {
    "who": "morfar",
-   "tal": "Morfar reser sig och höjer glaset.",
+   "ber": "Morfar reser sig och höjer glaset.",
    "place": "kök",
    "next": "middag2",
    "slump": [
@@ -2318,7 +2320,8 @@
   },
   "tomte_vad": {
    "who": "tomte",
-   "tal": "Vad du får? Tomten blir tyst en stund. Ska man få något för att hjälpa?",
+   "ber": "Tomten blir tyst en stund.",
+   "tal": "Vad du får? Ska man få något för att hjälpa?",
    "next": "tomte_dom"
   },
   "tomte_dom": {
@@ -2451,7 +2454,8 @@
   },
   "fri_ok": {
    "who": "tomte",
-   "tal": "Släden kommer fri med ett stort ljud. Tomten reser sig upp och torkar pannan. Han tittar på alla tre. Tack, säger han. Det här skulle jag aldrig ha klarat själv.",
+   "ber": "Släden kommer fri med ett stort ljud. Tomten reser sig upp och torkar pannan. Han tittar på alla tre.",
+   "tal": "Tack! Det här skulle jag aldrig ha klarat själv.",
    "next": "erbj"
   },
   "fri_slit": {
@@ -2528,7 +2532,8 @@
   },
   "slade2": {
    "who": "tomte",
-   "tal": "Första stoppet är ett hus med en stor veranda. Tomten ger dig en säck. Där inne ligger fyra klappar. Hur gör du?",
+   "ber": "Första stoppet är ett hus med en stor veranda. Tomten ger dig en säck. Där inne ligger fyra klappar.",
+   "tal": "Hur gör du?",
    "choices": [
     {
      "tal": "Gå in genom dörren.",
@@ -2613,7 +2618,6 @@
    }
   },
   "slade3": {
-   "who": "tomte",
    "tal": "Nästa stopp är en lång gata med många hus. Det börjar blåsa. Släden gungar. Tomten säger att vinden är stark, och att du ska ta tyglarna en stund.",
    "choices": [
     {
@@ -2694,7 +2698,6 @@
    }
   },
   "slade4": {
-   "who": "tomte",
    "tal": "Sista huset ligger på en kulle. Där bor en gammal kvinna som är ensam i kväll. Tomten tittar på säcken. Där ligger ett paket. Han ser på dig och är tyst.",
    "choices": [
     {
@@ -2781,7 +2784,6 @@
    }
   },
   "router": {
-   "who": "tomte",
    "tal": "Ni sitter i köket hos den gamla kvinnan en stund. Sedan går ni tillbaka till släden. Tomten tittar på dig, och han ser trött och glad ut. Så börjar han tala.",
    "place": "släde",
    "next": [
@@ -2849,12 +2851,14 @@
   },
   "slut_tomte": {
    "who": "tomte",
-   "tal": "Du har jobbat hårt i natt, och du har gjort rätt. Jag är trött. Jag har varit tomte i många år, och jag tror att det är din tur nu. Ta min mössa. Tomten tar av sig mössan och sätter den på ditt huvud. Du känner hur den är varm, och du blir ny. Du är jultomten nu.",
+   "tal": "Du har jobbat hårt i natt, och du har gjort rätt. Jag är trött. Jag har varit tomte i många år, och jag tror att det är din tur nu. Ta min mössa.",
+   "sedan": "Tomten tar av sig mössan och sätter den på ditt huvud. Du känner hur den är varm, och du blir ny. Du är jultomten nu.",
    "end": "bra"
   },
   "slut_hjalper": {
    "who": "tomte",
-   "tal": "Tack för hjälpen. Det här blev den bästa julafton på länge. Tomten släpper av dig vid huset och ger dig ett litet paket, i fint papper. I det ligger ett par varma handskar och en lapp: Hjälpt av dig, i natt. Du ler hela vägen in.",
+   "tal": "Tack för hjälpen. Det här blev den bästa julafton på länge.",
+   "sedan": "Tomten släpper av dig vid huset och ger dig ett litet paket, i fint papper. I det ligger ett par varma handskar och en lapp: Hjälpt av dig, i natt. Du ler hela vägen in.",
    "end": "bra"
   },
   "slut_onskan": {

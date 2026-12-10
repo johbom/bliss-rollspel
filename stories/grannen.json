@@ -812,7 +812,6 @@
    ]
   },
   "chili_visa": {
-   "who": "berit",
    "tal": "Olle tar fram sin tårta som är stark. Berit tittar på den. Bamse reser sig och nosar.",
    "choices": [
     {
@@ -858,7 +857,6 @@
    }
   },
   "slut_sk": {
-   "who": "berit",
    "tal": "Klockan blir mycket. Det är sent, och alla är mätta och trötta. Berit tittar på er och på bilderna på väggen.",
    "next": [
     {
