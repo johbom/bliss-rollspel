@@ -353,11 +353,33 @@
   },
   "bra": {
    "tal": "Du står vid havet med vinden i håret. Resan var{vara} lång och konstig, men det var{vara} bra.",
-   "end": "bra"
+   "end": "bra",
+   "efter": [
+    {
+     "if": [
+      "bredvid"
+     ],
+     "tal": "Du tänker på Främlingen, som du satt bredvid på tåget. Vem var{vara} han?"
+    },
+    {
+     "if": [
+      "blot"
+     ],
+     "tal": "Dina skor är fortfarande våta, men det gör inget."
+    }
+   ]
   },
   "vanlig": {
    "tal": "Du är trött och tar tåget hem. Havet får vänta till nästa tid. Det väntar gärna.",
-   "end": "vanlig"
+   "end": "vanlig",
+   "efter": [
+    {
+     "if": [
+      "blot"
+     ],
+     "tal": "Dina skor är fortfarande våta."
+    }
+   ]
   },
   "slut_missat": {
    "tal": "Du går tillbaka, men tåget har åkt. Spåret är tomt och det är mycket kallt. Du får vänta på stationen till morgonen.",
@@ -539,7 +561,15 @@
   },
   "slut_hamn2": {
    "tal": "Du går tillbaka till hotellet. Det är en lång dag, men en bra dag. Du somnar med ljudet av havet.",
-   "end": "bra"
+   "end": "bra",
+   "efter": [
+    {
+     "if": [
+      "bredvid"
+     ],
+     "tal": "Du tänker på Främlingen, som du satt bredvid på tåget. Vem var{vara} han?"
+    }
+   ]
   },
   "strand0": {
    "tal": "Stranden är lång och nästan tom. Sanden är kall under skorna. Måsarna skriker, och vågorna kommer in en och en.",

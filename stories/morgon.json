@@ -232,7 +232,13 @@
    "choices": [
     {
      "tal": "Leta på hyllan.",
-     "go": "hylla"
+     "go": "hylla",
+     "if": [
+      "!hylla"
+     ],
+     "set": [
+      "hylla"
+     ]
     },
     {
      "tal": "Fråga Sam.",
@@ -374,11 +380,64 @@
   },
   "bra": {
    "tal": "Du sitter i soffan med Misse i knät. Sam kommer med te, och Ludde somnar vid dina fötter. Det har varit en lång dag, men nu är alla hemma.",
-   "end": "bra"
+   "end": "bra",
+   "efter": [
+    {
+     "if": [
+      "jacka"
+     ],
+     "tal": "Din jacka är full av hår från Misse, men det gör inget i kväll."
+    },
+    {
+     "if": [
+      "skuld"
+     ],
+     "tal": "Sedan diskar du, precis som du lovade Sam."
+    },
+    {
+     "if": [
+      "ansvar"
+     ],
+     "tal": "I morgon får du mer ansvar på jobbet."
+    },
+    {
+     "if": [
+      "kattsagd"
+     ],
+     "tal": "Alla på jobbet pratar om katten på mötet."
+    }
+   ]
   },
   "vanlig": {
    "tal": "Misse är inte arg, men hon sitter med ryggen mot dig. Du äter middag, och kvällen går. Imorgon blir det en ny dag.",
-   "end": "vanlig"
+   "end": "vanlig",
+   "efter": [
+    {
+     "if": [
+      "skuld"
+     ],
+     "tal": "Du diskar, som du lovade Sam."
+    },
+    {
+     "if": [
+      "ansvar"
+     ],
+     "tal": "Chefen har lovat dig mer ansvar, och det känns bra."
+    },
+    {
+     "if": [
+      "kattsagd"
+     ],
+     "tal": "Alla på jobbet pratar om katten på mötet."
+    },
+    {
+     "if": [
+      "dalig",
+      "!ansvar"
+     ],
+     "tal": "Du tänker på mötet. I morgon blir det bättre."
+    }
+   ]
   },
   "knasig": {
    "who": "katt",

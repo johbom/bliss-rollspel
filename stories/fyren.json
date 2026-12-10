@@ -582,7 +582,15 @@
   },
   "sk_te": {
    "tal": "Ni sitter i fyren och dricker te. Det är tyst, men inte obehagligt. På morgonen går Kaptenen ner till skeppet och seglar bort.",
-   "end": "vanlig"
+   "end": "vanlig",
+   "efter": [
+    {
+     "if": [
+      "ljus"
+     ],
+     "tal": "Ljuset i fyren lyser hela natten."
+    }
+   ]
   },
   "sk_hjalp": {
    "who": "kapten",
@@ -709,11 +717,39 @@
   },
   "slut_segla": {
    "tal": "Ni går ner till hamnen på morgonen. Skeppet väntar, och seglen fylls av vind. Kaptenen står vid rodret och sjunger. Långt borta syns en ö som du aldrig har sett.",
-   "end": "knasig"
+   "end": "knasig",
+   "efter": [
+    {
+     "if": [
+      "ljus"
+     ],
+     "tal": "Bakom er lyser fyren över havet."
+    },
+    {
+     "if": [
+      "arlig"
+     ],
+     "tal": "Du var{vara} rädd i natt, men nu är du inte rädd längre."
+    }
+   ]
   },
   "slut_stanna": {
    "tal": "Du stannar i fyren med Ugglan och Misse. Du ser skeppet segla bort mot horisonten, och du vet att det kommer tillbaka. Ljuset lyser hela dagen.",
-   "end": "bra"
+   "end": "bra",
+   "efter": [
+    {
+     "if": [
+      "arlig"
+     ],
+     "tal": "Du var{vara} rädd i natt, men nu är du inte rädd längre."
+    },
+    {
+     "if": [
+      "fonster"
+     ],
+     "tal": "Fönstret som du klättrade in genom står fortfarande öppen{öppen}."
+    }
+   ]
   },
   "fonster_kast": {
    "tal": "Du klättrar upp längs den kalla stenen. Det blåser mycket, och stenen är våt. Kasta tärningen för att se om du kommer in.",

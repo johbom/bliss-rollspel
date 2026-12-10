@@ -2523,7 +2523,47 @@
    "end": "bra",
    "mood": {
     "siri": 1
-   }
+   },
+   "efter": [
+    {
+     "if": [
+      "gran_super"
+     ],
+     "tal": "Granen lyser som aldrig förr."
+    },
+    {
+     "if": [
+      "gran_knas"
+     ],
+     "tal": "Granen med godis och gamla sockor ser konstig ut, men alla ler när de ser den."
+    },
+    {
+     "if": [
+      "topp_luva",
+      "!gran_super",
+      "!gran_knas"
+     ],
+     "tal": "Din röda mössa sitter på toppen av granen."
+    },
+    {
+     "if": [
+      "katt_form"
+     ],
+     "tal": "På bordet står bullar som ser ut som katter."
+    },
+    {
+     "if": [
+      "hjarta_form"
+     ],
+     "tal": "På bordet står bullar som ser ut som hjärtan."
+    },
+    {
+     "if": [
+      "dam_glad"
+     ],
+     "tal": "Du tänker på den gamla kvinnan på kullen. Hon är inte ensam i kväll."
+    }
+   ]
   },
   "slade1": {
    "tal": "Du sätter dig bredvid Tomten. Släden lyfter från marken. Taken ligger långt nedanför, och staden lyser som en stor julgran. Det är kallt, men det känns underbart.",
@@ -2859,7 +2899,15 @@
    "who": "tomte",
    "tal": "Tack för hjälpen. Det här blev den bästa julafton på länge.",
    "sedan": "Tomten släpper av dig vid huset och ger dig ett litet paket, i fint papper. I det ligger ett par varma handskar och en lapp: Hjälpt av dig, i natt. Du ler hela vägen in.",
-   "end": "bra"
+   "end": "bra",
+   "efter": [
+    {
+     "if": [
+      "dam_glad"
+     ],
+     "tal": "Du tänker på den gamla kvinnan på kullen. Hon är inte ensam i kväll."
+    }
+   ]
   },
   "slut_onskan": {
    "who": "tomte",
@@ -2906,35 +2954,337 @@
   },
   "onskan_skridskor": {
    "tal": "I paketet ligger ett par nya skridskor, precis som du önskade. Du går ut på den frusna sjön nästa dag och åker som aldrig förr. Det var{vara} bra.",
-   "end": "bra"
+   "end": "bra",
+   "efter": [
+    {
+     "if": [
+      "gran_super"
+     ],
+     "tal": "Granen lyser som aldrig förr."
+    },
+    {
+     "if": [
+      "gran_knas"
+     ],
+     "tal": "Granen med godis och gamla sockor ser konstig ut, men alla ler när de ser den."
+    },
+    {
+     "if": [
+      "topp_luva",
+      "!gran_super",
+      "!gran_knas"
+     ],
+     "tal": "Din röda mössa sitter på toppen av granen."
+    },
+    {
+     "if": [
+      "katt_form"
+     ],
+     "tal": "På bordet står bullar som ser ut som katter."
+    },
+    {
+     "if": [
+      "hjarta_form"
+     ],
+     "tal": "På bordet står bullar som ser ut som hjärtan."
+    },
+    {
+     "if": [
+      "dam_glad"
+     ],
+     "tal": "Du tänker på den gamla kvinnan på kullen. Hon är inte ensam i kväll."
+    }
+   ]
   },
   "onskan_gitarr": {
    "tal": "I paketet ligger en fin gitarr, precis som du önskade. Du spelar för alla, och alla lyssnar. Morfar sjunger med.",
-   "end": "bra"
+   "end": "bra",
+   "efter": [
+    {
+     "if": [
+      "gran_super"
+     ],
+     "tal": "Granen lyser som aldrig förr."
+    },
+    {
+     "if": [
+      "gran_knas"
+     ],
+     "tal": "Granen med godis och gamla sockor ser konstig ut, men alla ler när de ser den."
+    },
+    {
+     "if": [
+      "topp_luva",
+      "!gran_super",
+      "!gran_knas"
+     ],
+     "tal": "Din röda mössa sitter på toppen av granen."
+    },
+    {
+     "if": [
+      "katt_form"
+     ],
+     "tal": "På bordet står bullar som ser ut som katter."
+    },
+    {
+     "if": [
+      "hjarta_form"
+     ],
+     "tal": "På bordet står bullar som ser ut som hjärtan."
+    },
+    {
+     "if": [
+      "dam_glad"
+     ],
+     "tal": "Du tänker på den gamla kvinnan på kullen. Hon är inte ensam i kväll."
+    }
+   ]
   },
   "onskan_resa": {
    "tal": "I paketet ligger en biljett och en liten karta. Du ska åka långt bort, precis som du önskade. Du håller den hårt i handen.",
-   "end": "bra"
+   "end": "bra",
+   "efter": [
+    {
+     "if": [
+      "gran_super"
+     ],
+     "tal": "Granen lyser som aldrig förr."
+    },
+    {
+     "if": [
+      "gran_knas"
+     ],
+     "tal": "Granen med godis och gamla sockor ser konstig ut, men alla ler när de ser den."
+    },
+    {
+     "if": [
+      "topp_luva",
+      "!gran_super",
+      "!gran_knas"
+     ],
+     "tal": "Din röda mössa sitter på toppen av granen."
+    },
+    {
+     "if": [
+      "katt_form"
+     ],
+     "tal": "På bordet står bullar som ser ut som katter."
+    },
+    {
+     "if": [
+      "hjarta_form"
+     ],
+     "tal": "På bordet står bullar som ser ut som hjärtan."
+    },
+    {
+     "if": [
+      "dam_glad"
+     ],
+     "tal": "Du tänker på den gamla kvinnan på kullen. Hon är inte ensam i kväll."
+    }
+   ]
   },
   "onskan_cykel": {
    "tal": "I paketet ligger en ny cykel med ett stort band, precis som du önskade. Du åker ut på den första dagen det inte regnar, och du ler hela vägen.",
-   "end": "bra"
+   "end": "bra",
+   "efter": [
+    {
+     "if": [
+      "gran_super"
+     ],
+     "tal": "Granen lyser som aldrig förr."
+    },
+    {
+     "if": [
+      "gran_knas"
+     ],
+     "tal": "Granen med godis och gamla sockor ser konstig ut, men alla ler när de ser den."
+    },
+    {
+     "if": [
+      "topp_luva",
+      "!gran_super",
+      "!gran_knas"
+     ],
+     "tal": "Din röda mössa sitter på toppen av granen."
+    },
+    {
+     "if": [
+      "katt_form"
+     ],
+     "tal": "På bordet står bullar som ser ut som katter."
+    },
+    {
+     "if": [
+      "hjarta_form"
+     ],
+     "tal": "På bordet står bullar som ser ut som hjärtan."
+    },
+    {
+     "if": [
+      "dam_glad"
+     ],
+     "tal": "Du tänker på den gamla kvinnan på kullen. Hon är inte ensam i kväll."
+    }
+   ]
   },
   "onskan_bok": {
    "tal": "I paketet ligger en tjock bok, precis som du önskade. Du sätter dig i soffan med en kopp kaffe och läser hela natten.",
-   "end": "bra"
+   "end": "bra",
+   "efter": [
+    {
+     "if": [
+      "gran_super"
+     ],
+     "tal": "Granen lyser som aldrig förr."
+    },
+    {
+     "if": [
+      "gran_knas"
+     ],
+     "tal": "Granen med godis och gamla sockor ser konstig ut, men alla ler när de ser den."
+    },
+    {
+     "if": [
+      "topp_luva",
+      "!gran_super",
+      "!gran_knas"
+     ],
+     "tal": "Din röda mössa sitter på toppen av granen."
+    },
+    {
+     "if": [
+      "katt_form"
+     ],
+     "tal": "På bordet står bullar som ser ut som katter."
+    },
+    {
+     "if": [
+      "hjarta_form"
+     ],
+     "tal": "På bordet står bullar som ser ut som hjärtan."
+    },
+    {
+     "if": [
+      "dam_glad"
+     ],
+     "tal": "Du tänker på den gamla kvinnan på kullen. Hon är inte ensam i kväll."
+    }
+   ]
   },
   "onskan_hund": {
    "tal": "I paketet ligger ett halsband och en lapp: Din hund väntar hos mig. Du får hämta den i morgon. Du håller lappen hårt i handen, och du kan inte sova.",
-   "end": "bra"
+   "end": "bra",
+   "efter": [
+    {
+     "if": [
+      "gran_super"
+     ],
+     "tal": "Granen lyser som aldrig förr."
+    },
+    {
+     "if": [
+      "gran_knas"
+     ],
+     "tal": "Granen med godis och gamla sockor ser konstig ut, men alla ler när de ser den."
+    },
+    {
+     "if": [
+      "topp_luva",
+      "!gran_super",
+      "!gran_knas"
+     ],
+     "tal": "Din röda mössa sitter på toppen av granen."
+    },
+    {
+     "if": [
+      "katt_form"
+     ],
+     "tal": "På bordet står bullar som ser ut som katter."
+    },
+    {
+     "if": [
+      "hjarta_form"
+     ],
+     "tal": "På bordet står bullar som ser ut som hjärtan."
+    },
+    {
+     "if": [
+      "dam_glad"
+     ],
+     "tal": "Du tänker på den gamla kvinnan på kullen. Hon är inte ensam i kväll."
+    }
+   ]
   },
   "slut_ovantad": {
    "tal": "Nästa morgon ligger ett litet paket under granen. På det står ditt namn. Du öppnar det, och där ligger en gammal klocka. Det är inte vad du önskade, men den går, och på baksidan står: Från någon som tackar.",
-   "end": "bra"
+   "end": "bra",
+   "efter": [
+    {
+     "if": [
+      "gran_super"
+     ],
+     "tal": "Granen lyser som aldrig förr."
+    },
+    {
+     "if": [
+      "gran_knas"
+     ],
+     "tal": "Granen med godis och gamla sockor ser konstig ut, men alla ler när de ser den."
+    },
+    {
+     "if": [
+      "topp_luva",
+      "!gran_super",
+      "!gran_knas"
+     ],
+     "tal": "Din röda mössa sitter på toppen av granen."
+    },
+    {
+     "if": [
+      "katt_form"
+     ],
+     "tal": "På bordet står bullar som ser ut som katter."
+    },
+    {
+     "if": [
+      "hjarta_form"
+     ],
+     "tal": "På bordet står bullar som ser ut som hjärtan."
+    },
+    {
+     "if": [
+      "dam_glad"
+     ],
+     "tal": "Du tänker på den gamla kvinnan på kullen. Hon är inte ensam i kväll."
+    }
+   ]
   },
   "slut_klantig": {
    "tal": "Allt går fel på vägen. Du ramlar ur släden, du tappar en säck, och ett paket faller i vattnet. Tomten skrattar mycket. Till slut kommer ni hem, våta och glada. Du får inte din önskan, men du får en kaka och en kram.",
-   "end": "knasig"
+   "end": "knasig",
+   "efter": [
+    {
+     "if": [
+      "gran_super"
+     ],
+     "tal": "Granen lyser som aldrig förr."
+    },
+    {
+     "if": [
+      "gran_knas"
+     ],
+     "tal": "Granen med godis och gamla sockor ser konstig ut, men alla ler när de ser den."
+    },
+    {
+     "if": [
+      "topp_luva",
+      "!gran_super",
+      "!gran_knas"
+     ],
+     "tal": "Din röda mössa sitter på toppen av granen."
+    }
+   ]
   },
   "slut_upplaxad": {
    "who": "tomte",
@@ -2943,13 +3293,20 @@
    "next": "slut_upplaxad2"
   },
   "slut_sen": {
-   "who": "tomte",
    "tal": "Allt har gått fel i natt. Släden kommer för sent, och många paket ligger i säcken. Tomten är tyst. Han släpper av dig vid huset, och han säger inte mycket. Du går in i det mörka huset. Granen står där, men inget paket ligger under den.",
    "end": "miss"
   },
   "slut_ingen": {
    "tal": "På morgonen tittar du under granen. Där finns klappar till Siri, till Morfar och till alla andra. Inga till dig. Du letar bakom granen och under bordet. Ingenting. Det är tyst i rummet, och Siri tittar bort.",
-   "end": "miss"
+   "end": "miss",
+   "efter": [
+    {
+     "if": [
+      "inga_klappar"
+     ],
+     "tal": "Du sa själv att ingen behöver klappar."
+    }
+   ]
   },
   "bak_super": {
    "tal": "Det är de godaste bullarna någonsin! De är mjuka, gula och glänser. Siri tar en bit och ler. Morfar säger att de är det bästa han har ätit, och han menar det.",

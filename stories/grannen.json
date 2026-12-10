@@ -906,6 +906,20 @@
    "end": "bra",
    "keep": [
     "berit"
+   ],
+   "efter": [
+    {
+     "if": [
+      "harpaket"
+     ],
+     "tal": "Och tack för att du tog mitt paket från Bamse."
+    },
+    {
+     "if": [
+      "bullar_super"
+     ],
+     "tal": "Och de bullarna! Dem vill jag ha igen."
+    }
    ]
   },
   "slut_knas": {
@@ -919,7 +933,15 @@
   "slut_vanlig2": {
    "who": "berit",
    "tal": "Tack för i kväll. Det var{vara} trevligt. Nu ska jag diska. Ni hittar ut själva.",
-   "end": "vanlig"
+   "end": "vanlig",
+   "efter": [
+    {
+     "if": [
+      "bullar_super"
+     ],
+     "tal": "Men bullarna var{vara} goda."
+    }
+   ]
   },
   "smyg_kast": {
    "tal": "Du går långsamt fram till Bamse och sträcker ut handen. Bamse tittar på dig. Kasta tärningen för att se om du får paketet.",

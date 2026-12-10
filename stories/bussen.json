@@ -768,7 +768,15 @@
   },
   "slut_vanlig2": {
    "tal": "Det blir en trevlig stund, men Vera är inte säker. Ni tar kaffe och pratar om annat. Hon åker hem och funderar.",
-   "end": "vanlig"
+   "end": "vanlig",
+   "efter": [
+    {
+     "if": [
+      "gav"
+     ],
+     "tal": "Hon tar blommorna med sig hem."
+    }
+   ]
   },
   "slut_osaker": {
    "who": "vera",
@@ -782,7 +790,27 @@
   },
   "slut_bra": {
    "tal": "Vera betalar och reser sig. Hon tar din arm. Ni går ut i solen, och bussen väntar vid hållplatsen. Ni åker den tillsammans mot havet.",
-   "end": "bra"
+   "end": "bra",
+   "efter": [
+    {
+     "if": [
+      "hjalte"
+     ],
+     "tal": "Föraren känner igen dig och ler. Det är du som tog katten."
+    },
+    {
+     "if": [
+      "gav"
+     ],
+     "tal": "Vera håller de gula blommorna i handen."
+    },
+    {
+     "if": [
+      "svart"
+     ],
+     "tal": "I dag betalar du för bussen."
+    }
+   ]
   },
   "leta_kast": {
    "tal": "Du rotar i väskan med kalla fingrar. Det är mycket saker där. Kasta tärningen för att se om du hittar biljetten.",
