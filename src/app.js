@@ -80,6 +80,9 @@ function speak(text, main = false) {
   u.lang = 'sv-SE'; u.rate = 0.95;
   const v = speechSynthesis.getVoices().find((x) => /^sv/i.test(x.lang));
   if (v) u.voice = v;
+  u.onstart = () => document.body.classList.add('talking');
+  const quiet = () => { if (id === speakId) document.body.classList.remove('talking'); };
+  u.addEventListener('end', quiet); u.addEventListener('error', quiet);
   if (main) { const done = () => { if (id === speakId) holdHover = false; }; u.onend = done; u.onerror = done; setTimeout(done, 25000); }
   speechSynthesis.speak(u);
 }
@@ -118,22 +121,23 @@ function menu() {
   speechSynthesis?.cancel?.();
   $('title').textContent = 'Bliss-rollspel';
   $('back').hidden = true;
-  const wide = window.innerWidth >= 720, cols = wide ? 3 : 2, rows = Math.ceil(INDEX.length / cols);
-  let sc = Math.min(1.05, ((window.innerHeight - 56 - 88) / rows) / (wide ? 300 : 270));
+  // Stora omslag: hellre skrollning än symboler som är för små för att läsas
+  const wide = window.innerWidth >= 720, cols = window.innerWidth >= 1000 ? 4 : wide ? 3 : 2;
+  let sc = wide ? 1.1 : 0.9;
   const paint = () => {
-    app.innerHTML = `<h2 class="lead">${instr('välja äventyr', 'Välj ett äventyr', { scale: rows > 3 ? 0.42 : 0.62 })}${CAN_SPEAK && P.set.speak ? '<button type="button" class="ear" data-ear="menu" aria-label="Lyssna">🔊</button>' : ''}</h2><ul class="stories" style="--cols:${cols}">${INDEX.map((e, i) => {
+    app.innerHTML = `<h2 class="lead">${instr('välja äventyr', 'Välj ett äventyr', { scale: 0.62 })}${CAN_SPEAK && P.set.speak ? '<button type="button" class="ear" data-ear="menu" aria-label="Lyssna">🔊</button>' : ''}</h2><ul class="stories" style="--cols:${cols}">${INDEX.map((e, i) => {
       const st = STORIES[e.id], open = unlocked(i), done = P.done[e.id], ends = endsOf(st), got = done ? Object.keys(done.ends || {}).length : 0;
       const prog = "";
-      return `<li><button type="button" class="story${open ? '' : ' locked'}" style="--h:${hueOf(e.id)}" data-story="${e.id}" ${open ? '' : 'disabled'} aria-label="${esc(st.title)}${open ? '' : ' – låst'}">
-        <span class="cover">${open ? sentence(st.titel, { scale: sc }) : sym1('lås', 1.5 * sc)}</span>
+      return `<li style="--i:${i}"><button type="button" class="story${open ? '' : ' locked'}" style="--h:${hueOf(e.id)}" data-story="${e.id}" ${open ? '' : 'disabled'} aria-label="${esc(st.title)}${open ? '' : ' – låst'}">
+        <span class="cover">${sentence(st.titel, { scale: sc })}</span>${open ? '' : `<span class="lock" aria-hidden="true">${sym1('lås', 0.55)}</span>`}
         <span class="story-meta"><b>${esc(st.title)}</b>${wide ? `<small>${esc(st.intro || '')}</small>` : ''}
           <span class="story-foot"><span class="level" aria-label="Nivå ${st.level} av 5">${'●'.repeat(st.level)}<i>${'●'.repeat(5 - st.level)}</i></span>${prog}</span></span></button></li>`;
     }).join('')}</ul>`;
   };
   paint();
   window.scrollTo(0, 0);
-  const tooBig = () => document.documentElement.scrollHeight > window.innerHeight + 1 || [...app.querySelectorAll('.cover')].some((c) => c.scrollWidth > c.clientWidth + 1);
-  for (let n = 0; n < 30 && sc > 0.15 && tooBig(); n++) { sc *= 0.92; paint(); }
+  const tooBig = () => [...app.querySelectorAll('.cover')].some((c) => c.scrollWidth > c.clientWidth + 1);
+  for (let n = 0; n < 20 && sc > 0.3 && tooBig(); n++) { sc *= 0.92; paint(); }
 }
 let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!story && INDEX.length) menu(); }, 150); });
 
@@ -179,10 +183,17 @@ function paint() {
   let choices = '';
   if (v.end) {
     const [ks, kt, kv] = ['slut', 'slut', 'Slut'];
-    choices = `<div class="end"><h2 class="end-t">${instr(kt, kv, { scale: 1.5 })}</h2>
+    const ppl = Object.keys(story.chars).filter((k) => k in state.mood).map((k) => {
+      const m = state.mood[k], c = CHAR(k);
+      return `<li class="mood">${sym1(c.sym, 0.7)}${m ? sym1(m > 0 ? 'glad' : 'ledsen', 0.7) : ''}<span class="sr-only">${esc(c.name)}: ${m > 0 ? 'glad' : m < 0 ? 'ledsen' : 'vanlig'}</span></li>`;
+    }).join('');
+    const bag = state.items.map((it) => `<li class="item">${sym1(it, 0.9)}<span class="sr-only">${esc(it)}</span></li>`).join('');
+    const nu = fresh.map((id) => `<button type="button" class="fresh" data-story="${id}" style="--h:${hueOf(id)}" aria-label="Nytt äventyr: ${esc(STORIES[id].title)}">${instr('ny äventyr', 'Nytt äventyr', { scale: 0.5 })}<span class="fresh-t">${sentence(STORIES[id].titel, { scale: 0.6, labels: false })}<b>${esc(STORIES[id].title)}</b></span></button>`).join('');
+    choices = `<div class="end"><span class="sparkle" aria-hidden="true"></span><h2 class="end-t">${instr(kt, kv, { scale: 1.5 })}</h2>
+      ${bag || ppl ? `<ul class="end-sum" aria-label="Så här slutade det">${bag}${ppl}</ul>` : ''}${nu}
       <div class="actions"><button type="button" class="primary" data-act="again" aria-label="Spela igen">${instr('spela igen', 'Spela igen', { scale: 0.85 })}</button><button type="button" class="ghost" data-act="menu" aria-label="Till äventyren">${instr('tillbaka äventyr', 'Till äventyren', { scale: 0.85 })}</button></div></div>`;
   } else if (v.choices.length) {
-    choices = `<div class="q">${instr('jag göra vad ?', 'Vad gör du?', { scale: 0.8 })}</div><ol class="choices" aria-label="Vad gör du?">${v.choices.map((c, k) => `<li><button type="button" class="choice" data-choice="${c.i}" aria-label="${esc(plain(c))}">
+    choices = `<div class="q">${instr('jag göra vad ?', 'Vad gör du?', { scale: 0.8 })}</div><ol class="choices" aria-label="Vad gör du?">${v.choices.map((c, k) => `<li style="--k:${k}"><button type="button" class="choice" data-choice="${c.i}" aria-label="${esc(plain(c))}">
       <kbd aria-hidden="true">${k + 1}</kbd><span class="c-sym">${sentence(c, { scale: 0.9 })}</span></button>${CAN_SPEAK && P.set.speak ? `<button type="button" class="ear" data-ear="${c.i}" aria-label="Lyssna: ${esc(plain(c))}">🔊</button>` : ''}</li>`).join('')}</ol>`;
   } else if (v.tarning) {
     choices = `<div class="actions"><button type="button" class="primary go dice-btn" data-act="next" aria-label="Kasta tärningen"><span class="die-wrap">${dieSVG(1 + Math.floor(Math.random() * 6), 46)}</span>${instr('kasta tärning', 'Kasta tärningen', { scale: 0.7 })}</button></div>`;
@@ -210,17 +221,21 @@ function render(first, quiet) {
   if (!first) (app.querySelector('.choice, .go, .end .primary') || app).focus({ preventScroll: false });
   else { window.scrollTo(0, 0); app.focus({ preventScroll: true }); }
 }
-let pending = null;   // nästa sida efter ett tärningsslag, visas när spelaren trycker Fortsätt
+let pending = null;
+let fresh = [];   // äventyr som öppnades av slutet just nu   // nästa sida efter ett tärningsslag, visas när spelaren trycker Fortsätt
 function choose(i) { settle(RollspelStory.choose(story, state, i)); }
 function settle(nv) {
   pending = null;
   view = nv;
   for (const k of Object.keys(state.keep)) P.keep[k] = true;
+  fresh = [];
   if (view.end) {
+    const before = INDEX.map((_, i) => unlocked(i));
     const d = P.done[story.id] || (P.done[story.id] = { ends: {} });
     d.ends[view.id] = true;
     if (view.end !== 'miss') d.won = true; else if (d.won === undefined) d.won = false;
     save();
+    fresh = INDEX.filter((e, i) => !before[i] && unlocked(i)).map((e) => e.id);
   }
   render();
 }
@@ -263,7 +278,7 @@ app.addEventListener('click', (e) => {
   if (b.dataset.act === 'start') return play();
   if (b.dataset.act === 'next') {
     if (pending) return settle(pending);
-    if (view && view.tarning) { const d = b.querySelector('.die-wrap'); b.disabled = true; let n = 0; const t = setInterval(() => { d.innerHTML = dieSVG(1 + Math.floor(Math.random() * 6), 46); if (++n > 7) { clearInterval(t); showRoll(); } }, 80); return; }
+    if (view && view.tarning) { const d = b.querySelector('.die-wrap'); b.disabled = true; d.classList.add('rolling'); let n = 0; const t = setInterval(() => { d.innerHTML = dieSVG(1 + Math.floor(Math.random() * 6), 46); if (++n > 7) { clearInterval(t); showRoll(); } }, 80); return; }
     return next();
   }
   if (b.dataset.choice != null) return choose(+b.dataset.choice);
