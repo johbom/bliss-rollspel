@@ -546,7 +546,6 @@
    "next": "berit_dorr2"
   },
   "berit_dorr2": {
-   "who": "berit",
    "tal": "Berit öppnar dörren. Hon har en fin klänning och ser nästan glad ut. Hon tittar på skålen och på Olle.",
    "choices": [
     {
@@ -580,7 +579,6 @@
    "next": "plats"
   },
   "plats": {
-   "who": "berit",
    "tal": "Berit säger att ni ska sitta. Du får välja plats.",
    "choices": [
     {
@@ -721,7 +719,8 @@
   },
   "gräl": {
    "who": "olle",
-   "tal": "Olle reser sig. Du säger inte så om min mat! Och du, Berit, du säger aldrig tack! Alla blir arga!",
+   "ber": "Olle reser sig, och alla blir arga.",
+   "tal": "Du säger inte så om min mat! Och du, Berit, du säger aldrig tack!",
    "choices": [
     {
      "tal": "Sluta, båda två.",

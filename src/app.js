@@ -56,6 +56,8 @@ function fillBliss(root = document) {
     if (el.tagName === 'BUTTON') el.setAttribute('aria-label', el.dataset.sv);
   }
 }
+/** Berättartext före repliken (ber) och repliken, som en text att läsa upp. */
+const whole = (v) => (v.ber ? plain({ tal: v.ber }) + ' ' : '') + plain(v);
 const plain = (src) => swap(Array.isArray(src) ? src.join(' ').replace(/ ([?!.])/g, '$1') : clean(typeof src === 'string' ? src : src.tal || (src.say || []).join(' ')));
 
 // ---------------------------------------------------------------- tärning
@@ -189,6 +191,7 @@ function paint() {
   }
   app.innerHTML = `<div class="scene${v.who ? '' : ' narr'}" style="--c:${ch ? colorOf(v.who) : 'var(--dim)'}">
     <div class="bar">${place}${v.kast ? `<span class="kast${v.kast.ok === null ? '' : v.kast.ok > 0 ? ' ok' : ' nok'}${Math.abs(v.kast.ok || 0) > 1 || v.kast.ok === -1 ? ' stor' : ''}" aria-label="Tärningen visade ${v.kast.roll}${v.kast.bonus ? ' plus ' + v.kast.bonus : ''}${v.kast.ok === null ? '' : '. ' + KAST[v.kast.ok][1]}">${dieSVG(v.kast.roll, 34)}${v.kast.bonus ? `<b>+${v.kast.bonus}</b>` : ''}${v.kast.ok === null ? '' : `<b class="res">${KAST[v.kast.ok][0]}</b>`}</span>` : ''}<span class="grow"></span>${inv ? `<span class="items" aria-label="Du har">${inv}</span>` : ''}<span class="moods">${moods}</span></div>
+    ${v.ber ? `<div class="ber" role="group" aria-label="${esc(plain({ tal: v.ber }))}">${sentence({ tal: v.ber }, { scale: 0.75 })}</div>` : ''}
     <div class="speaker">${ch ? `<div class="avatar" aria-hidden="true">${sym1(ch.sym, 2.6)}</div>` : ''}
       <div class="bubble"><div class="who">${ch ? esc(ch.name) + (ch.roll && !document.body.classList.contains('tight') ? ' · ' + esc(ch.roll) : '') : 'Berättare'}</div>
         <div class="line" role="group" aria-label="${esc(text)}">${sentence(v, { scale: 0.9 })}</div>
@@ -202,8 +205,8 @@ function render(first, quiet) {
   const over = () => document.documentElement.scrollHeight > window.innerHeight + 1;
   while (FIT > 0.25 && over()) { FIT *= 0.92; document.body.classList.toggle('tight', FIT < 0.8); paint(); }
   app.style.setProperty('--fit', Math.max(FIT, 0.35));
-  $('sr').textContent = (ch ? ch.name + ': ' : '') + text;
-  if (!quiet) autoSpeak(text);
+  $('sr').textContent = (v.ber ? plain({ tal: v.ber }) + ' ' : '') + (ch ? ch.name + ': ' : '') + text;
+  if (!quiet) autoSpeak(whole(v));
   if (!first) (app.querySelector('.choice, .go, .end .primary') || app).focus({ preventScroll: false });
   else { window.scrollTo(0, 0); app.focus({ preventScroll: true }); }
 }
@@ -266,7 +269,7 @@ app.addEventListener('click', (e) => {
   if (b.dataset.choice != null) return choose(+b.dataset.choice);
   if (b.dataset.ear != null) {
     if (b.dataset.ear === 'menu') return speak('Välj ett äventyr. ' + INDEX.map((x) => STORIES[x.id].title).join('. '));
-    if (b.dataset.ear === 'line') return speak(plain(view));
+    if (b.dataset.ear === 'line') return speak(whole(view));
     const c = view.choices.find((x) => x.i === +b.dataset.ear); return speak(plain(c));
   }
 });

@@ -53,7 +53,7 @@ for (const { id } of index) {
   check(T('har bakgrund och roll för alla personer'), Array.isArray(st.bakgrund) && st.bakgrund.length >= 2 && Object.values(st.chars).every((c) => c.roll));
   for (const [k, ch] of Object.entries(st.chars || {})) tok(ch.sym, 'karaktär ' + k);
   for (const [nid, n] of Object.entries(nodes)) {
-    text(n, nid); for (const g of n.slump || []) for (const x of g) text({ tal: x }, nid + ' slump'); if (n.place) tok(n.place, nid + ' place');
+    text(n, nid); if (n.ber) text({ tal: n.ber }, nid + ' ber'); if (n.ber && !n.who) bad.push(nid + ': ber kräver who (berättartext före en replik)'); for (const g of n.slump || []) for (const x of g) text({ tal: x }, nid + ' slump'); if (n.place) tok(n.place, nid + ' place');
     if (n.who && !(n.who in (st.chars || {}))) badChars.push(`${nid}: ${n.who}`);
     for (const c of n.choices || []) {
       text(c, nid + ' val');

@@ -526,7 +526,8 @@
    "next": "sk2",
    "mood": {
     "misse": 1
-   }
+   },
+   "give": "fisk"
   },
   "sk_arg": {
    "who": "kapten",
@@ -693,7 +694,8 @@
   },
   "slut_kapten": {
    "who": "kapten",
-   "tal": "Kaptenen reser sig. Kom med mig till skeppet! Alla som vill! Vi seglar i morgon! Jag ska visa er något som inte finns på någon karta!",
+   "ber": "Kaptenen reser sig.",
+   "tal": "Kom med mig till skeppet! Alla som vill! Vi seglar i morgon! Jag ska visa er något som inte finns på någon karta!",
    "choices": [
     {
      "tal": "Kom med.",

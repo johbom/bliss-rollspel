@@ -515,7 +515,8 @@
   },
   "hamn_slut": {
    "who": "fisk",
-   "tal": "Fiskaren ställer ner nätet och ler. Du har varit en bra gast. Du får komma när du vill.",
+   "ber": "Fiskaren ställer ner nätet och ler.",
+   "tal": "Du har varit en bra gast. Du får komma när du vill.",
    "next": [
     {
      "to": "slut_hamn",
@@ -657,7 +658,6 @@
    ]
   },
   "genvag_kast": {
-   "who": "fram",
    "tal": "Främlingen går före in i skogen och skrattar. Du följer efter i mörkret. Kasta tärningen för att se vart vägen leder.",
    "tarning": 6,
    "next": [
@@ -791,7 +791,6 @@
    ]
   },
   "kafe_kast": {
-   "who": "pelle",
    "tal": "Pelle pratar och pratar. Han pratar om tåget, om främlingen och om alla som sover på tåg. Kasta tärningen för att se om du hänger med.",
    "tarning": 6,
    "next": [

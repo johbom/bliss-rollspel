@@ -186,7 +186,8 @@
   },
   "kok_luva": {
    "who": "morfar",
-   "tal": "Morfar skrattar högt när han ser din mössa. Du ser ut som en tomte! Den passar dig bra.",
+   "ber": "Morfar skrattar högt när han ser din mössa.",
+   "tal": "Du ser ut som en tomte! Den passar dig bra.",
    "place": "kök",
    "next": "dag",
    "mood": {
@@ -486,7 +487,6 @@
    ]
   },
   "himmel_kna": {
-   "who": "morfar",
    "tal": "Morfar blir glad. Han tar fram pulkan själv och ställer den vid dörren. Men du vet inte om det kommer snö. Det vet bara knät.",
    "next": "dag_himmel",
    "give": "pulka",
@@ -499,7 +499,8 @@
   },
   "himmel_rolf": {
    "who": "rolf",
-   "tal": "Du knackar hos Rolf. Han tittar på himlen, och sedan på dig. Snö? Aldrig. Det blir regn hela veckan.",
+   "ber": "Du knackar hos Rolf. Han tittar på himlen, och sedan på dig.",
+   "tal": "Snö? Aldrig. Det blir regn hela veckan.",
    "place": "dörr",
    "next": [
     {
@@ -608,7 +609,6 @@
    ]
   },
   "him_hopp": {
-   "who": "morfar",
    "tal": "Molnen är tunga och låga, och luften luktar snö. Du kan nästan känna det. Morfar blir glad och tar fram pulkan.",
    "next": "dag_himmel",
    "give": "pulka",
@@ -620,7 +620,6 @@
    }
   },
   "him_super": {
-   "who": "morfar",
    "tal": "Plötsligt ser du den: en liten vit prick som faller. Och en till! Det kommer snö, och snart! Du springer in och ropar. Morfar skrattar och tar fram pulkan.",
    "next": "dag_himmel",
    "give": "pulka",
@@ -634,7 +633,6 @@
    }
   },
   "him_halk": {
-   "who": "morfar",
    "tal": "Du faller på trappan i vattnet. Du är våt och sur, och du ser ingenting på himlen. Morfar hjälper dig upp.",
    "next": "dag_himmel",
    "set": [
@@ -656,7 +654,8 @@
   },
   "bak1": {
    "who": "morfar",
-   "tal": "Morfar visar degen. Den ska vara mjuk som en kudde. Vad lägger du i?",
+   "ber": "Morfar visar degen.",
+   "tal": "Den ska vara mjuk som en kudde. Vad lägger du i?",
    "place": "kök",
    "choices": [
     {
@@ -1031,7 +1030,8 @@
   },
   "gran1": {
    "who": "siri",
-   "tal": "Siri har släpat in en stor gran. Den står i en hink mitt i rummet. Siri tittar på dig. Hur ska den se ut?",
+   "ber": "Siri har släpat in en stor gran. Den står i en hink mitt i rummet. Siri tittar på dig.",
+   "tal": "Hur ska den se ut?",
    "place": "hem",
    "choices": [
     {
@@ -1068,7 +1068,6 @@
    ]
   },
   "rolf1": {
-   "who": "rolf",
    "tal": "Du knackar på hos Rolf. Det tar lång tid innan dörren öppnas. Rolf står där i morgonrock och tittar på dig som om du är en katt som har kommit in i fel hus.",
    "place": "dörr",
    "next": "rolf2"
@@ -1349,7 +1348,6 @@
    ]
   },
   "tid_sen": {
-   "who": "greta",
    "tal": "Du står i kön, och klockan går. När det är din tur har kiosken stängt. Greta går hem med nyckeln i handen.",
    "choices": [
     {
@@ -1363,7 +1361,6 @@
    ]
   },
   "tid_ropa": {
-   "who": "greta",
    "tal": "Du ropar högt, och Greta vänder sig om. Hon tittar på klockan och tittar på dig.",
    "next": [
     {
@@ -1377,7 +1374,6 @@
    ]
   },
   "tid_ingen2": {
-   "who": "greta",
    "tal": "Greta skakar på huvudet och går. Kiosken är stängd, och du får ingen tidning.",
    "next": "tid_ingen"
   },
@@ -1428,7 +1424,6 @@
    }
   },
   "tid_ok": {
-   "who": "greta",
    "tal": "Du går fort och kommer före de flesta. När det är din tur ler Greta och tittar på dig.",
    "next": "tid3"
   },
@@ -1528,7 +1523,6 @@
    ]
   },
   "klapp1": {
-   "who": "siri",
    "tal": "Du har inga klappar alls. Affären stänger snart, och du har lite pengar. Siri tittar på dig med höjda ögonbryn.",
    "place": "hem",
    "choices": [
@@ -2255,7 +2249,8 @@
   },
   "ute_luva": {
    "who": "tomte",
-   "tal": "Tomten ser din mössa och ler. En som min! Vad bra.",
+   "ber": "Tomten ser din mössa och ler.",
+   "tal": "En som min! Vad bra.",
    "next": "tomte1",
    "mood": {
     "tomte": 1
@@ -2318,7 +2313,6 @@
    ]
   },
   "tomte_dum": {
-   "who": "tomte",
    "tal": "Tomten tittar på dig. Han är allvarlig. Det är tyst ute.",
    "next": "tomte_dom"
   },
@@ -2328,7 +2322,6 @@
    "next": "tomte_dom"
   },
   "tomte_dom": {
-   "who": "tomte",
    "tal": "Tomten tittar på dig. Så säger han något, och rösten är lugn.",
    "next": [
     {
@@ -2412,7 +2405,7 @@
     },
     {
      "if": [
-      "pulka"
+      "har:pulka"
      ],
      "v": 1
     },
@@ -2475,7 +2468,8 @@
   },
   "erbj": {
    "who": "tomte",
-   "tal": "Tomten sätter sig på släden. Så tittar han på dig. Jag har många klappar och bara en timme. Det finns plats bredvid mig. Vill du följa med?",
+   "ber": "Tomten sätter sig på släden. Så tittar han på dig.",
+   "tal": "Jag har många klappar och bara en timme. Det finns plats bredvid mig. Vill du följa med?",
    "choices": [
     {
      "tal": "Ja, jag följer med!",
@@ -2496,7 +2490,7 @@
   },
   "slut_tack": {
    "who": "tomte",
-   "tal": "Tomten säger: Det förstår jag. Familjen är viktigast. Tack för hjälpen.",
+   "tal": "Det förstår jag. Familjen är viktigast. Tack för hjälpen.",
    "next": [
     {
      "to": "slut_onskan",
@@ -2865,7 +2859,8 @@
   },
   "slut_onskan": {
    "who": "tomte",
-   "tal": "Tomten tittar på dig med varma ögon. Du har varit mycket bra i dag. Jag hörde din önskan, förstår du. Jag hör alla önskningar. Sedan lyfter han ett paket ur säcken.",
+   "ber": "Tomten tittar på dig med varma ögon och lyfter ett paket ur säcken.",
+   "tal": "Du har varit mycket bra i dag. Jag hörde din önskan, förstår du. Jag hör alla önskningar.",
    "next": [
     {
      "to": "onskan_skridskor",
@@ -2939,8 +2934,9 @@
   },
   "slut_upplaxad": {
    "who": "tomte",
-   "tal": "Tomten sätter sig på släden och ser på dig. Jag har sett många. Jag ser dem som hjälper och dem som går bort. I dag valde du fel, igen och igen. Du får inget paket. Sedan lyfter släden, och du står ensam på gatan.",
-   "end": "miss"
+   "ber": "Tomten sätter sig på släden och ser på dig.",
+   "tal": "Jag har sett många. Jag ser dem som hjälper och dem som går bort. I dag valde du fel, igen och igen. Du får inget paket.",
+   "next": "slut_upplaxad2"
   },
   "slut_sen": {
    "who": "tomte",
@@ -3145,7 +3141,8 @@
   },
   "tid_super": {
    "who": "greta",
-   "tal": "Du är först i kön. Greta tittar på dig och ler. Du får den sista tidningen, och den är gratis. Och hon säger något mer: Jag såg något stort på himlen i går kväll. Du blir nyfiken.",
+   "ber": "Du är först i kön. Greta tittar på dig och ler. Du får den sista tidningen, och den är gratis.",
+   "tal": "Jag såg något stort på himlen i går kväll.",
    "next": [
     {
      "to": "kvall0",
@@ -3455,6 +3452,10 @@
     "morfar": 1
    },
    "next": "ute"
+  },
+  "slut_upplaxad2": {
+   "tal": "Sedan lyfter släden, och du står ensam på gatan.",
+   "end": "miss"
   }
  }
 }

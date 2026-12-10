@@ -752,7 +752,6 @@
    "take": "nyckel"
   },
   "fagel_kast": {
-   "who": "fagel",
    "tal": "Fågeln tänker länge på grenen. Han vill gärna hjälpa, men han glömmer mycket. Kasta tärningen för att se om han minns.",
    "tarning": 6,
    "next": [
@@ -790,7 +789,6 @@
    "place": "bro"
   },
   "tjuv_kast": {
-   "who": "tjuv",
    "tal": "Främlingen tänker och tittar i mörkret. Kasta tärningen för att se om han minns.",
    "tarning": 6,
    "next": [

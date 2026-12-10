@@ -590,7 +590,6 @@
    "next": "servit2"
   },
   "servit2": {
-   "who": "servit",
    "tal": "Servitören tappar kaffet. Det går över bordet, och Vera hoppar upp. Han tar en trasa och torkar fel bord.",
    "next": "vera2"
   },
@@ -695,7 +694,8 @@
   },
   "vera3": {
    "who": "vera",
-   "tal": "Vera sitter tyst och tittar på kaffet. Sedan tittar hon upp. Jag tror att jag vet vad jag vill. Men jag vill höra vad du tycker.",
+   "ber": "Vera sitter tyst och tittar på kaffet. Sedan tittar hon upp.",
+   "tal": "Jag tror att jag vet vad jag vill. Men jag vill höra vad du tycker.",
    "choices": [
     {
      "tal": "Jag följer med dig.",

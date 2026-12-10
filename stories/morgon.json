@@ -803,7 +803,6 @@
    ]
   },
   "lunch_kim": {
-   "who": "kim",
    "tal": "Du äter med Kim. Kim pratar hela tiden om nya idéer, och du skrattar mycket. Det är en trevlig lunch.",
    "next": "hem0",
    "mood": {
@@ -811,7 +810,6 @@
    }
   },
   "lunch_chef": {
-   "who": "chef",
    "tal": "Chefen är tyst i början. Sedan säger hon att hon gillar människor som är modiga. Hon frågar vad du vill göra nu. Kasta tärningen för att se hur modig du är.",
    "next": [
     {
@@ -1053,7 +1051,6 @@
    "place": "dörr"
   },
   "last_ok": {
-   "who": "sam",
    "tal": "Sam hör dig och öppnar. Sam skrattar åt dig och släpper in dig. Det luktar mat i hallen.",
    "next": "hem1"
   },
